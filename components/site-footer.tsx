@@ -8,6 +8,7 @@ const eduvertLinks = [
   { label: "Study Abroad", href: "/study-abroad" },
   { label: "How we help", href: "/#services" },
   { label: "Exams", href: "/exams" },
+  { label: "Blogs", href: "/blogs" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];

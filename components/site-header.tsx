@@ -9,6 +9,7 @@ import { contact, destinations } from "../lib/site";
 const linksBefore = [{ label: "How we help", href: "/#services" }];
 
 const linksAfter = [
+  { label: "Blogs", href: "/blogs" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -132,6 +133,9 @@ export function SiteHeader() {
 
   function current(href: string) {
     if (href.includes("#") || href.startsWith("http")) return undefined;
+    if (href === "/blogs") {
+      return pathname === "/blogs" || pathname.startsWith("/blogs/") ? "page" : undefined;
+    }
     return pathname === href ? "page" : undefined;
   }
 

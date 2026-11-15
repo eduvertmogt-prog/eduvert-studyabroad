@@ -21,6 +21,7 @@ export const companyLinks = [
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
   { label: "Exams", href: "/exams" },
+  { label: "Blogs", href: "/blogs" },
 ];
 
 export const legalLinks = [

@@ -1,0 +1,552 @@
+{
+  "schemaVersion": 1,
+  "source": "https://www.eduvert.co/wp-json/wp/v2/posts",
+  "generatedAt": "2026-11-14T09:18:47.572Z",
+  "dryRun": false,
+  "totals": {
+    "publishedPosts": 213,
+    "matched": 41,
+    "eligible": 41,
+    "selected": 41,
+    "exported": 41,
+    "failed": 0,
+    "duplicates": 0,
+    "needsReview": 0,
+    "excluded": 172,
+    "imagesDownloaded": 41,
+    "imagesUnavailable": 0
+  },
+  "eligible": [
+    {
+      "wordpressId": 20235,
+      "title": "The Countries Quietly Becoming the Next Big Study Abroad Destinations",
+      "slug": "the-countries-quietly-becoming-the-next-big-study-abroad-destinations",
+      "originalUrl": "https://www.eduvert.co/the-countries-quietly-becoming-the-next-big-study-abroad-destinations/",
+      "evidence": [
+        "Study-abroad topic in title or slug",
+        "Education in title or slug and a study destination in the excerpt or opening",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 20213,
+      "title": "UK Master’s in One Year: Is It Really Better for Indian Students?",
+      "slug": "uk-masters-in-one-year-is-it-really-better-for-indian-students",
+      "originalUrl": "https://www.eduvert.co/uk-masters-in-one-year-is-it-really-better-for-indian-students/",
+      "evidence": [
+        "Study-abroad topic in title or slug",
+        "Education in title or slug and a study destination in the excerpt or opening",
+        "Study destination or institution in title or slug and education in the excerpt or opening",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 20204,
+      "title": "Imperial College London for AI: Is It the Right University for Future AI Professionals?",
+      "slug": "imperial-college-london-for-ai-is-it-the-right-university-for-future-ai-professionals",
+      "originalUrl": "https://www.eduvert.co/imperial-college-london-for-ai-is-it-the-right-university-for-future-ai-professionals/",
+      "evidence": [
+        "Study-abroad topic in title or slug",
+        "Education in title or slug and a study destination in the excerpt or opening",
+        "Study destination or institution in title or slug and education in the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 20192,
+      "title": "Cambridge Computer Science: Why Is It a Top Choice for Future Tech Professionals?",
+      "slug": "cambridge-computer-science-why-is-it-a-top-choice-for-future-tech-professionals",
+      "originalUrl": "https://www.eduvert.co/cambridge-computer-science-why-is-it-a-top-choice-for-future-tech-professionals/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study destination or institution in title or slug and education in the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 20155,
+      "title": "Study Abroad Trends 2027: What International Students Need to Know Before Applying",
+      "slug": "study-abroad-trends-2027-what-international-students-need-to-know-before-applying",
+      "originalUrl": "https://www.eduvert.co/study-abroad-trends-2027-what-international-students-need-to-know-before-applying/",
+      "evidence": [
+        "Study-abroad topic in title or slug",
+        "Education in title or slug and a study destination in the excerpt or opening",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 20151,
+      "title": "Best Countries and Universities for AI and Data Science Courses Abroad",
+      "slug": "best-countries-and-universities-for-ai-and-data-science-courses-abroad",
+      "originalUrl": "https://www.eduvert.co/best-countries-and-universities-for-ai-and-data-science-courses-abroad/",
+      "evidence": [
+        "Study-abroad topic in title or slug",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 19905,
+      "title": "Free Profile Evaluation: Are You Eligible to Study Abroad in 2027?",
+      "slug": "free-profile-evaluation-are-you-eligible-to-study-abroad-in-2027",
+      "originalUrl": "https://www.eduvert.co/free-profile-evaluation-are-you-eligible-to-study-abroad-in-2027/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study-abroad topic in title or slug",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 19901,
+      "title": "Courses Abroad That Actually Lead to Jobs in 2027 — Not Just the Popular Ones",
+      "slug": "top-courses-abroad-that-are-actually-hiring-in-2027-not-just-popular-ones",
+      "originalUrl": "https://www.eduvert.co/top-courses-abroad-that-are-actually-hiring-in-2027-not-just-popular-ones/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study-abroad topic in title or slug",
+        "Education in title or slug and a study destination in the excerpt or opening",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 19754,
+      "title": "Step-by-Step Study Abroad Timeline for 2027 Intake: Complete Month-by-Month Guide",
+      "slug": "step-by-step-study-abroad-timeline-for-2027-intake-complete-month-by-month-guide",
+      "originalUrl": "https://www.eduvert.co/step-by-step-study-abroad-timeline-for-2027-intake-complete-month-by-month-guide/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study-abroad topic in title or slug",
+        "Education in title or slug and a study destination in the excerpt or opening",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 19751,
+      "title": "Can You Study Abroad with Backlogs in 2026? The Truth Every Student Needs to Hear",
+      "slug": "can-you-study-abroad-with-backlogs-in-2026-the-truth-every-student-needs-to-hear",
+      "originalUrl": "https://www.eduvert.co/can-you-study-abroad-with-backlogs-in-2026-the-truth-every-student-needs-to-hear/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study-abroad topic in title or slug",
+        "Education in title or slug and a study destination in the excerpt or opening",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 19719,
+      "title": "How to Write a Winning Statement of Purpose for Your Study Abroad Application",
+      "slug": "how-to-write-a-winning-statement-of-purpose-for-your-study-abroad-application",
+      "originalUrl": "https://www.eduvert.co/how-to-write-a-winning-statement-of-purpose-for-your-study-abroad-application/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study-abroad topic in title or slug",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 19714,
+      "title": "STEM vs Non-STEM Courses in the UK: What Indian Students Should Choose for Better Careers",
+      "slug": "stem-vs-non-stem-courses-in-the-uk-what-indian-students-should-choose-for-better-careers",
+      "originalUrl": "https://www.eduvert.co/stem-vs-non-stem-courses-in-the-uk-what-indian-students-should-choose-for-better-careers/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study-abroad topic in title or slug",
+        "Education in title or slug and a study destination in the excerpt or opening",
+        "Study destination or institution in title or slug and education in the excerpt or opening",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 19661,
+      "title": "Choosing Between Universities and Colleges in Australia for Business and Management Courses",
+      "slug": "choosing-between-universities-and-colleges-in-australia-for-business-and-management-courses",
+      "originalUrl": "https://www.eduvert.co/choosing-between-universities-and-colleges-in-australia-for-business-and-management-courses/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study-abroad topic in title or slug",
+        "Education in title or slug and a study destination in the excerpt or opening",
+        "Study destination or institution in title or slug and education in the excerpt or opening",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 19659,
+      "title": "How to Build a Study Abroad Strategy Based on Your Career Goals",
+      "slug": "how-to-build-a-study-abroad-strategy-based-on-your-career-goals",
+      "originalUrl": "https://www.eduvert.co/how-to-build-a-study-abroad-strategy-based-on-your-career-goals/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study-abroad topic in title or slug",
+        "Education in title or slug and a study destination in the excerpt or opening",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 19504,
+      "title": "Choosing the Right Program Abroad: How It Impacts Your Career",
+      "slug": "choosing-the-right-program-abroad-how-it-impacts-your-career",
+      "originalUrl": "https://www.eduvert.co/choosing-the-right-program-abroad-how-it-impacts-your-career/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study-abroad topic in title or slug",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 19501,
+      "title": "Top Business and Management Courses in Ireland for Global Careers",
+      "slug": "top-business-and-management-courses-in-ireland-for-global-careers",
+      "originalUrl": "https://www.eduvert.co/top-business-and-management-courses-in-ireland-for-global-careers/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study-abroad topic in title or slug",
+        "Education in title or slug and a study destination in the excerpt or opening",
+        "Study destination or institution in title or slug and education in the excerpt or opening",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 19479,
+      "title": "Top Scholarships Available for Indian Students in Ireland in 2026",
+      "slug": "top-scholarships-available-for-indian-students-in-ireland-in-2026",
+      "originalUrl": "https://www.eduvert.co/top-scholarships-available-for-indian-students-in-ireland-in-2026/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study-abroad topic in title or slug",
+        "Education in title or slug and a study destination in the excerpt or opening",
+        "Study destination or institution in title or slug and education in the excerpt or opening",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 19475,
+      "title": "Why is Australia a Top Choice for Healthcare and Nursing Students?",
+      "slug": "why-is-australia-a-top-choice-for-healthcare-and-nursing-students",
+      "originalUrl": "https://www.eduvert.co/why-is-australia-a-top-choice-for-healthcare-and-nursing-students/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study-abroad topic in title or slug",
+        "Education in title or slug and a study destination in the excerpt or opening",
+        "Study destination or institution in title or slug and education in the excerpt or opening",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 19440,
+      "title": "Engineering Courses in New Zealand with Strong Job Scope",
+      "slug": "engineering-courses-in-new-zealand-with-strong-job-scope",
+      "originalUrl": "https://www.eduvert.co/engineering-courses-in-new-zealand-with-strong-job-scope/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study-abroad topic in title or slug",
+        "Education in title or slug and a study destination in the excerpt or opening",
+        "Study destination or institution in title or slug and education in the excerpt or opening",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 19436,
+      "title": "Selecting the Best Study in New Zealand Consultancy and What to Look For?",
+      "slug": "selecting-the-best-study-in-new-zealand-consultancy-and-what-to-look-for",
+      "originalUrl": "https://www.eduvert.co/selecting-the-best-study-in-new-zealand-consultancy-and-what-to-look-for/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study-abroad topic in title or slug",
+        "Education in title or slug and a study destination in the excerpt or opening",
+        "Study destination or institution in title or slug and education in the excerpt or opening",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 19425,
+      "title": "Is Studying in the UK Worth the Investment in 2026? A Practical ROI Analysis",
+      "slug": "is-studying-in-the-uk-worth-the-investment-in-2026-a-practical-roi-analysis",
+      "originalUrl": "https://www.eduvert.co/is-studying-in-the-uk-worth-the-investment-in-2026-a-practical-roi-analysis/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study-abroad topic in title or slug",
+        "Education in title or slug and a study destination in the excerpt or opening",
+        "Study destination or institution in title or slug and education in the excerpt or opening",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 19420,
+      "title": "Top 10 Courses to Study in Ireland for Indian Students",
+      "slug": "top-10-courses-to-study-in-ireland-for-indian-students",
+      "originalUrl": "https://www.eduvert.co/top-10-courses-to-study-in-ireland-for-indian-students/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study-abroad topic in title or slug",
+        "Education in title or slug and a study destination in the excerpt or opening",
+        "Study destination or institution in title or slug and education in the excerpt or opening",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 19284,
+      "title": "How to Ace Your Visa Interview for Studying Abroad",
+      "slug": "how-to-ace-your-visa-interview-for-studying-abroad",
+      "originalUrl": "https://www.eduvert.co/how-to-ace-your-visa-interview-for-studying-abroad/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study-abroad topic in title or slug",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 19281,
+      "title": "Student Accommodation Abroad: Types, Costs & Smart Budgeting Strategies",
+      "slug": "student-accommodation-abroad-types-costs-smart-budgeting-strategies",
+      "originalUrl": "https://www.eduvert.co/student-accommodation-abroad-types-costs-smart-budgeting-strategies/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study-abroad topic in title or slug",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 19278,
+      "title": "Why Indian Students Are Choosing Ireland Over Traditional Destinations?",
+      "slug": "why-indian-students-are-choosing-ireland-over-traditional-destinations",
+      "originalUrl": "https://www.eduvert.co/why-indian-students-are-choosing-ireland-over-traditional-destinations/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study-abroad topic in title or slug",
+        "Education in title or slug and a study destination in the excerpt or opening",
+        "Study destination or institution in title or slug and education in the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 19265,
+      "title": "Stop Dreaming, Start Applying –Why 2026 is the Best Year to Study Abroad",
+      "slug": "stop-dreaming-start-applying-why-2026-is-the-best-year-to-study-abroad",
+      "originalUrl": "https://www.eduvert.co/stop-dreaming-start-applying-why-2026-is-the-best-year-to-study-abroad/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study-abroad topic in title or slug",
+        "Education in title or slug and a study destination in the excerpt or opening",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 19238,
+      "title": "Visa Interview Prep Guide: Top Questions Every Student Should Be Ready For",
+      "slug": "visa-interview-prep-guide-top-questions-every-student-should-be-ready-for",
+      "originalUrl": "https://www.eduvert.co/visa-interview-prep-guide-top-questions-every-student-should-be-ready-for/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 19201,
+      "title": "Common Application Mistakes That Can Cost You Admission",
+      "slug": "common-application-mistakes-that-can-cost-you-admission",
+      "originalUrl": "https://www.eduvert.co/common-application-mistakes-that-can-cost-you-admission/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 19132,
+      "title": "IELTS, TOEFL, PTE: Which Exam Should You Take?",
+      "slug": "ielts-toefl-pte-which-exam-should-you-take",
+      "originalUrl": "https://www.eduvert.co/ielts-toefl-pte-which-exam-should-you-take/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study-abroad topic in title or slug",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 19129,
+      "title": "Study Abroad Timeline: When to Start Planning for 2026 Intakes",
+      "slug": "study-abroad-timeline-when-to-start-planning-for-2026-intakes",
+      "originalUrl": "https://www.eduvert.co/study-abroad-timeline-when-to-start-planning-for-2026-intakes/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study-abroad topic in title or slug",
+        "Education in title or slug and a study destination in the excerpt or opening",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 19119,
+      "title": "Study Law in the UK: An Ultimate Guide for Undergraduates",
+      "slug": "study-law-in-the-uk-an-ultimate-guide-for-undergraduates",
+      "originalUrl": "https://www.eduvert.co/study-law-in-the-uk-an-ultimate-guide-for-undergraduates/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study-abroad topic in title or slug",
+        "Education in title or slug and a study destination in the excerpt or opening",
+        "Study destination or institution in title or slug and education in the excerpt or opening",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 19113,
+      "title": "Australian Visa Rejections Explained: Mistakes to Avoid for a Successful Application",
+      "slug": "australian-visa-rejections-explained-mistakes-to-avoid-for-a-successful-application",
+      "originalUrl": "https://www.eduvert.co/australian-visa-rejections-explained-mistakes-to-avoid-for-a-successful-application/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Education in title or slug and a study destination in the excerpt or opening",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 18251,
+      "title": "How to Prepare for Studying Abroad: A Step-by-Step Guide for Students",
+      "slug": "how-to-prepare-for-studying-abroad-a-step-by-step-guide-for-students",
+      "originalUrl": "https://www.eduvert.co/how-to-prepare-for-studying-abroad-a-step-by-step-guide-for-students/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study-abroad topic in title or slug",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 18240,
+      "title": "Common Reasons for Student Visa Rejection & How to Avoid Them",
+      "slug": "common-reasons-for-student-visa-rejection-how-to-avoid-them",
+      "originalUrl": "https://www.eduvert.co/common-reasons-for-student-visa-rejection-how-to-avoid-them/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study-abroad topic in title or slug",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 18190,
+      "title": "Studying in Ireland: Benefits for Indian Students & Visa Eligibility Criteria",
+      "slug": "studying-in-ireland-benefits-for-indian-students-visa-eligibility-criteria",
+      "originalUrl": "https://www.eduvert.co/studying-in-ireland-benefits-for-indian-students-visa-eligibility-criteria/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study-abroad topic in title or slug",
+        "Education in title or slug and a study destination in the excerpt or opening",
+        "Study destination or institution in title or slug and education in the excerpt or opening",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 18186,
+      "title": "How Much Does It Cost to Study Overseas? Country-Wise Guide",
+      "slug": "how-much-does-it-cost-to-study-overseas-country-wise-guide",
+      "originalUrl": "https://www.eduvert.co/how-much-does-it-cost-to-study-overseas-country-wise-guide/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study-abroad topic in title or slug",
+        "Education in title or slug and a study destination in the excerpt or opening",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 17802,
+      "title": "How International Education Can Accelerate Your Career Growth in 2025-2026",
+      "slug": "how-international-education-can-accelerate-your-career-growth-in-2025-2026",
+      "originalUrl": "https://www.eduvert.co/how-international-education-can-accelerate-your-career-growth-in-2025-2026/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study-abroad topic in title or slug",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 17798,
+      "title": "Step-by-Step Guide to Studying in Australia: How Eduvert Assists You at Every Stage",
+      "slug": "step-by-step-guide-to-studying-in-australia-how-eduvert-assists-you-at-every-stage",
+      "originalUrl": "https://www.eduvert.co/step-by-step-guide-to-studying-in-australia-how-eduvert-assists-you-at-every-stage/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study-abroad topic in title or slug",
+        "Education in title or slug and a study destination in the excerpt or opening",
+        "Study destination or institution in title or slug and education in the excerpt or opening",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 16586,
+      "title": "How to Improve Your IELTS Speaking Skills in 30 Days",
+      "slug": "how-to-improve-your-ielts-speaking-skills-in-30-days",
+      "originalUrl": "https://www.eduvert.co/how-to-improve-your-ielts-speaking-skills-in-30-days/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study-abroad topic in title or slug",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 16583,
+      "title": "How to Choose the Right UK University for Your Career Goals",
+      "slug": "how-to-choose-the-right-uk-university-for-your-career-goals",
+      "originalUrl": "https://www.eduvert.co/how-to-choose-the-right-uk-university-for-your-career-goals/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study-abroad topic in title or slug",
+        "Education in title or slug and a study destination in the excerpt or opening",
+        "Study destination or institution in title or slug and education in the excerpt or opening",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    },
+    {
+      "wordpressId": 16435,
+      "title": "Admission Requirements for Top Universities in the UK, USA & Canada",
+      "slug": "admission-requirements-for-top-universities-in-the-uk-usa-canada",
+      "originalUrl": "https://www.eduvert.co/admission-requirements-for-top-universities-in-the-uk-usa-canada/",
+      "evidence": [
+        "Study-abroad WordPress category",
+        "Study-abroad topic in title or slug",
+        "Education in title or slug and a study destination in the excerpt or opening",
+        "Study destination or institution in title or slug and education in the excerpt or opening",
+        "Repeated study-abroad wording in article text, including the excerpt or opening"
+      ]
+    }
+  ],
+  "selected": [
+    20235,
+    20213,
+    20204,
+    20192,
+    20155,
+    20151,
+    19905,
+    19901,
+    19754,
+    19751,
+    19719,
+    19714,
+    19661,
+    19659,
+    19504,
+    19501,
+    19479,
+    19475,
+    19440,
+    19436,
+    19425,
+    19420,
+    19284,
+    19281,
+    19278,
+    19265,
+    19238,
+    19201,
+    19132,
+    19129,
+    19119,
+    19113,
+    18251,
+    18240,
+    18190,
+    18186,
+    17802,
+    17798,
+    16586,
+    16583,
+    16435
+  ],
+  "duplicates": [],
+  "needsReview": [],
+  "failed": [],
+  "imageErrors": []
+}
