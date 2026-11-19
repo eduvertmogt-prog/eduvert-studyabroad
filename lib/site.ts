@@ -10,8 +10,8 @@ export const contact = {
 };
 
 export const social = [
-  { label: "Facebook", href: "https://www.facebook.com/eduvertinstitute" },
-  { label: "Instagram", href: "https://www.instagram.com/eduvertonline/" },
+  { label: "Facebook", href: "https://www.facebook.com/share/1G6D9TV392/" },
+  { label: "Instagram", href: "https://www.instagram.com/eduvertoverseas/" },
   { label: "YouTube", href: "https://www.youtube.com/@eduvertonline" },
 ];
 
