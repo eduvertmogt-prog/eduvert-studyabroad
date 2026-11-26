@@ -1,15 +1,35 @@
 "use client";
 
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useRef, useState } from "react";
 import { contact, courseOptions, destinations } from "../lib/site";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-export function EnquiryForm() {
+type EnquiryFormProps = {
+  className?: string;
+  submitLabel?: string;
+  /** Controls the destination select. Values are the destination names in lib/site. */
+  destination?: string;
+  onDestinationChange?: (value: string) => void;
+  /** Called once the enquiry has been saved. The form keeps its values and stays locked. */
+  onSent?: (id: string | number | null) => void;
+};
+
+export function EnquiryForm({
+  className,
+  submitLabel = "Send enquiry",
+  destination,
+  onDestinationChange,
+  onSent,
+}: EnquiryFormProps = {}) {
   const [status, setStatus] = useState<Status>("idle");
+  const busy = useRef(false);
+  const leaving = status === "sent" && Boolean(onSent);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (busy.current) return;
+    busy.current = true;
     const form = event.currentTarget;
     const data = new FormData(form);
     setStatus("sending");
@@ -29,17 +49,31 @@ export function EnquiryForm() {
       });
       if (!response.ok) {
         setStatus("error");
+        busy.current = false;
+        return;
+      }
+      if (onSent) {
+        const saved = (await response.json().catch(() => null)) as { id?: string | number | null } | null;
+        setStatus("sent");
+        onSent(saved?.id ?? null);
         return;
       }
       form.reset();
       setStatus("sent");
+      busy.current = false;
     } catch {
       setStatus("error");
+      busy.current = false;
     }
   }
 
+  const destinationProps =
+    destination === undefined
+      ? { defaultValue: "" }
+      : { value: destination, onChange: (event: React.ChangeEvent<HTMLSelectElement>) => onDestinationChange?.(event.target.value) };
+
   return (
-    <form className="form-card" onSubmit={onSubmit}>
+    <form className={className ? `form-card ${className}` : "form-card"} onSubmit={onSubmit} aria-busy={status === "sending"}>
       <div className="form-grid">
         <label className="field">
           <span>Full name</span>
@@ -55,7 +89,7 @@ export function EnquiryForm() {
         </label>
         <label className="field">
           <span>Destination</span>
-          <select name="destination" defaultValue="">
+          <select name="destination" {...destinationProps}>
             <option value="">Not sure yet</option>
             {destinations.map((destination) => (
               <option key={destination.name} value={destination.name}>
@@ -79,8 +113,8 @@ export function EnquiryForm() {
           <span>Message</span>
           <textarea name="message" placeholder="Course level, intake, or the question you want answered." />
         </label>
-        <button className="btn btn-primary" type="submit" disabled={status === "sending"}>
-          {status === "sending" ? "Sending" : "Send enquiry"}{" "}
+        <button className="btn btn-primary" type="submit" disabled={status === "sending" || leaving}>
+          {status === "sending" ? "Sending" : leaving ? "Sent" : submitLabel}{" "}
           <span className="arrow" aria-hidden="true">→</span>
         </button>
       </div>
