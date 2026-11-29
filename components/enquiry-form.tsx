@@ -1,6 +1,7 @@
 "use client";
 
 import { type FormEvent, useRef, useState } from "react";
+import { enquiryProblem } from "../lib/enquiry-reply";
 import { enquiryAttribution } from "../lib/enquiry-context";
 import { contact, courseOptions, destinations } from "../lib/site";
 
@@ -27,6 +28,7 @@ export function EnquiryForm({
   formId = "contact-form",
 }: EnquiryFormProps = {}) {
   const [status, setStatus] = useState<Status>("idle");
+  const [problem, setProblem] = useState("");
   const busy = useRef(false);
   /** One ID per enquiry: kept across a retry after an error, so the enquiry is saved once; cleared once it is sent. */
   const submissionRef = useRef<string | null>(null);
@@ -57,6 +59,8 @@ export function EnquiryForm({
         }),
       });
       if (!response.ok) {
+        // A detail the visitor can fix is named; everything they typed stays in the form.
+        setProblem((await enquiryProblem(response))?.message ?? "");
         setStatus("error");
         busy.current = false;
         return;
@@ -141,7 +145,7 @@ export function EnquiryForm({
       ) : null}
       {status === "error" ? (
         <p className="form-note" role="alert">
-          The enquiry was not saved. Call {contact.phoneDisplay} or write to {contact.email}.
+          {problem || <>The enquiry was not saved. Call {contact.phoneDisplay} or write to {contact.email}.</>}
         </p>
       ) : null}
     </form>

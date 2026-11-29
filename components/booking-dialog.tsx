@@ -1,6 +1,7 @@
 "use client";
 
 import { type FormEvent, useEffect, useId, useRef, useState } from "react";
+import { enquiryProblem } from "../lib/enquiry-reply";
 import { enquiryAttribution } from "../lib/enquiry-context";
 import { contact, courseOptions, destinations } from "../lib/site";
 
@@ -10,6 +11,7 @@ export function BookingDialog({ open, onClose }: { open: boolean; onClose: () =>
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const [status, setStatus] = useState<Status>("idle");
+  const [problem, setProblem] = useState("");
   /** One ID per enquiry: kept across a retry after an error, so the enquiry is saved once; cleared once it is sent. */
   const submissionRef = useRef<string | null>(null);
 
@@ -50,6 +52,8 @@ export function BookingDialog({ open, onClose }: { open: boolean; onClose: () =>
         }),
       });
       if (!response.ok) {
+        // A detail the visitor can fix is named; everything they typed stays in the form.
+        setProblem((await enquiryProblem(response))?.message ?? "");
         setStatus("error");
         return;
       }
@@ -93,7 +97,7 @@ export function BookingDialog({ open, onClose }: { open: boolean; onClose: () =>
           <form className="booking-form" onSubmit={onSubmit}>
             {status === "error" ? (
               <p className="booking-alert" role="alert">
-                The enquiry was not saved. Call {contact.phoneDisplay} or write to {contact.email}.
+                {problem || <>The enquiry was not saved. Call {contact.phoneDisplay} or write to {contact.email}.</>}
               </p>
             ) : null}
             <label className="field">

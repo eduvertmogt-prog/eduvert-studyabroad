@@ -1,6 +1,7 @@
 "use client";
 
 import { type FormEvent, useEffect, useRef, useState } from "react";
+import { enquiryProblem } from "../lib/enquiry-reply";
 import { enquiryAttribution } from "../lib/enquiry-context";
 import { contact, courseOptions, destinations } from "../lib/site";
 
@@ -100,6 +101,13 @@ export function PersonalInvitation({ destination: preset, layout }: PersonalInvi
         }),
       });
       if (!response.ok) {
+        // A detail the visitor can fix: shown on that field, everything they typed stays.
+        const problem = await enquiryProblem(response);
+        if (problem?.field && problem.field in fieldCopy) {
+          setErrors((current) => ({ ...current, [problem.field as Field]: problem.message }));
+          setStatus("idle");
+          return;
+        }
         setStatus("error");
         return;
       }

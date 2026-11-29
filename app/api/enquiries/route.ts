@@ -1,6 +1,7 @@
 import { outboxSql } from "../../../lib/db";
 import { cleanAttribution, crmTargetFromEnv, drainOutbox, submissionIdFrom } from "../../../lib/crm-outbox";
 import { enquiryPayload, formAndIntent, mobileOk } from "../../../lib/enquiry-crm";
+import { MOBILE_MESSAGE } from "../../../lib/enquiry-reply";
 
 const limits = {
   name: 120,
@@ -37,12 +38,10 @@ export async function POST(request: Request) {
   const course = text(input.course, limits.course);
   const message = text(input.message, limits.message);
 
-  if (!name || !email || !mobile || !email.includes("@")) {
-    return Response.json({ error: "Name, email, and mobile are required." }, { status: 400 });
-  }
-  if (!mobileOk(mobile)) {
-    return Response.json({ error: "Enter a 10-digit mobile number, or include the country code with +." }, { status: 400 });
-  }
+  if (!name) return Response.json({ error: "Add your name.", field: "name" }, { status: 400 });
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return Response.json({ error: "Add a valid email.", field: "email" }, { status: 400 });
+  if (!mobile) return Response.json({ error: "Add a mobile number.", field: "mobile" }, { status: 400 });
+  if (!mobileOk(mobile)) return Response.json({ error: MOBILE_MESSAGE, field: "mobile" }, { status: 400 });
 
   const submissionId = submissionIdFrom(input.submissionId);
   const { formId, intent } = formAndIntent(input.formId);
