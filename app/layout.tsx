@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AttributionCapture } from "../components/attribution-capture";
 import { ChromeGate } from "../components/chrome-gate";
 import { Intro } from "../components/intro";
 import { landingPath } from "../lib/landing-route";
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <body>
+        <AttributionCapture />
         <script
           dangerouslySetInnerHTML={{
             __html:

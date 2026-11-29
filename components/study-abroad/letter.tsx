@@ -1,6 +1,7 @@
 "use client";
 
 import { type FormEvent, useEffect, useRef, useState } from "react";
+import { enquiryAttribution } from "../../lib/enquiry-context";
 import { contact, courseOptions, destinations } from "../../lib/site";
 import { useIn } from "../../lib/use-in";
 
@@ -17,6 +18,8 @@ const fieldCopy: Record<Field, string> = {
 export function Letter({ destination: preset }: { destination?: string }) {
   const root = useIn<HTMLElement>({ threshold: 0.02, once: true });
   const sendingRef = useRef(false);
+  /** One ID per enquiry: kept across a retry after an error, so the enquiry is saved once; cleared once it is sent. */
+  const submissionRef = useRef<string | null>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
   const [destination, setDestination] = useState(preset ?? "");
@@ -71,12 +74,16 @@ export function Letter({ destination: preset }: { destination?: string }) {
           destination: data.get("destination"),
           course: data.get("course"),
           message: data.get("message"),
+          submissionId: (submissionRef.current ??= crypto.randomUUID()),
+          formId: "study-abroad-letter",
+          attribution: enquiryAttribution(),
         }),
       });
       if (!response.ok) {
         setStatus("error");
         return;
       }
+      submissionRef.current = null;
       form.reset();
       setDestination("");
       setStatus("sent");

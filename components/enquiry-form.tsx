@@ -1,6 +1,7 @@
 "use client";
 
 import { type FormEvent, useRef, useState } from "react";
+import { enquiryAttribution } from "../lib/enquiry-context";
 import { contact, courseOptions, destinations } from "../lib/site";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -13,6 +14,8 @@ type EnquiryFormProps = {
   onDestinationChange?: (value: string) => void;
   /** Called once the enquiry has been saved. The form keeps its values and stays locked. */
   onSent?: (id: string | number | null) => void;
+  /** Which form this is, for the CRM: "contact-form" (contact page) or "landing-form" (/studyabroad). */
+  formId?: "contact-form" | "landing-form";
 };
 
 export function EnquiryForm({
@@ -21,9 +24,12 @@ export function EnquiryForm({
   destination,
   onDestinationChange,
   onSent,
+  formId = "contact-form",
 }: EnquiryFormProps = {}) {
   const [status, setStatus] = useState<Status>("idle");
   const busy = useRef(false);
+  /** One ID per enquiry: kept across a retry after an error, so the enquiry is saved once; cleared once it is sent. */
+  const submissionRef = useRef<string | null>(null);
   const leaving = status === "sent" && Boolean(onSent);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -45,6 +51,9 @@ export function EnquiryForm({
           destination: data.get("destination"),
           course: data.get("course"),
           message: data.get("message"),
+          submissionId: (submissionRef.current ??= crypto.randomUUID()),
+          formId: formId,
+          attribution: enquiryAttribution(),
         }),
       });
       if (!response.ok) {
@@ -54,10 +63,12 @@ export function EnquiryForm({
       }
       if (onSent) {
         const saved = (await response.json().catch(() => null)) as { id?: string | number | null } | null;
+        submissionRef.current = null;
         setStatus("sent");
         onSent(saved?.id ?? null);
         return;
       }
+      submissionRef.current = null;
       form.reset();
       setStatus("sent");
       busy.current = false;

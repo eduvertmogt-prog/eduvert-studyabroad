@@ -1,6 +1,7 @@
 "use client";
 
 import { type FormEvent, useEffect, useId, useRef, useState } from "react";
+import { enquiryAttribution } from "../lib/enquiry-context";
 import { contact, courseOptions, destinations } from "../lib/site";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -9,6 +10,8 @@ export function BookingDialog({ open, onClose }: { open: boolean; onClose: () =>
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const [status, setStatus] = useState<Status>("idle");
+  /** One ID per enquiry: kept across a retry after an error, so the enquiry is saved once; cleared once it is sent. */
+  const submissionRef = useRef<string | null>(null);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -41,12 +44,16 @@ export function BookingDialog({ open, onClose }: { open: boolean; onClose: () =>
           destination: data.get("destination"),
           course: data.get("course"),
           message: data.get("message"),
+          submissionId: (submissionRef.current ??= crypto.randomUUID()),
+          formId: "booking-dialog",
+          attribution: enquiryAttribution(),
         }),
       });
       if (!response.ok) {
         setStatus("error");
         return;
       }
+      submissionRef.current = null;
       form.reset();
       setStatus("sent");
     } catch {

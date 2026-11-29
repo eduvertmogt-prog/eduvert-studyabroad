@@ -70,6 +70,7 @@ export function LandingForm() {
         </p>
       </div>
       <EnquiryForm
+        formId="landing-form"
         className="lp-form-body"
         submitLabel="Get Free Counselling"
         destination={destination}
