@@ -1,5 +1,5 @@
-/** The phone wording agreed for Study Abroad; the same sentence is used by the site and by the CRM. */
-export const MOBILE_MESSAGE = "Enter a 10-digit Indian mobile number, or an international number starting with + and the country code.";
+/** The phone wording shared by both sites and the CRM (lib/enquiry-contact.ts). */
+export { MOBILE_MESSAGE } from "./enquiry-contact";
 
 /**
  * Why the enquiry route refused a submission, when the visitor can fix it (a 400 with a field). Anything else (the site

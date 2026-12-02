@@ -3,6 +3,8 @@
 import { type FormEvent, useEffect, useId, useRef, useState } from "react";
 import { enquiryProblem } from "../lib/enquiry-reply";
 import { enquiryAttribution } from "../lib/enquiry-context";
+import { checkContact, displayIndianMobile } from "../lib/enquiry-contact";
+import { enquiryContactRules, enquiryErrors, type EnquiryField } from "../lib/enquiry-intake";
 import { contact, courseOptions, destinations } from "../lib/site";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -12,6 +14,9 @@ export function BookingDialog({ open, onClose }: { open: boolean; onClose: () =>
   const titleId = useId();
   const [status, setStatus] = useState<Status>("idle");
   const [problem, setProblem] = useState("");
+  const [invalid, setInvalid] = useState<Partial<Record<EnquiryField, string>>>({});
+  /** Set for a phone-only enquiry: the number the counsellor will call. */
+  const [callNumber, setCallNumber] = useState("");
   /** One ID per enquiry: kept across a retry after an error, so the enquiry is saved once; cleared once it is sent. */
   const submissionRef = useRef<string | null>(null);
 
@@ -34,15 +39,27 @@ export function BookingDialog({ open, onClose }: { open: boolean; onClose: () =>
     if (status === "sending") return;
     const form = event.currentTarget;
     const data = new FormData(form);
+    // Only the mobile number is required. A name or email the visitor typed must still be valid.
+    const contact = checkContact({ name: data.get("name"), email: data.get("email"), phone: data.get("mobile") }, enquiryContactRules);
+    if (!contact.ok) {
+      const errors = enquiryErrors(contact.errors);
+      setInvalid(errors);
+      setProblem(Object.values(errors).join(" "));
+      setStatus("error");
+      const first = (["name", "email", "mobile"] as const).find((field) => errors[field]);
+      if (first) form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      return;
+    }
+    setInvalid({});
     setStatus("sending");
     try {
       const response = await fetch("/api/enquiries", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
-          name: data.get("name"),
-          email: data.get("email"),
-          mobile: data.get("mobile"),
+          name: contact.name,
+          email: contact.email,
+          mobile: contact.phone,
           destination: data.get("destination"),
           course: data.get("course"),
           message: data.get("message"),
@@ -59,6 +76,7 @@ export function BookingDialog({ open, onClose }: { open: boolean; onClose: () =>
       }
       submissionRef.current = null;
       form.reset();
+      setCallNumber(contact.incomplete ? displayIndianMobile(contact.phone) : "");
       setStatus("sent");
     } catch {
       setStatus("error");
@@ -88,30 +106,47 @@ export function BookingDialog({ open, onClose }: { open: boolean; onClose: () =>
         </div>
         {status === "sent" ? (
           <div className="booking-done" role="status">
-            <p>Enquiry received. A counsellor can reply by email, phone, or WhatsApp.</p>
+            {callNumber ? (
+              <p>
+                Enquiry received. A counsellor will call you on <strong>{callNumber}</strong>.
+              </p>
+            ) : (
+              <p>Enquiry received. A counsellor can reply by email, phone, or WhatsApp.</p>
+            )}
             <button className="btn btn-secondary" type="button" onClick={onClose}>
               Done
             </button>
           </div>
         ) : (
-          <form className="booking-form" onSubmit={onSubmit}>
+          <form className="booking-form" onSubmit={onSubmit} noValidate>
             {status === "error" ? (
               <p className="booking-alert" role="alert">
                 {problem || <>The enquiry was not saved. Call {contact.phoneDisplay} or write to {contact.email}.</>}
               </p>
             ) : null}
+            <p className="booking-lead" id={`${titleId}-note`}>
+              Only your mobile number is needed. Your name and email help the counsellor prepare.
+            </p>
             <label className="field">
               <span>Full name</span>
-              <input name="name" type="text" autoComplete="name" required />
+              <input name="name" type="text" autoComplete="name" aria-invalid={invalid.name ? true : undefined} />
             </label>
             <div className="booking-pair">
               <label className="field">
                 <span>Email</span>
-                <input name="email" type="email" autoComplete="email" required />
+                <input name="email" type="email" autoComplete="email" aria-invalid={invalid.email ? true : undefined} />
               </label>
               <label className="field">
                 <span>Mobile</span>
-                <input name="mobile" type="tel" autoComplete="tel" inputMode="tel" required />
+                <input
+                  name="mobile"
+                  type="tel"
+                  autoComplete="tel"
+                  inputMode="tel"
+                  required
+                  aria-invalid={invalid.mobile ? true : undefined}
+                  aria-describedby={`${titleId}-note`}
+                />
               </label>
             </div>
             <div className="booking-pair">

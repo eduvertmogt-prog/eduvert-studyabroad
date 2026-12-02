@@ -3,16 +3,19 @@
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { enquiryProblem } from "../lib/enquiry-reply";
 import { enquiryAttribution } from "../lib/enquiry-context";
+import { checkContact, displayIndianMobile, MOBILE_MESSAGE } from "../lib/enquiry-contact";
+import { enquiryContactRules, enquiryErrors } from "../lib/enquiry-intake";
 import { contact, courseOptions, destinations } from "../lib/site";
 
 type Status = "idle" | "sending" | "sent" | "error";
 type Field = "name" | "email" | "mobile";
 type Errors = Partial<Record<Field, string>>;
 
+/** The messages a field can show (the server names the field when it refuses one). */
 const fieldCopy: Record<Field, string> = {
-  name: "Add your name.",
-  email: "Add a valid email.",
-  mobile: "Add a mobile number.",
+  name: enquiryContactRules.nameMessage,
+  email: enquiryContactRules.emailMessage,
+  mobile: MOBILE_MESSAGE,
 };
 
 type PersonalInvitationProps = {
@@ -27,6 +30,8 @@ export function PersonalInvitation({ destination: preset, layout }: PersonalInvi
   const submissionRef = useRef<string | null>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
+  /** Set for a phone-only enquiry: the number the counsellor will call. */
+  const [callNumber, setCallNumber] = useState("");
   const [destination, setDestination] = useState(preset ?? "");
 
   useEffect(() => {
@@ -68,17 +73,13 @@ export function PersonalInvitation({ destination: preset, layout }: PersonalInvi
     if (sendingRef.current) return;
     const form = event.currentTarget;
     const data = new FormData(form);
-    const name = String(data.get("name") ?? "").trim();
-    const email = String(data.get("email") ?? "").trim();
-    const mobile = String(data.get("mobile") ?? "").trim();
-    const next: Errors = {};
-    if (!name) next.name = fieldCopy.name;
-    if (!email || !email.includes("@")) next.email = fieldCopy.email;
-    if (!mobile) next.mobile = fieldCopy.mobile;
+    // Only the mobile number is required. A name or email the visitor typed must still be valid.
+    const contact = checkContact({ name: data.get("name"), email: data.get("email"), phone: data.get("mobile") }, enquiryContactRules);
+    const next: Errors = contact.ok ? {} : enquiryErrors(contact.errors);
     setErrors(next);
-    if (Object.keys(next).length > 0) {
-      const first = (Object.keys(next) as Field[])[0];
-      form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+    if (!contact.ok) {
+      const first = (["name", "email", "mobile"] as const).find((field) => next[field]);
+      if (first) form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
 
@@ -89,9 +90,9 @@ export function PersonalInvitation({ destination: preset, layout }: PersonalInvi
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
-          name,
-          email,
-          mobile,
+          name: contact.name,
+          email: contact.email,
+          mobile: contact.phone,
           destination: data.get("destination"),
           course: data.get("course"),
           message: data.get("message"),
@@ -114,6 +115,7 @@ export function PersonalInvitation({ destination: preset, layout }: PersonalInvi
       submissionRef.current = null;
       form.reset();
       setDestination("");
+      setCallNumber(contact.incomplete ? displayIndianMobile(contact.phone) : "");
       setStatus("sent");
     } catch {
       setStatus("error");
@@ -162,7 +164,13 @@ export function PersonalInvitation({ destination: preset, layout }: PersonalInvi
             <div className="invite-done" role="status">
               <p className="eyebrow">Enquiry received</p>
               <p className="invite-done-title">We&apos;ll take it from here.</p>
-              <p>A counsellor can reply by email, phone, or WhatsApp.</p>
+              {callNumber ? (
+                <p>
+                  A counsellor will call you on <strong>{callNumber}</strong>.
+                </p>
+              ) : (
+                <p>A counsellor can reply by email, phone, or WhatsApp.</p>
+              )}
               <button
                 type="button"
                 className="btn btn-secondary"
@@ -184,6 +192,9 @@ export function PersonalInvitation({ destination: preset, layout }: PersonalInvi
                   The enquiry was not saved. Call {contact.phoneDisplay} or write to {contact.email}.
                 </p>
               ) : null}
+              <p className="invite-note invite-lead invite-rise" id="consult-fields-note" style={{ transitionDelay: "290ms" }}>
+                Only your mobile number is needed. Your name and email help the counsellor prepare.
+              </p>
               <div className="invite-fields">
                 <label className={`invite-field invite-rise${errors.name ? " is-invalid" : ""}`} style={{ transitionDelay: "300ms" }}>
                   <span>Full name</span>
@@ -229,7 +240,7 @@ export function PersonalInvitation({ destination: preset, layout }: PersonalInvi
                       autoComplete="tel"
                       inputMode="tel"
                       aria-invalid={errors.mobile ? true : undefined}
-                      aria-describedby={errors.mobile ? "consult-mobile-error" : undefined}
+                      aria-describedby={errors.mobile ? "consult-mobile-error consult-fields-note" : "consult-fields-note"}
                       onChange={() => clearError("mobile")}
                     />
                     {errors.mobile ? (

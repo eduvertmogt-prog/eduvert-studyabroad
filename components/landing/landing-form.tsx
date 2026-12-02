@@ -49,9 +49,10 @@ export function LandingForm() {
     window.dispatchEvent(new CustomEvent<string>(destinationSyncEvent, { detail: destination }));
   }, [destination]);
 
-  function onSent(id: string | number | null) {
+  function onSent(id: string | number | null, sent: { callNumber: string }) {
     try {
-      sessionStorage.setItem(enquirySentKey, JSON.stringify({ id, at: Date.now() }));
+      // callNumber is set for a phone-only enquiry, so the thank-you page can say which number the team will call.
+      sessionStorage.setItem(enquirySentKey, JSON.stringify({ id, at: Date.now(), callNumber: sent.callNumber || undefined }));
     } catch {
       /* storage unavailable: the thank-you page falls back to neutral copy */
     }

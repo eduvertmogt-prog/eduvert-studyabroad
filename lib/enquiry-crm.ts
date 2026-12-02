@@ -17,14 +17,11 @@ export function formAndIntent(raw: unknown): { formId: string; intent: string } 
   return { formId, intent: FORMS[formId] ?? "counselling" };
 }
 
-/** "+91..." for a 10-digit Indian mobile (with or without 0 / 91), or an international number written with +. */
-export function mobileOk(raw: string): boolean {
-  const trimmed = raw.trim();
-  const digits = trimmed.replace(/\D/g, "");
-  if (trimmed.startsWith("+")) return digits.startsWith("91") ? /^91[6-9]\d{9}$/.test(digits) : /^[1-9]\d{6,14}$/.test(digits);
-  return /^(0|91)?[6-9]\d{9}$/.test(digits);
-}
-
+/**
+ * The enquiry as saved in crm_outbox and sent to the CRM. `mobile` is already "+91XXXXXXXXXX" (lib/enquiry-contact.ts).
+ * A phone-only enquiry (name and/or email left empty) is sent the same way, with `contact.name` as "" and
+ * `contact.email` left out; the CRM files it as Incomplete from the missing details.
+ */
 export function enquiryPayload(input: {
   submissionId: string;
   formId: string;
@@ -51,7 +48,7 @@ export function enquiryPayload(input: {
     formVersion: "2026-11",
     intent: input.intent,
     submittedAt: input.submittedAt,
-    contact: { name: input.name, phone: input.mobile, email: input.email },
+    contact: { name: input.name, phone: input.mobile, ...(input.email ? { email: input.email } : {}) },
     program: country ? { kind: "destination", slug: country.path, label: country.name } : null,
     message: notes.length ? notes.join("\n") : null,
     attribution: input.attribution,

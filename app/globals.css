@@ -3306,6 +3306,11 @@ html:not(.js) .why-m-nav {
   font-size: 0.92rem;
 }
 
+/* The line above an enquiry form's fields: only the mobile number is needed. */
+.form-card > .form-note.form-lead {
+  margin: 0 0 0.9rem;
+}
+
 .booking-dialog {
   display: none;
   width: min(36rem, calc(100% - 1.5rem));
@@ -6393,6 +6398,11 @@ html.js .faq-index.is-in .faq-rule {
 
 .invite-note a {
   color: var(--color-ink);
+}
+
+/* Above the fields: only the mobile number is needed. */
+.invite-note.invite-lead {
+  margin: -0.5rem 0 1rem;
 }
 
 .invite-done {
