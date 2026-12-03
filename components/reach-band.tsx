@@ -6,8 +6,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
 import { openBooking } from "../lib/booking";
-import type { PageDoc } from "../ve/schema";
-import { ve, veCounter, veImage, veText } from "../ve/attrs";
+import type { PageDoc } from "../ve/core/schema";
+import { ve, veCounter, veImage, veText } from "../ve/core/attrs";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -516,9 +516,9 @@ export function ReachBand({ doc = null }: { doc?: PageDoc | null }) {
               </span>
               <span className="reach-line reach-line-mark">
                 <span className="reach-reveal">
-                  <span {...ve("reach.title.lead", "text", "Heading line 2")}>{veText(doc, "reach.title.lead", "A clearer")}</span>{" "}
+                  <span {...ve("reach.title.lead", "text", "Heading line 2", { max: 24, group: "reach-title-2" })}>{veText(doc, "reach.title.lead", "A clearer")}</span>{" "}
                   <span className="reach-mark">
-                    <span {...ve("reach.title.mark", "text", "Underlined words")}>{veText(doc, "reach.title.mark", "way forward.")}</span>
+                    <span {...ve("reach.title.mark", "text", "Underlined words", { max: 24, group: "reach-title-2", note: "These words carry the drawn underline; it stretches to fit them." })}>{veText(doc, "reach.title.mark", "way forward.")}</span>
                     <svg className="reach-scribble" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true">
                       <path
                         pathLength="1"

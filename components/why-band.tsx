@@ -3,6 +3,7 @@
 import "../lib/server-raf";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { PINNED_WHY } from "../ve/site";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
 import { reasons } from "../lib/site";
@@ -550,7 +551,7 @@ export function WhyBand() {
   );
 
   return (
-    <section className="why section" id="why" aria-labelledby="why-title" ref={root}>
+    <section className="why section" id="why" aria-labelledby="why-title" ref={root} data-ve-lock="geometry" data-ve-note={PINNED_WHY}>
       <div className="why-hold">
       <div className="shell why-grid">
         <div className="why-col">

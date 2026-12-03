@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { openBooking } from "../lib/booking";
 import { countries } from "../lib/countries";
 import gsap from "gsap";
+import { PINNED_WHY } from "../ve/site";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -651,7 +652,7 @@ export function HeroFlight() {
   );
 
   return (
-    <section className="flight" id="top" ref={root} aria-labelledby="flight-title">
+    <section className="flight" id="top" ref={root} aria-labelledby="flight-title" data-ve-lock="geometry" data-ve-note={PINNED_WHY}>
         <div className="flight-viewport">
         <div className="flight-wash" aria-hidden="true" />
         <svg className="flight-trail" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
