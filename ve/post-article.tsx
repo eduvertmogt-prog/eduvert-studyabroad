@@ -6,7 +6,7 @@ import { ReadingProgress } from "@/components/blog/progress";
 import { formatBlogDate } from "@/lib/blog/articles";
 import type { BlogArticle } from "@/lib/blog/types";
 import { ve, veListAttrs } from "./core/attrs";
-import { headingIds, lines, numberedStart, parseInline, POST_BLOCK_LABEL, POST_BODY, postFromDoc, safeHref, tableRows, type PostBlock } from "./core/post";
+import { headingIds, lines, listItems, numberedStart, parseInline, wordCount, POST_BLOCK_LABEL, POST_BODY, postFromDoc, safeHref, tableRows, type PostBlock } from "./core/post";
 import type { PageDoc } from "./core/schema";
 
 /**
@@ -58,9 +58,18 @@ function Block({ block, index, ids }: { block: PostBlock; index: number; ids: Ma
       const { start, items } = block.kind === "numbered" ? numberedStart(block.text) : { start: undefined, items: lines(block.text) };
       return (
         <Tag start={start} {...item} {...text} {...fmt("lines", block.text)}>
-          {items.map((line, i) => (
+          {listItems(items).map((entry, i) => (
             <li key={i}>
-              <Inline text={line} />
+              <Inline text={entry.text} />
+              {entry.sub.length ? (
+                <Tag>
+                  {entry.sub.map((line, j) => (
+                    <li key={j}>
+                      <Inline text={line} />
+                    </li>
+                  ))}
+                </Tag>
+              ) : null}
             </li>
           ))}
         </Tag>
@@ -89,6 +98,13 @@ function Block({ block, index, ids }: { block: PostBlock; index: number; ids: Ma
         <blockquote {...item} {...text} {...fmt("inline", block.text)}>
           <Inline text={block.text} />
         </blockquote>
+      );
+    case "spacer":
+      // An empty line between blocks (imported articles use them for spacing); selectable so staff can remove it.
+      return (
+        <p {...item} {...ve(id, "box", `Empty line ${index + 1}`)}>
+          {"\u00a0"}
+        </p>
       );
     case "image":
       return block.image?.src ? (
@@ -124,7 +140,9 @@ export function PostArticle({ doc, coded }: { doc: PageDoc | null; coded: BlogAr
     b.kind === "heading" || b.kind === "subheading" || b.kind === "minorheading" ? [{ id: ids.get(b.key)!, text: b.text, level: (b.kind === "heading" ? 2 : b.kind === "subheading" ? 3 : 4) as 2 | 3 | 4 }] : [],
   );
   const showToc = toc.length >= 2;
-  const words = post.blocks.map((b) => b.text).join(" ").split(/\s+/).filter(Boolean).length;
+  // An imported post keeps the original reading time unless its words changed noticeably.
+  const words = wordCount(post.blocks);
+  const minutes = coded && Math.abs(words / 220 - coded.readingTime) < 0.75 + coded.readingTime * 0.15 ? coded.readingTime : Math.max(1, Math.round(words / 220));
   const image = post.image ?? (coded?.imageUrl ? { src: coded.imageUrl, alt: coded.imageAlt } : null);
   return (
     <main id="content" className="journal-article">
@@ -141,10 +159,10 @@ export function PostArticle({ doc, coded }: { doc: PageDoc | null; coded: BlogAr
             </nav>
             <p className="journal-meta article-kicker">
               <span {...ve("post.category", "text", "Category", { max: 40 })}>{post.category}</span>
-              <time dateTime={post.date} {...ve("post.date", "text", "Date (YYYY-MM-DD)", { max: 10, note: "Write the date as YYYY-MM-DD. Visitors see it written out." })}>
+              <time dateTime={post.date} data-ve-format="date" data-ve-source={post.date} data-ve-date-order="dmy" {...ve("post.date", "text", "Date (YYYY-MM-DD)", { max: 10, note: "Write the date as YYYY-MM-DD. Visitors see it written out." })}>
                 {formatBlogDate(post.date)}
               </time>
-              <span className="article-reading">{Math.max(1, Math.round(words / 220))} min read</span>
+              <span className="article-reading">{minutes} min read</span>
             </p>
             <h1 {...ve("post.title", "text", "Title", { max: 140 })}>{post.title}</h1>
             <p className="article-excerpt" {...ve("post.summary", "text", "Summary", { max: 320, note: "Also shown on the journal list and in search results." })}>
