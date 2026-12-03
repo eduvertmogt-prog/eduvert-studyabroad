@@ -24,7 +24,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script
           dangerouslySetInnerHTML={{
             __html:
-              '(function(){try{document.documentElement.classList.add("js");var p=location.pathname;if(p==="' +
+              '(function(){try{document.documentElement.classList.add("js");var p=location.pathname;if(/[?&]ve=/.test(location.search)||p==="/edit"){document.documentElement.classList.add("intro-skip");return}if(p==="' +
               landingPath +
               '"||p.indexOf("' +
               landingPath +
