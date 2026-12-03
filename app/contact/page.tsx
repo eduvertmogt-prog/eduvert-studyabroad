@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { EnquiryForm } from "../../components/enquiry-form";
 import { contact } from "../../lib/site";
 import "@/app/contact.css";
+import { vePage } from "@/ve/core/page";
+import { docForPage, seoOverrides } from "@/ve/core/server";
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   title: "Contact Eduvert Study Abroad",
   description: "Call, email, or visit Eduvert at Haware Centurion Mall, Seawoods, Navi Mumbai.",
 };
@@ -11,7 +13,7 @@ export const metadata: Metadata = {
 const mapHref =
   "https://www.google.com/maps/search/?api=1&query=Haware+Centurion+Mall+Seawoods+Navi+Mumbai+400706";
 
-export default function ContactPage() {
+function ContactPage() {
   return (
     <main className="contact-page" id="content">
       <section className="contact-section" aria-labelledby="contact-title">
@@ -49,4 +51,19 @@ export default function ContactPage() {
       </section>
     </main>
   );
+}
+
+
+/** Search and sharing fields staff set in the editor, over the coded ones. */
+export async function generateMetadata({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
+  const { doc } = await docForPage("/contact", await searchParams);
+  return { ...metadata, ...seoOverrides(doc) };
+}
+
+// Visitors get the published edits (one KV read); signed-in staff in the editor get the draft.
+const EditablePage = vePage({ path: "/contact" }, ContactPage);
+
+// Declared in this file (not only re-exported) so the build attaches this page's own stylesheet to it.
+export default async function Route(props: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  return EditablePage(props);
 }

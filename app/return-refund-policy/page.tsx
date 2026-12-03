@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { PolicyPage } from "../../components/policy-page";
+import { vePage } from "@/ve/core/page";
+import { docForPage, seoOverrides } from "@/ve/core/server";
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   title: "Return and Refund Policy | Eduvert Study Abroad",
   description: "Refunds for Eduvert study abroad counselling, separate from university and visa fees.",
 };
 
-export default function RefundPage() {
+function RefundPage() {
   return (
     <PolicyPage
       eyebrow="Refunds"
@@ -26,3 +28,13 @@ export default function RefundPage() {
     </PolicyPage>
   );
 }
+
+
+/** Search and sharing fields staff set in the editor, over the coded ones. */
+export async function generateMetadata({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
+  const { doc } = await docForPage("/return-refund-policy", await searchParams);
+  return { ...metadata, ...seoOverrides(doc) };
+}
+
+// Visitors get the published edits (one KV read); signed-in staff in the editor get the draft.
+export default vePage({ path: "/return-refund-policy" }, RefundPage);

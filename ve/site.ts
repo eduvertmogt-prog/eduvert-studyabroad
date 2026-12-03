@@ -70,7 +70,43 @@ export interface DocEntry {
   usedBy?: string[]
 }
 
+/** Coded pages prepared for the editor (every element is prepared by the build plugin; see vite.config.ts). */
+const PAGES: { path: string; title: string; group: string }[] = [
+  { path: "/study-abroad", title: "Study abroad", group: "Main pages" },
+  { path: "/about", title: "About", group: "Main pages" },
+  { path: "/contact", title: "Contact", group: "Main pages" },
+  { path: "/exams", title: "Exams (IELTS, TOEFL, PTE)", group: "Main pages" },
+  { path: "/blogs", title: "Journal (list of articles)", group: "Main pages" },
+  { path: "/privacy-policy", title: "Privacy policy", group: "Policies" },
+  { path: "/terms-and-conditions", title: "Terms and conditions", group: "Policies" },
+  { path: "/cancellation-policy", title: "Cancellation policy", group: "Policies" },
+  { path: "/return-refund-policy", title: "Return and refund policy", group: "Policies" },
+]
+/** Pages that share one coded design: a template holds the shared look, each page its own words. */
+const COUNTRIES = [
+  { path: "/study-in-united-kingdom", title: "Study in the United Kingdom" },
+  { path: "/study-in-usa", title: "Study in the USA" },
+  { path: "/study-in-canada", title: "Study in Canada" },
+  { path: "/study-in-australia", title: "Study in Australia" },
+  { path: "/study-in-ireland", title: "Study in Ireland" },
+  { path: "/study-in-france", title: "Study in France" },
+  { path: "/study-in-new-zealand", title: "Study in New Zealand" },
+]
+const EXAMS = [
+  { path: "/exams/ielts", title: "IELTS" },
+  { path: "/exams/toefl", title: "TOEFL" },
+  { path: "/exams/pte", title: "PTE Academic" },
+]
+const SHARED_DESIGN = (what: string) => ({
+  elements: { "*": { lock: "content" as const, why: `This is the shared ${what} design: colours, sizes and spacing change on every ${what} page. Words and photos are edited on each page.` } },
+})
+
 const docs: Record<string, DocEntry> = {
+  ...Object.fromEntries(PAGES.map((p) => [`page:${p.path}`, { kind: "fixed" as const, title: p.title, path: p.path, group: p.group }])),
+  ...Object.fromEntries(COUNTRIES.map((c) => [`page:${c.path}`, { kind: "fixed" as const, title: c.title, path: c.path, group: "Country pages", template: "country" }])),
+  ...Object.fromEntries(EXAMS.map((e) => [`page:${e.path}`, { kind: "fixed" as const, title: e.title, path: e.path, group: "Exam pages", template: "exam" }])),
+  "template:country": { kind: "template", title: "Country page design (shared by 7 countries)", path: COUNTRIES[0].path, group: "Shared templates", usedBy: COUNTRIES.map((c) => c.path), rules: SHARED_DESIGN("country") },
+  "template:exam": { kind: "template", title: "Exam page design (shared by 3 exams)", path: EXAMS[0].path, group: "Shared templates", usedBy: EXAMS.map((e) => e.path), rules: SHARED_DESIGN("exam") },
   "page:/": {
     kind: "fixed",
     title: "Home page",
@@ -100,7 +136,8 @@ export const SITE_RULES = {
   /** Pages staff build from the section library live under this address. */
   composedPrefix: "/p",
   composedRules: { sections: { allowed: SECTION_ORDER, max: 30 } } satisfies DocRules,
-  postRules: {} satisfies DocRules,
+  /** Blog posts made or imported in the editor live under this address (rules: ve/core/post.ts). */
+  postPrefix: "/blogs",
   /** Addresses staff can never take for a new page. */
   reservedPaths: ["/edit", "/media", "/api", "/admin", "/_next", "/blogs", "/exams", "/studyabroad"],
 }

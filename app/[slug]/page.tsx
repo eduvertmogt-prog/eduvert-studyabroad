@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CountryView } from "@/components/country-view";
 import { countries, getCountryByPath } from "@/lib/countries";
+import { vePage } from "@/ve/core/page";
+import { docForPage, seoOverrides } from "@/ve/core/server";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -13,7 +15,7 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+async function codedMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const country = getCountryByPath(slug);
   if (!country) return {};
@@ -23,7 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function Page({ params }: PageProps) {
+async function Page({ params }: PageProps) {
   const { slug } = await params;
   const country = getCountryByPath(slug);
   if (!country) notFound();
@@ -49,3 +51,13 @@ export default async function Page({ params }: PageProps) {
     </>
   );
 }
+
+/** Search and sharing fields staff set in the editor, over the coded ones. */
+export async function generateMetadata(props: PageProps & { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
+  const { slug } = await props.params;
+  const { doc } = await docForPage(`/${slug}`, await props.searchParams);
+  return { ...(await codedMetadata(props)), ...seoOverrides(doc) };
+}
+
+// Every country page shares one design (template "country"); each page keeps its own words.
+export default vePage({ path: (p) => `/${p.slug}`, template: "country" }, Page);

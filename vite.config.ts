@@ -18,6 +18,7 @@ const VE_EXCLUDE = [
   // Forms send enquiries to the CRM; their fields and wording stay in code.
   "components/booking-dialog.tsx",
   "components/enquiry-form.tsx",
+  "components/study-abroad/letter.tsx",
 ];
 
 export default defineConfig({
