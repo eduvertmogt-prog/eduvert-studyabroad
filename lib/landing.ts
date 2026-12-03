@@ -11,50 +11,28 @@ import { countries } from "./countries";
 export const approach = [
   {
     title: "Your goals, first",
+    short: "Subject, career, budget and intake.",
     text: "Counselling starts with what you want the degree to do for you: the subject, the career direction, the budget, and the intake you can realistically make.",
   },
   {
     title: "University and programme selection",
+    short: "Reach, match and safer options.",
     text: "A realistic list of reach, match, and safer options, chosen around your academic profile. Not a catalogue of every campus that will take an application.",
   },
   {
     title: "Application planning",
+    short: "Deadlines, documents, the right order.",
     text: "Deadlines, documents, and the order in which applications should go out, mapped to the intake you are aiming for.",
   },
   {
     title: "Education financing guidance",
+    short: "Costs, funding and scholarship questions.",
     text: "Tuition, living costs, and the funding questions worth asking. Where scholarships exist, they are looked at for your profile. Amounts are confirmed case by case.",
   },
   {
     title: "Visa preparation support",
+    short: "Documents, funds and interview prep.",
     text: "Once an offer is in hand, preparation for that country’s student visa: the documents, the funds, and the interview where the process includes one.",
-  },
-];
-
-export const landingServices = [
-  {
-    title: "University Shortlisting",
-    lede: "Universities and programmes weighed against your goals and academic profile.",
-    text: "Grades, test scores, work experience, and budget are set against what each programme asks for. The result is a shortlist you can defend, with reach, match, and safer options, rather than a long list of names.",
-    points: ["Course and country fit", "Eligibility against entry requirements", "Reach, match, and safer options"],
-  },
-  {
-    title: "Education Financing",
-    lede: "A clear view of what studying abroad will cost, and how it might be funded.",
-    text: "Tuition is only part of the picture. Living costs, country-specific expenses, visa funds, and available funding all shape what makes sense. Where a scholarship or other funding exists, counselling looks at whether it fits your profile.",
-    points: ["Tuition and living-cost planning", "Scholarships where they exist", "Funds the visa will ask to see"],
-  },
-  {
-    title: "Application Guidance",
-    lede: "Documents, requirements, and deadlines, prepared in the right order.",
-    text: "Each university sets its own requirements. Counselling maps what every shortlisted application needs, from transcripts and English scores to a statement of purpose and references, and plans when each one should go out.",
-    points: ["Requirement checks per programme", "Statement of purpose and documents", "Intake and deadline planning"],
-  },
-  {
-    title: "Visa Preparation",
-    lede: "Preparation for the student visa once an offer is in hand.",
-    text: "Each country runs its own student visa process. Eduvert helps you prepare the document file, understand the funds you need to show, and get ready for an interview where the process includes one. The decision rests with the immigration authorities.",
-    points: ["Document checklist", "Proof of funds", "Interview preparation where required"],
   },
 ];
 
@@ -95,6 +73,12 @@ const countryPhotos: Record<string, LandingPhoto> = {
   nz: photo("nz", "/studyabroad", 1600, 1019, "Mitre Peak rising above the still water of Milford Sound in Fiordland, New Zealand."),
 };
 
+const shortNames: Record<string, string> = {
+  uk: "UK",
+  usa: "USA",
+  nz: "New Zealand",
+};
+
 export const campusPhoto = photo(
   "campus",
   "/study-abroad",
@@ -103,26 +87,70 @@ export const campusPhoto = photo(
   "Students with backpacks walking together across a university campus.",
 );
 
-export const deskPhoto: LandingPhoto = {
-  webp: ["/studyabroad/desk-sm.webp", "/studyabroad/desk.webp"],
-  jpg: ["/studyabroad/desk-sm.jpg", "/studyabroad/desk.jpg"],
-  widths: [640, 1024],
-  width: 1024,
-  height: 558,
-  alt: "An open notebook, highlighted course notes, and a laptop on a study desk.",
+/*
+ * People photographs, from Pexels under the Pexels License (photo IDs 13771314, 7616706,
+ * 10028387). They illustrate the page only: none is shown or captioned as an
+ * Eduvert student, counsellor, or review. Cropped and re-encoded for this page.
+ */
+function people(name: string, width: number, height: number, widths: [number, number], alt: string): LandingPhoto {
+  return {
+    webp: [`/studyabroad/${name}-sm.webp`, `/studyabroad/${name}.webp`],
+    jpg: [`/studyabroad/${name}-sm.jpg`, `/studyabroad/${name}.jpg`],
+    widths,
+    width,
+    height,
+    alt,
+  };
+}
+
+export const peoplePhotos = {
+  student: people("student", 1200, 1500, [640, 1200], "A smiling graduate in a cap and gown holding up her degree certificate."),
+  campusWalk: people("campus-walk", 1600, 1067, [800, 1600], "A smiling student with a backpack and notebooks on a leafy campus."),
+  departure: people("departure", 1200, 1500, [640, 1200], "A student wheeling a pink suitcase into an international airport terminal."),
 };
 
+/**
+ * Rupees per unit of each currency the cost ranges are written in. Reference rates of
+ * 2 December 2026 (European Central Bank, via frankfurter.app). Refresh them when the
+ * country cost ranges are updated.
+ */
+export const inrRates = { "£": 121.06, $: 92.99, "€": 100.95, CAD: 65.23, AUD: 61.61, NZD: 50.42 } as const;
+export const inrRatesDate = "2 December 2026";
+
+/**
+ * Turns a published tuition range such as "£11–38k" or "CAD 16–50k" into rupees in lakhs,
+ * so the budget finder works from the same figures the country pages show.
+ */
+function tuitionInLakhs(range: string): [number, number] | null {
+  const match = range.match(/^(£|\$|€|CAD |AUD |NZD )(\d+(?:\.\d+)?)–(\d+(?:\.\d+)?)k$/);
+  if (!match) return null;
+  const rate = inrRates[match[1].trim() as keyof typeof inrRates];
+  const toLakhs = (thousands: string) => (Number(thousands) * 1000 * rate) / 100000;
+  return [Math.floor(toLakhs(match[2])), Math.ceil(toLakhs(match[3]))];
+}
+
 /** The seven destinations, in the order the site already uses. `name` matches the form's option values. */
-export const landingCountries = countries.map((country) => {
-  const firstIntake = country.intakes[0]?.title ?? "";
-  return {
-    slug: country.slug,
-    name: country.name,
-    intake: firstIntake,
-    afterStudy: country.planning.afterStudy,
-    photo: countryPhotos[country.slug],
-  };
-});
+export const landingCountries = countries.map((country) => ({
+  slug: country.slug,
+  name: country.name,
+  /** Short label for tabs and chips. */
+  short: shortNames[country.slug] ?? country.name,
+  intake: country.intakes[0]?.title ?? "",
+  intakes: country.intakes.map((intake) => intake.title),
+  tuition: country.planning.tuitionShort,
+  /** The tuition range in lakhs of rupees a year, at `inrRates`. */
+  tuitionLakhs: tuitionInLakhs(country.planning.tuitionShort),
+  living: country.planning.livingShort,
+  afterStudy: country.planning.afterStudy,
+  highlights: country.reasons.map((reason) => reason.title),
+  photo: countryPhotos[country.slug],
+}));
+
+export type LandingCountry = (typeof landingCountries)[number];
+
+/** Shown beside every cost figure. The same caveat the country pages carry. */
+export const landingCostNote =
+  "Broad public ranges a year, for planning only. Not an Eduvert fee or a university offer. Confirm on your offer letter and the visa guidance in force when you apply.";
 
 export type LandingTestimonial = {
   id: string;
@@ -155,6 +183,11 @@ export const landingFaqs = [
       "Start with the course, your academic record, your budget, and what you want after graduation. Countries differ in tuition, living costs, intakes, and post-study work rules. A counsellor helps you weigh those against your profile and build a shortlist of reach, match, and safer options.",
   },
   {
+    question: "Can I study abroad with low marks, a gap year or backlogs?",
+    answer:
+      "Often, yes. Entry requirements differ by country, university, and course, and many universities look at your whole profile rather than one mark. A counsellor checks where you can realistically apply, and how to explain a study gap in your statement of purpose. No admission can be promised.",
+  },
+  {
     question: "Can Eduvert help me understand admission requirements?",
     answer:
       "Yes. Requirements are set by each university and programme, and can include academic scores, English test results, a statement of purpose, references, and sometimes a portfolio or entrance test. Counselling checks your profile against what each shortlisted course asks for.",
@@ -183,5 +216,108 @@ export const landingFaqs = [
     question: "What happens after I submit an enquiry?",
     answer:
       "Your details are saved for Eduvert’s counselling team, who will get in touch using the contact details you provided to talk through your plans. You can also call or message on WhatsApp if you would rather start the conversation yourself.",
+  },
+];
+
+/** Proof points for the strip under the hero. Each is something Eduvert already states on this site. */
+export const trustPoints = [
+  { icon: "chat", title: "Free counselling", text: "A one-to-one conversation about your plans" },
+  { icon: "list", title: "Reach, match, safer", text: "A shortlist built around your profile" },
+  { icon: "passport", title: "Applications to visa", text: "Funding and visa, planned in the right order" },
+  { icon: "pin", title: "Seawoods, Navi Mumbai", text: "Meet in person, or talk by phone or WhatsApp" },
+] as const;
+
+export type IconName =
+  | "chat"
+  | "globe"
+  | "list"
+  | "pin"
+  | "compass"
+  | "file"
+  | "coins"
+  | "passport"
+  | "plane"
+  | "check"
+  | "phone"
+  | "spark"
+  | "clock"
+  | "book"
+  | "user"
+  | "mail";
+
+/** The six service cards. Scoped to what the site describes; no coaching or loans are offered here. */
+export const serviceCards: { icon: IconName; title: string; text: string }[] = [
+  {
+    icon: "compass",
+    title: "Course and country selection",
+    text: "Matched to your academic background, your budget, and where you want the degree to take you.",
+  },
+  {
+    icon: "list",
+    title: "University shortlisting",
+    text: "Grades, test scores, and work experience set against entry requirements, for a list of reach, match, and safer options.",
+  },
+  {
+    icon: "file",
+    title: "Applications and SOP",
+    text: "What each programme asks for, from transcripts and English scores to a statement of purpose, sent in the right order.",
+  },
+  {
+    icon: "coins",
+    title: "Scholarships and financing",
+    text: "Tuition, living costs, and visa funds planned up front, with scholarships looked at where they exist for your profile.",
+  },
+  {
+    icon: "passport",
+    title: "Student visa preparation",
+    text: "Once you hold an offer: the document checklist, proof of funds, and interview preparation where the process has one.",
+  },
+  {
+    icon: "plane",
+    title: "Pre-departure",
+    text: "Practical preparation before you travel, once the offer and the visa path are clear.",
+  },
+];
+
+/**
+ * Common worries, answered plainly. "Ask about this" drops the topic into the enquiry.
+ * Nothing here promises an admission, a scholarship, or a visa.
+ */
+export const concerns: { icon: IconName; question: string; answer: string; topic: string }[] = [
+  {
+    icon: "globe",
+    question: "Not sure which country suits you?",
+    answer: "Costs, intakes, and post-study rules differ a lot. A counsellor compares them against your course and budget.",
+    topic: "Choosing a country",
+  },
+  {
+    icon: "coins",
+    question: "Worried about the total cost?",
+    answer: "See tuition, living costs, and the funds a visa asks you to show before you apply, not after.",
+    topic: "Costs and funding",
+  },
+  {
+    icon: "book",
+    question: "Low marks, a gap year or backlogs?",
+    answer: "Entry rules vary by university and course. Find out where your profile can still fit, and how to explain a gap.",
+    topic: "Low marks, a gap year or backlogs",
+  },
+  {
+    icon: "passport",
+    question: "Nervous about the student visa?",
+    answer: "Prepare the documents, the proof of funds, and the interview with someone who has seen the checklist before.",
+    topic: "Student visa preparation",
+  },
+  {
+    icon: "spark",
+    question: "Need an IELTS, TOEFL or PTE score?",
+    answer: "Know which test, and which score, each programme on your shortlist actually asks for before you book.",
+    topic: "English test requirements",
+  },
+  {
+    icon: "clock",
+    question: "Is your intake getting close?",
+    answer: "Find out what is still realistic for the coming intake, and what is worth aiming for in the next one.",
+    topic: "Timing for my intake",
   },
 ];

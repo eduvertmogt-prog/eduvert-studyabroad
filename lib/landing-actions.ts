@@ -24,3 +24,26 @@ export function scrollToEnquiry(focus = true) {
     target.querySelector<HTMLElement>("[data-enquiry-title]")?.focus({ preventScroll: true });
   }
 }
+
+/** Fired by the "Ask about this" links, so the form can carry the visitor's question. */
+export const topicEvent = "eduvert-landing-topic";
+
+export function chooseTopic(topic: string) {
+  window.dispatchEvent(new CustomEvent<string>(topicEvent, { detail: topic }));
+}
+
+type DataLayerWindow = Window & { dataLayer?: Record<string, unknown>[] };
+
+/**
+ * Pushes a conversion event to `window.dataLayer`. Nothing is sent anywhere until a
+ * tag manager is installed on the page; without one this only fills a local array.
+ */
+export function track(event: string, detail: Record<string, unknown> = {}) {
+  try {
+    const target = window as DataLayerWindow;
+    target.dataLayer = target.dataLayer ?? [];
+    target.dataLayer.push({ event, ...detail });
+  } catch {
+    /* tracking must never break the page */
+  }
+}

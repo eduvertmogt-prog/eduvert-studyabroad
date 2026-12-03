@@ -6,7 +6,7 @@ import { CtaLink } from "./cta-link";
 
 type Faq = { question: string; answer: string };
 
-export function LandingFaq({ index, faqs }: { index: string; faqs: Faq[] }) {
+export function LandingFaq({ index, faqs }: { index?: string; faqs: Faq[] }) {
   const [open, setOpen] = useState(0);
   const baseId = useId();
 
@@ -39,7 +39,7 @@ export function LandingFaq({ index, faqs }: { index: string; faqs: Faq[] }) {
             If yours is not here, put it in your enquiry. A counsellor will answer it directly.
           </p>
           <div className="lp-rise" style={rise(3)}>
-            <CtaLink className="lp-btn">
+            <CtaLink className="lp-btn" from="faq">
               Get Free Counselling <Arrow />
             </CtaLink>
           </div>

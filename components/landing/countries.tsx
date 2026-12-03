@@ -1,14 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { LandingPhoto } from "../../lib/landing";
-import { chooseDestination, destinationSyncEvent } from "../../lib/landing-actions";
-import { Picture, SectionLabel, rise } from "./bits";
+import { type LandingCountry, landingCostNote, peoplePhotos } from "../../lib/landing";
+import { chooseDestination, destinationSyncEvent, track } from "../../lib/landing-actions";
+import { Icon, Picture, SectionLabel, rise } from "./bits";
 
-type Country = { slug: string; name: string; intake: string; photo: LandingPhoto };
-
-export function CountryDirectory({ index, countries }: { index: string; countries: Country[] }) {
-  const [active, setActive] = useState(0);
+/**
+ * A photo tile per destination, in the manner of a travel brochure. Each tile carries the
+ * planning figures the country pages already publish, and puts the country into the enquiry.
+ * On phones the tiles become a swipeable row with the figures always shown.
+ */
+export function DestinationTiles({ countries }: { countries: LandingCountry[] }) {
   const [selected, setSelected] = useState("");
 
   useEffect(() => {
@@ -17,78 +19,92 @@ export function CountryDirectory({ index, countries }: { index: string; countrie
     return () => window.removeEventListener(destinationSyncEvent, onSync);
   }, []);
 
-  const current = countries[active] ?? countries[0];
-
   return (
-    <section className="lp-sec lp-dest" aria-labelledby="lp-dest-title" data-reveal>
+    <section className="lp-sec lp-dest" id="destinations" aria-labelledby="lp-dest-title" data-reveal>
       <div className="lp-wrap">
-        <div className="lp-sec-head">
-          <div>
-            <SectionLabel index={index}>Destinations</SectionLabel>
-            <h2 className="lp-h2 lp-rise" id="lp-dest-title" style={rise(1)}>
-              Seven countries. <br className="lp-br" />
-              <span className="lp-accent">Start with one.</span>
-            </h2>
-          </div>
-          <p className="lp-intro lp-sec-aside lp-rise" style={rise(2)}>
-            Choose a destination and it goes straight into your enquiry, so the conversation starts with the country you
-            have in mind. Not sure yet? Leave it open and decide with a counsellor.
+        <div className="lp-sec-head lp-sec-head-center">
+          <SectionLabel>Destinations</SectionLabel>
+          <h2 className="lp-h2 lp-rise" id="lp-dest-title" style={rise(1)}>
+            Your study destination is <span className="lp-accent">one click away.</span>
+          </h2>
+          <p className="lp-intro lp-rise" style={rise(2)}>
+            Pick a country to see typical costs, intakes and work options, and it goes straight into your enquiry.
           </p>
         </div>
 
-        <div className="lp-dest-grid">
-          <ol className="lp-dest-list">
-            {countries.map((country, countryIndex) => {
-              const isActive = countryIndex === active;
-              const isSelected = selected === country.name;
-              return (
-                <li key={country.slug} className="lp-rise" style={rise(countryIndex + 2)}>
-                  <button
-                    type="button"
-                    className={`lp-dest-btn${isActive ? " is-active" : ""}${isSelected ? " is-selected" : ""}`}
-                    onMouseEnter={() => setActive(countryIndex)}
-                    onFocus={() => setActive(countryIndex)}
-                    onClick={() => {
-                      setActive(countryIndex);
-                      chooseDestination(country.name);
-                    }}
-                    aria-describedby={isSelected ? "lp-dest-selected" : undefined}
-                  >
-                    <span className="lp-dest-num">{String(countryIndex + 1).padStart(2, "0")}</span>
-                    <span className="lp-dest-thumb" aria-hidden="true">
-                      <Picture photo={{ ...country.photo, alt: "" }} sizes="6rem" />
+        <ul className="lp-tiles">
+          {countries.map((country, index) => {
+            const picked = selected === country.name;
+            const place = country.short.length <= 3 ? `the ${country.short}` : country.short;
+            return (
+              <li key={country.slug} className="lp-rise" style={rise(index + 2)}>
+                <button
+                  type="button"
+                  className={`lp-tile${picked ? " is-picked" : ""}`}
+                  onClick={() => {
+                    track("lp_destination_pick", { destination: country.name, from: "tiles" });
+                    chooseDestination(country.name);
+                  }}
+                  aria-label={`Study in ${place}. Tuition ${country.tuition}, living costs ${country.living}, main intake ${country.intake}, after study ${country.afterStudy}. ${picked ? "Selected in your enquiry." : "Add to your enquiry."}`}
+                >
+                  <Picture photo={{ ...country.photo, alt: "" }} sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 78vw" className="lp-tile-photo" />
+                  <span className="lp-tile-shade" aria-hidden="true" />
+                  {picked ? (
+                    <span className="lp-tile-badge" aria-hidden="true">
+                      <Icon name="check" /> In your enquiry
                     </span>
-                    <span className="lp-dest-name">{country.name}</span>
-                    <span className="lp-dest-cue" aria-hidden="true">
-                      {isSelected ? "Selected" : "Add to enquiry"}
-                      <span className="lp-dest-cue-mark">{isSelected ? "✓" : "↗"}</span>
+                  ) : null}
+                  <span className="lp-tile-body" aria-hidden="true">
+                    <span className="lp-tile-name">{country.short}</span>
+                    <span className="lp-tile-intake">Main intake: {country.intake}</span>
+                    <span className="lp-tile-more">
+                      <span className="lp-tile-facts">
+                        <span>
+                          <small>Tuition</small>
+                          {country.tuition}
+                        </span>
+                        <span>
+                          <small>Living</small>
+                          {country.living}
+                        </span>
+                        <span>
+                          <small>After study</small>
+                          {country.afterStudy}
+                        </span>
+                      </span>
+                      <span className="lp-tile-cta">
+                        Plan my {country.short} application <span className="lp-arrow">→</span>
+                      </span>
                     </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-
-          <div className="lp-dest-stage" aria-hidden="true">
-            <div className="lp-dest-frame lp-mask">
-              {countries.map((country, countryIndex) => (
-                <Picture
-                  key={country.slug}
-                  photo={country.photo}
-                  sizes="38vw"
-                  className={`lp-dest-photo${countryIndex === active ? " is-on" : ""}`}
-                />
-              ))}
-            </div>
-            <div className="lp-dest-caption">
-              <span className="lp-dest-caption-name">{current.name}</span>
-              {current.intake ? <span>Main intake: {current.intake}</span> : null}
-            </div>
-          </div>
-        </div>
-        <p id="lp-dest-selected" className="sr-only">
-          Selected in your enquiry
-        </p>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+          <li className="lp-rise" style={rise(countries.length + 2)}>
+            <button
+              type="button"
+              className="lp-tile lp-tile-help"
+              onClick={() => {
+                track("lp_destination_pick", { destination: "", from: "tiles" });
+                chooseDestination("");
+              }}
+            >
+              <Picture photo={{ ...peoplePhotos.departure, alt: "" }} sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 78vw" className="lp-tile-photo" />
+              <span className="lp-tile-shade" aria-hidden="true" />
+              <span className="lp-tile-body">
+                <span className="lp-tile-name">Not sure yet?</span>
+                <span className="lp-tile-intake">Compare countries with a counsellor</span>
+                <span className="lp-tile-more lp-tile-more-on">
+                  <span className="lp-tile-cta">
+                    Help me choose <span className="lp-arrow" aria-hidden="true">→</span>
+                  </span>
+                </span>
+              </span>
+            </button>
+          </li>
+        </ul>
+        <p className="lp-dest-note">{landingCostNote}</p>
       </div>
     </section>
   );

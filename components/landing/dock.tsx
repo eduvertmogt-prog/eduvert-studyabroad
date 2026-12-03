@@ -70,7 +70,7 @@ export function LandingDock() {
   return (
     <div className="lp-dock" data-cta={showCta} data-wa={showWhatsApp}>
       <div className="lp-dock-cta" inert={!showCta}>
-        <CtaLink className="lp-btn lp-dock-btn">
+        <CtaLink className="lp-btn lp-dock-btn" from="dock">
           Get Free Counselling <Arrow />
         </CtaLink>
       </div>
@@ -81,6 +81,8 @@ export function LandingDock() {
         rel="noopener noreferrer"
         aria-label={`Chat with Eduvert on WhatsApp, ${contact.phoneDisplay}`}
         inert={!showWhatsApp}
+        data-track="lp_whatsapp"
+        data-from="dock"
       >
         <WhatsAppIcon />
       </a>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { track } from "../../lib/landing-actions";
 
 /**
  * One IntersectionObserver for every `[data-reveal]` section on the landing page.
@@ -14,12 +15,19 @@ export function LandingMotion() {
   useEffect(() => {
     const root = document.querySelector<HTMLElement>(".lp");
     if (!root) return;
+    // Server-rendered call and WhatsApp links carry data-track; one listener reports them.
+    const onClick = (event: MouseEvent) => {
+      const link = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-track]");
+      if (link?.dataset.track) track(link.dataset.track, { from: link.dataset.from ?? "unknown" });
+    };
+    document.addEventListener("click", onClick);
+
     const items = Array.from(root.querySelectorAll<HTMLElement>("[data-reveal]"));
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (reduce || !("IntersectionObserver" in window)) {
       for (const item of items) item.classList.add("is-in");
-      return;
+      return () => document.removeEventListener("click", onClick);
     }
 
     const view = window.innerHeight;
@@ -49,6 +57,7 @@ export function LandingMotion() {
 
     return () => {
       observer.disconnect();
+      document.removeEventListener("click", onClick);
       root.classList.remove("lp-live");
     };
   }, []);

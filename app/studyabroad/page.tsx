@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { CountryDirectory } from "../../components/landing/countries";
+import { Concerns } from "../../components/landing/concerns";
+import { BookingBand } from "../../components/landing/book";
+import { BudgetFinder } from "../../components/landing/budget";
+import { DestinationTiles } from "../../components/landing/countries";
+import { CtaBand } from "../../components/landing/cta-band";
 import { LandingDock } from "../../components/landing/dock";
 import { LandingFaq } from "../../components/landing/faq";
 import { FinalCta } from "../../components/landing/final-cta";
@@ -7,39 +11,55 @@ import { LandingFooter } from "../../components/landing/footer";
 import { LandingHeader } from "../../components/landing/header";
 import { LandingHero } from "../../components/landing/hero";
 import { LandingMotion } from "../../components/landing/motion";
-import { EditorialServices } from "../../components/landing/services";
+import { ServiceGrid } from "../../components/landing/services";
 import { TestimonialSpotlight } from "../../components/landing/testimonials";
-import { WhyEduvert } from "../../components/landing/why";
-import { landingCountries, landingFaqs, landingServices, landingTestimonials } from "../../lib/landing";
+import { TrustStrip } from "../../components/landing/trust-strip";
+import { landingCountries, landingFaqs, landingTestimonials } from "../../lib/landing";
 import "../studyabroad.css";
 
 export const metadata: Metadata = {
-  title: "Free Study Abroad Counselling | Eduvert",
+  title: "Free Study Abroad Counselling | Eduvert, Navi Mumbai",
   description:
-    "Talk to Eduvert about studying in the UK, US, Canada, Australia, Ireland, France, or New Zealand. University shortlisting, applications, financing guidance, and visa preparation.",
+    "Book free one-to-one study abroad counselling with Eduvert for the UK, USA, Canada, Australia, Ireland, France, or New Zealand. University shortlisting, applications, financing guidance, and visa preparation.",
 };
 
-export default function StudyAbroadLandingPage() {
-  const sections = ["why", "services", "destinations", landingTestimonials.length > 0 ? "voices" : null, "faq"].filter(
-    Boolean,
-  );
-  const number = (key: string) => String(sections.indexOf(key) + 1).padStart(2, "0");
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: landingFaqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: { "@type": "Answer", text: faq.answer },
+  })),
+};
 
+/**
+ * Order follows the visitor's questions: what is this (photo hero), can I trust it (proof),
+ * how does it work and how do I start (steps beside the form), does it cover my country,
+ * can I afford it, what do I get, what about my worry, then answers and a last prompt.
+ * A CTA is never more than a scroll away.
+ */
+export default function StudyAbroadLandingPage() {
   return (
     <div className="lp">
       <LandingHeader />
       <main id="content">
-        <LandingHero countryNames={landingCountries.map((country) => country.name)} />
-        <WhyEduvert index={number("why")} />
-        <EditorialServices index={number("services")} services={landingServices} />
-        <CountryDirectory index={number("destinations")} countries={landingCountries} />
-        <TestimonialSpotlight index={number("voices")} items={landingTestimonials} />
-        <LandingFaq index={number("faq")} faqs={landingFaqs} />
+        <LandingHero countries={landingCountries} />
+        <TrustStrip />
+        <BookingBand />
+        <DestinationTiles countries={landingCountries} />
+        <BudgetFinder countries={landingCountries} />
+        <ServiceGrid />
+        <Concerns />
+        <TestimonialSpotlight items={landingTestimonials} />
+        <CtaBand />
+        <LandingFaq faqs={landingFaqs} />
         <FinalCta />
       </main>
       <LandingFooter />
       <LandingDock />
       <LandingMotion />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} />
     </div>
   );
 }

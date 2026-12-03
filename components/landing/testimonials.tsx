@@ -8,7 +8,7 @@ import { SectionLabel, rise } from "./bits";
  * One verified quote at a time. Every quote is rendered into the same grid cell,
  * so the stage keeps the height of the longest one and never shifts the page.
  */
-export function TestimonialSpotlight({ index, items }: { index: string; items: LandingTestimonial[] }) {
+export function TestimonialSpotlight({ index, items }: { index?: string; items: LandingTestimonial[] }) {
   const [current, setCurrent] = useState(0);
   const touch = useRef<number | null>(null);
 
