@@ -5,6 +5,7 @@ import { Intro } from "../components/intro";
 import { landingPath } from "../lib/landing-route";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
+import { VeShared } from "../ve/core/shared";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -38,11 +39,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
         <ChromeGate>
-          <SiteHeader />
+          <VeShared>
+            <SiteHeader />
+          </VeShared>
         </ChromeGate>
         {children}
         <ChromeGate>
-          <SiteFooter />
+          <VeShared>
+            <SiteFooter />
+          </VeShared>
         </ChromeGate>
       </body>
     </html>

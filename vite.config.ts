@@ -9,9 +9,7 @@ const root = fileURLToPath(new URL(".", import.meta.url));
 
 /** Components whose elements the visual editor prepares automatically (see ve/core/vite-plugin.ts). */
 const VE_EXCLUDE = [
-  // Site-wide pieces belong to a site-wide document, not to each page: not editable yet.
-  "components/site-header.tsx",
-  "components/site-footer.tsx",
+  // The opening intro animation stays in code.
   "components/intro.tsx",
   "components/chrome-gate.tsx",
   "components/attribution-capture.tsx",
@@ -19,7 +17,13 @@ const VE_EXCLUDE = [
   "components/booking-dialog.tsx",
   "components/enquiry-form.tsx",
   "components/study-abroad/letter.tsx",
+  // The ad landing page's enquiry form (CRM flow) and its scroll-reveal script stay in code.
+  "components/landing/landing-form.tsx",
+  "components/landing/motion.tsx",
 ];
+
+/** Parts every page shows: edited once, in the editor's "Header and footer" document (ve/site.ts SHARED). */
+const VE_SHARED = ["components/site-header.tsx", "components/site-footer.tsx"];
 
 export default defineConfig({
   plugins: [
@@ -28,9 +32,8 @@ export default defineConfig({
       include: (file) =>
         (file.startsWith("components/") || (file.startsWith("app/") && file.endsWith("page.tsx"))) &&
         !file.startsWith("app/edit/") &&
-        // The advertising landing page has its own form flow and is not part of the editor yet.
-        !file.startsWith("components/landing/") &&
         !VE_EXCLUDE.includes(file),
+      shared: (file) => VE_SHARED.includes(file),
       runtimeServer: fileURLToPath(new URL("./ve/core/runtime-server.ts", import.meta.url)),
       runtimeClient: fileURLToPath(new URL("./ve/core/runtime-client.tsx", import.meta.url)),
     }),

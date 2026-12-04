@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { landingPath } from "../../lib/landing-route";
+import { vePage } from "../../ve/core/page";
+import { docForPage, seoOverrides } from "../../ve/core/server";
 import { CountryDirectory } from "../../components/landing/countries";
 import { LandingDock } from "../../components/landing/dock";
 import { LandingFaq } from "../../components/landing/faq";
@@ -13,13 +16,13 @@ import { WhyEduvert } from "../../components/landing/why";
 import { landingCountries, landingFaqs, landingServices, landingTestimonials } from "../../lib/landing";
 import "../studyabroad.css";
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   title: "Free Study Abroad Counselling | Eduvert",
   description:
     "Talk to Eduvert about studying in the UK, US, Canada, Australia, Ireland, France, or New Zealand. University shortlisting, applications, financing guidance, and visa preparation.",
 };
 
-export default function StudyAbroadLandingPage() {
+function StudyAbroadLandingPage() {
   const sections = ["why", "services", "destinations", landingTestimonials.length > 0 ? "voices" : null, "faq"].filter(
     Boolean,
   );
@@ -42,4 +45,18 @@ export default function StudyAbroadLandingPage() {
       <LandingMotion />
     </div>
   );
+}
+
+/** Search and sharing fields staff set in the editor, over the coded ones. */
+export async function generateMetadata({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
+  const { doc } = await docForPage(landingPath, await searchParams);
+  return { ...metadata, ...seoOverrides(doc) };
+}
+
+// Visitors get the published edits (one KV read); signed-in staff in the editor get the draft.
+const EditablePage = vePage({ path: landingPath }, StudyAbroadLandingPage);
+
+// Declared in this file (not only re-exported) so the build attaches this page's own stylesheet to it.
+export default async function Route(props: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  return EditablePage(props);
 }

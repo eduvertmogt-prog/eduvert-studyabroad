@@ -68,6 +68,24 @@ export interface DocEntry {
   rules?: DocRules
   template?: string
   usedBy?: string[]
+  /** The site-wide header and footer document. */
+  sitewide?: boolean
+}
+
+/**
+ * The header and footer are one site-wide document ("Header and footer"): every page shows it. On other pages they
+ * are locked and say where to edit them. Their files are marked shared in vite.config.ts.
+ */
+export const SHARED = { key: "template:site", path: "/site-header-footer" }
+const SHARED_LOCK = { lock: "all" as const, why: "Part of the header and footer every page shares: edit it once in \"Header and footer (every page)\"." }
+const sharedLocks = { "site-header.*": SHARED_LOCK, "site-footer.*": SHARED_LOCK }
+
+/** The advertising landing page and its thank-you page (their own header and footer; the enquiry form stays in code). */
+const LANDING_RULES: DocRules = {
+  elements: {
+    "dock.*": { lock: "geometry", why: "This bar floats over the page and shows or hides as visitors scroll: change its words and colours, not its place." },
+    "header.*": { lock: "geometry", why: "The landing header's layout stays as designed: change its words and colours." },
+  },
 }
 
 /** Coded pages prepared for the editor (every element is prepared by the build plugin; see vite.config.ts). */
@@ -107,6 +125,24 @@ const docs: Record<string, DocEntry> = {
   ...Object.fromEntries(EXAMS.map((e) => [`page:${e.path}`, { kind: "fixed" as const, title: e.title, path: e.path, group: "Exam pages", template: "exam" }])),
   "template:country": { kind: "template", title: "Country page design (shared by 7 countries)", path: COUNTRIES[0].path, group: "Shared templates", usedBy: COUNTRIES.map((c) => c.path), rules: SHARED_DESIGN("country") },
   "template:exam": { kind: "template", title: "Exam page design (shared by 3 exams)", path: EXAMS[0].path, group: "Shared templates", usedBy: EXAMS.map((e) => e.path), rules: SHARED_DESIGN("exam") },
+  "page:/studyabroad": { kind: "fixed", title: "Ad landing page (/studyabroad)", path: "/studyabroad", group: "Landing page", rules: LANDING_RULES },
+  "page:/studyabroad/thank-you": { kind: "fixed", title: "Ad landing thank-you page", path: "/studyabroad/thank-you", group: "Landing page", rules: LANDING_RULES },
+  [SHARED.key]: {
+    kind: "template",
+    title: "Header and footer (every page)",
+    path: SHARED.path,
+    group: "Shared templates",
+    usedBy: [SHARED.path],
+    sitewide: true,
+    rules: {
+      elements: {
+        "*": { lock: "all", why: "This page only previews the header and footer. Edit page content on its own page." },
+        // The header hides on scroll and opens menus and the booking dialog; the footer fades in: words and colours only.
+        "site-header.*": { lock: "geometry", why: "The header's layout, menus and scroll behaviour stay as designed: change its words and colours." },
+        "site-footer.*": { lock: "geometry", why: "The footer's layout and its fade-in stay as designed: change its words and colours." },
+      },
+    },
+  },
   "page:/": {
     kind: "fixed",
     title: "Home page",
@@ -131,8 +167,11 @@ export const SITE_RULES = {
   site: {
     fonts: SITE.fonts,
     sectionTypes: Object.fromEntries(Object.entries(SECTION_TYPES).map(([type, def]) => [type, { label: def.label, lists: def.lists, elements: def.elements, copy: def.copy }])),
+    sharedLocks,
   } satisfies SiteRules,
   docs,
+  /** The site-wide document the header and footer read (ve/core/shared.tsx). */
+  shared: SHARED,
   /** Pages staff build from the section library live under this address. */
   composedPrefix: "/p",
   composedRules: { sections: { allowed: SECTION_ORDER, max: 30 } } satisfies DocRules,
