@@ -211,6 +211,74 @@ export type LandingTestimonial = {
  */
 export const landingTestimonials: LandingTestimonial[] = [];
 
+export type LandingVideo = {
+  /** The YouTube video id. */
+  id: string;
+  /** As the video itself names the student; left out where it does not. */
+  name?: string;
+  /** Which Eduvert programme the student is talking about. */
+  course: string;
+  duration: string;
+  /** Portrait poster cut from the video's own thumbnail, in public/studyabroad/voices. */
+  poster: string;
+  /** A line the student says in the video, word for word; only fillers ("uh") are dropped. */
+  quote: string;
+  /** Shot upright on a phone (a YouTube Short), so it can fill the portrait card. */
+  tall?: boolean;
+};
+
+/**
+ * Student videos from eduvert.co/testimonials (Eduvert's YouTube channel). They are
+ * about Eduvert's digital marketing course, and the section says so: they show real
+ * Eduvert students and how the team teaches, not study abroad results. Quotes were
+ * taken from YouTube's captions; check each against its video before changing it.
+ * Add study abroad testimonial videos here as students record them.
+ */
+export const landingVideos: LandingVideo[] = [
+  {
+    id: "EQOAhg6z_UA",
+    name: "Asma Dawnak",
+    course: "Digital marketing course",
+    duration: "0:32",
+    poster: "asma",
+    tall: true,
+    quote: "I have started with freelancing activities after learning the course from here.",
+  },
+  {
+    id: "VA7mJQN5IKo",
+    name: "Mathew Thomas",
+    course: "Advanced digital marketing course",
+    duration: "2:33",
+    poster: "mathew",
+    quote: "This course has given me a boost in my career.",
+  },
+  {
+    id: "hAZUtsUIu18",
+    name: "Rohan Gantani",
+    course: "Digital marketing course",
+    duration: "0:23",
+    poster: "rohan",
+    tall: true,
+    quote: "I'm equipped with skills and knowledge to run effective digital campaigns.",
+  },
+  {
+    id: "28qywg6u-W8",
+    name: "Sapna Surana",
+    course: "Digital marketing course",
+    duration: "1:09",
+    poster: "sapna",
+    quote: "The overall experience with everyone was amazing.",
+  },
+  {
+    id: "_K4dRHGwIaI",
+    course: "Digital marketing course",
+    duration: "0:31",
+    poster: "student",
+    tall: true,
+    quote: "My confidence level has boosted up.",
+  },
+];
+
 export const landingFaqs = [
   {
     question: "Is the counselling really free?",

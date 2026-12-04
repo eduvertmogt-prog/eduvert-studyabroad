@@ -12,8 +12,9 @@ import { LandingHeader } from "../../components/landing/header";
 import { LandingHero } from "../../components/landing/hero";
 import { LandingMotion } from "../../components/landing/motion";
 import { TestimonialSpotlight } from "../../components/landing/testimonials";
+import { VideoVoices } from "../../components/landing/video-voices";
 import { TrustStrip } from "../../components/landing/trust-strip";
-import { landingCountries, landingFaqs, landingTestimonials } from "../../lib/landing";
+import { landingCountries, landingFaqs, landingTestimonials, landingVideos } from "../../lib/landing";
 import "../studyabroad.css";
 
 export const metadata: Metadata = {
@@ -49,6 +50,7 @@ export default function StudyAbroadLandingPage() {
         <DestinationTiles countries={landingCountries} />
         <BudgetFinder countries={landingCountries} />
         <Concerns />
+        <VideoVoices videos={landingVideos} />
         <TestimonialSpotlight items={landingTestimonials} />
         <CtaBand />
         <LandingFaq faqs={landingFaqs} />

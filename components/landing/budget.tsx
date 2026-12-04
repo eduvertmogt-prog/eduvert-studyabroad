@@ -1,15 +1,14 @@
 "use client";
 
-import { type CSSProperties, type ReactNode, useEffect, useState } from "react";
+import { type CSSProperties, useEffect, useState } from "react";
 import { type LandingCountry, inrRatesDate } from "../../lib/landing";
 import { chooseDestination, chooseTopic, destinationSyncEvent, scrollToEnquiry, track } from "../../lib/landing-actions";
-import { Arrow, Picture, rise } from "./bits";
+import { Arrow, Icon, Picture, rise } from "./bits";
 
-/** The slider and every bar share one axis, from MIN to MAX lakhs a year. */
+/** The slider runs from MIN to MAX lakhs a year. */
 const MIN = 2;
 const MAX = 80;
 const START = 30;
-const TICKS = [10, 20, 40, 60, 80];
 
 type Fit = "full" | "some" | "above";
 type Range = [number, number];
@@ -18,8 +17,6 @@ type Priced = LandingCountry & { tuitionLakhs: Range; totalLakhs: Range };
 const tags: Record<Fit, string> = { full: "Fits", some: "Some courses", above: "Above budget" };
 
 const lakh = (value: number) => `₹${value} L`;
-const countries = (count: number) => (count === 1 ? "1 country" : `${count} countries`);
-const place = (value: number) => `${(((Math.min(Math.max(value, MIN), MAX) - MIN) / (MAX - MIN)) * 100).toFixed(2)}%`;
 
 function fitFor(range: Range, budget: number): Fit {
   if (range[1] <= budget) return "full";
@@ -28,10 +25,11 @@ function fitFor(range: Range, budget: number): Fit {
 }
 
 /**
- * A budget slider over a bar per destination: each bar is that country's usual yearly cost
- * in rupees, and the slider draws the budget line through all of them, so the share of each
- * bar inside the budget tells the story. Tuition only by default; living costs can be added.
- * Every row is always present, so the card never changes size as the slider moves.
+ * A budget planner in two halves. The dark panel holds the controls and the answer: the
+ * budget, what it covers, and how many countries it reaches. Beside it, a bar per country
+ * on its own scale, with the budget drawn as one line through all of them. Every row is
+ * always present, so nothing jumps as the slider moves; tapping a row adds that country to
+ * the enquiry.
  */
 export function BudgetFinder({ countries: all }: { countries: LandingCountry[] }) {
   const priced = all.filter(
@@ -56,6 +54,12 @@ export function BudgetFinder({ countries: all }: { countries: LandingCountry[] }
     }
   }
 
+  function setMode(living: boolean) {
+    if (living === withLiving) return;
+    setWithLiving(living);
+    track("lp_budget_living", { on: living });
+  }
+
   const rangeOf = (country: Priced) => (withLiving ? country.totalLakhs : country.tuitionLakhs);
   const rows = [...priced]
     .sort((a, b) => rangeOf(a)[0] - rangeOf(b)[0])
@@ -65,35 +69,13 @@ export function BudgetFinder({ countries: all }: { countries: LandingCountry[] }
   const above = rows.length - full - some;
   const what = withLiving ? "tuition and living costs" : "tuition";
 
-  let summary: ReactNode;
-  if (full === rows.length) {
-    summary = (
-      <>
-        At {lakh(budget)} a year, <em>all {rows.length} countries</em> fit across their usual {what}.
-      </>
-    );
-  } else if (full > 0) {
-    summary = (
-      <>
-        At {lakh(budget)} a year, <em>{countries(full)}</em> fit across the usual {what}
-        {some > 0 ? (
-          <>
-            , and <em>{some} more</em> {some === 1 ? "has" : "have"} courses within it
-          </>
-        ) : null}
-        .
-      </>
-    );
-  } else if (some > 0) {
-    summary = (
-      <>
-        At {lakh(budget)} a year, <em>{countries(some)}</em> {some === 1 ? "has" : "have"} courses within your budget
-        for {what}.
-      </>
-    );
-  } else {
-    summary = <>Below the usual ranges for {what}.</>;
-  }
+  // The bars get a scale that fits the data in view, in steps of 20 lakhs.
+  const top = Math.max(20, Math.ceil(Math.max(...rows.map((row) => row.range[1])) / 20) * 20);
+  const ticks = Array.from({ length: top / 20 + 1 }, (_, index) => index * 20);
+  const at = (value: number) => `${((Math.min(Math.max(value, 0), top) / top) * 100).toFixed(2)}%`;
+  const slider = `${(((budget - MIN) / (MAX - MIN)) * 100).toFixed(2)}%`;
+  const beyond = budget > top;
+
   // Reassurance belongs wherever most of the list sits above the line, not only when nothing fits.
   const reassure = above * 2 >= rows.length;
 
@@ -105,105 +87,73 @@ export function BudgetFinder({ countries: all }: { countries: LandingCountry[] }
             How far does your <span className="lp-accent">budget go?</span>
           </h2>
           <p className="lp-intro lp-sec-aside lp-rise" style={rise(2)}>
-            Move the slider. Each bar is a country’s usual yearly cost in rupees; the part left of the line fits your budget.
+            Set a yearly budget and see where it reaches. Each bar is a country’s usual yearly cost in rupees.
           </p>
         </div>
 
-        <div className="lp-budget-card lp-rise" style={{ ...rise(3), "--pct": place(budget) } as CSSProperties}>
-          <div className="lp-budget-top">
-            <div className="lp-budget-readout">
-              <label className="lp-budget-label" htmlFor="lp-budget-range">
-                Your budget a year
-              </label>
-              <p className="lp-budget-amount" aria-hidden="true">
-                {lakh(budget)}
-              </p>
-            </div>
-            <div className="lp-budget-axis">
-              <input
-                id="lp-budget-range"
-                className="lp-budget-range"
-                type="range"
-                min={MIN}
-                max={MAX}
-                step={1}
-                value={budget}
-                aria-valuetext={`${budget} lakh rupees a year`}
-                onChange={(event) => onBudget(Number(event.target.value))}
-              />
-              <div className="lp-budget-ticks" aria-hidden="true">
-                {TICKS.map((tick) => (
-                  <span key={tick} style={{ left: place(tick) }}>
-                    {lakh(tick)}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <label className="lp-budget-toggle">
-              <input
-                type="checkbox"
-                checked={withLiving}
-                onChange={(event) => {
-                  setWithLiving(event.target.checked);
-                  track("lp_budget_living", { on: event.target.checked });
-                }}
-              />
-              <span className="lp-budget-switch" aria-hidden="true" />
-              Add living costs
+        <div className="lp-plan lp-rise" style={rise(3)}>
+          <div className="lp-plan-panel">
+            <label className="lp-plan-label" htmlFor="lp-budget-range">
+              Your budget a year
             </label>
-          </div>
-
-          <ul className="lp-budget-rows" aria-label={`Destinations by usual yearly ${what}`}>
-            {rows.map(({ country, range, fit }) => {
-              const inside = Math.min(Math.max(budget, range[0]), range[1]);
-              return (
-                <li key={country.slug}>
-                  <button
-                    type="button"
-                    className={`lp-budget-row lp-budget-${fit}${selected === country.name ? " is-picked" : ""}`}
-                    style={
-                      {
-                        "--from": place(range[0]),
-                        "--to": place(range[1]),
-                        "--in": place(inside),
-                      } as CSSProperties
-                    }
-                    onClick={() => {
-                      track("lp_destination_pick", { destination: country.name, from: "budget" });
-                      chooseDestination(country.name);
-                    }}
-                    aria-label={`${country.name}: usual ${what} ${lakh(range[0])} to ${lakh(range[1])} a year. ${tags[fit]} at ${lakh(budget)}. Add to your enquiry.`}
-                  >
-                    <span className="lp-budget-who">
-                      <Picture photo={{ ...country.photo, alt: "" }} sizes="1.75rem" className="lp-budget-thumb" />
-                      <span>
-                        <span className="lp-budget-name">{country.short}</span>
-                        <span className="lp-budget-span">
-                          ₹{range[0]}–{range[1]} L
-                        </span>
-                      </span>
-                    </span>
-                    <span className="lp-budget-track" aria-hidden="true">
-                      <span className="lp-budget-bar" />
-                      <span className="lp-budget-fill" />
-                    </span>
-                    <span className="lp-budget-tag" aria-hidden="true">
-                      {selected === country.name ? "In enquiry" : tags[fit]}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-
-          <div className="lp-budget-foot">
-            <p className="lp-budget-summary" aria-live="polite">
-              {summary}{" "}
-              {reassure ? <>Scholarships and funding can change the picture, so talk to a counsellor before ruling a country out.</> : null}
+            <p className="lp-plan-amount" aria-hidden="true">
+              {lakh(budget)}
             </p>
+            <input
+              id="lp-budget-range"
+              className="lp-plan-range"
+              type="range"
+              min={MIN}
+              max={MAX}
+              step={1}
+              value={budget}
+              style={{ "--pct": slider } as CSSProperties}
+              aria-valuetext={`${budget} lakh rupees a year`}
+              onChange={(event) => onBudget(Number(event.target.value))}
+            />
+            <div className="lp-plan-ends" aria-hidden="true">
+              <span>{lakh(MIN)}</span>
+              <span>{lakh(MAX)}</span>
+            </div>
+
+            <fieldset className="lp-plan-mode">
+              <legend className="sr-only">What the budget covers</legend>
+              <label>
+                <input type="radio" name="lp-plan-mode" checked={!withLiving} onChange={() => setMode(false)} />
+                <span>Tuition</span>
+              </label>
+              <label>
+                <input type="radio" name="lp-plan-mode" checked={withLiving} onChange={() => setMode(true)} />
+                <span>Tuition + living</span>
+              </label>
+            </fieldset>
+
+            <div className="lp-plan-answer">
+            <dl className="lp-plan-stats" aria-live="polite">
+              <div>
+                <dt>Fully within budget</dt>
+                <dd>
+                  {full}
+                  <span> / {rows.length}</span>
+                </dd>
+              </div>
+              <div>
+                <dt>Some courses within it</dt>
+                <dd>
+                  {some}
+                  <span> / {rows.length}</span>
+                </dd>
+              </div>
+            </dl>
+            {reassure ? (
+              <p className="lp-plan-reassure">
+                Scholarships and funding can change the picture, so talk to a counsellor before ruling a country out.
+              </p>
+            ) : null}
+
             <button
               type="button"
-              className="lp-btn"
+              className="lp-btn lp-btn-light lp-plan-cta"
               onClick={() => {
                 track("lp_budget_cta", { budget, withLiving });
                 chooseTopic(`a yearly budget of about ${lakh(budget)} for ${what}`);
@@ -212,14 +162,75 @@ export function BudgetFinder({ countries: all }: { countries: LandingCountry[] }
             >
               Plan around {lakh(budget)} <Arrow />
             </button>
+            </div>
           </div>
-          <p className="lp-budget-note">
-            Tap a country to add it to your enquiry. “Fits” means the usual range is within your budget; “some courses” means
-            its cheaper end is. Ranges checked against Study UK, College Board, Statistics Canada, Study Australia, Education
-            in Ireland, Campus France and Study with New Zealand, and converted at reference rates of {inrRatesDate}. Your
-            offer letter has the real figure.
-          </p>
+
+          <div className="lp-plan-chart" style={{ "--line": at(budget) } as CSSProperties} data-beyond={beyond}>
+            <div className="lp-plan-rows">
+              <span className="lp-plan-line" aria-hidden="true">
+                <span>{beyond ? `${lakh(budget)} →` : lakh(budget)}</span>
+              </span>
+              <ul aria-label={`Destinations by usual yearly ${what}`}>
+                {rows.map(({ country, range, fit }) => {
+                  const picked = selected === country.name;
+                  return (
+                    <li key={country.slug}>
+                      <button
+                        type="button"
+                        className={`lp-plan-row lp-plan-${fit}${picked ? " is-picked" : ""}`}
+                        style={{ "--from": at(range[0]), "--to": at(range[1]), "--in": at(Math.min(Math.max(budget, range[0]), range[1])) } as CSSProperties}
+                        onClick={() => {
+                          track("lp_destination_pick", { destination: country.name, from: "budget" });
+                          chooseDestination(country.name);
+                        }}
+                        aria-label={`${country.name}: usual ${what} ${lakh(range[0])} to ${lakh(range[1])} a year. ${tags[fit]} at ${lakh(budget)}. ${picked ? "In your enquiry." : "Add to your enquiry."}`}
+                      >
+                        <span className="lp-plan-who">
+                          <Picture photo={{ ...country.photo, alt: "" }} sizes="2.25rem" className="lp-plan-thumb" />
+                          <span className="lp-plan-name">{country.short}</span>
+                          <span className="lp-plan-span">
+                            ₹{range[0]}–{range[1]} L
+                          </span>
+                          <span className="lp-plan-tag">
+                            {picked ? (
+                              <>
+                                <Icon name="check" /> In enquiry
+                              </>
+                            ) : (
+                              tags[fit]
+                            )}
+                          </span>
+                        </span>
+                        <span className="lp-plan-track" aria-hidden="true">
+                          <span className="lp-plan-bar" />
+                          <span className="lp-plan-fill" />
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+            <div className="lp-plan-scale" aria-hidden="true">
+              {ticks.map((tick) => (
+                <span key={tick} style={{ left: at(tick) }}>
+                  {tick === 0 ? "₹0" : lakh(tick)}
+                </span>
+              ))}
+            </div>
+            <p className="lp-plan-hint">Tap a country to add it to your enquiry.</p>
+          </div>
         </div>
+
+        <details className="lp-plan-note">
+          <summary>How these ranges were worked out</summary>
+          <p>
+            “Fits” means the country’s usual range is within your budget; “some courses” means its cheaper end is. Ranges
+            are checked against Study UK, College Board, Statistics Canada, Study Australia, Education in Ireland, Campus
+            France and Study with New Zealand, and converted at reference rates of {inrRatesDate}. Your offer letter has the
+            real figure.
+          </p>
+        </details>
       </div>
     </section>
   );
