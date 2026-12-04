@@ -361,7 +361,8 @@ export type IconName =
   | "clock"
   | "book"
   | "user"
-  | "mail";
+  | "mail"
+  | "arrow";
 
 /**
  * Common worries, answered plainly. "Ask about this" drops the topic into the enquiry.

@@ -17,7 +17,7 @@ import { contact, courseOptions, destinations } from "../../lib/site";
 import { Arrow, Icon } from "./bits";
 
 const destinationNames = destinations.map((destination) => destination.name);
-const mobileHint = "Enter a 10-digit mobile number, or an international number starting with +.";
+const mobileHint = "Enter a 10-digit phone number, or an international number starting with +.";
 const nameHint = "Enter your name, so the counsellor knows who to ask for.";
 const emailHint = "Enter your email in full, for example name@gmail.com.";
 
@@ -244,6 +244,7 @@ export function LandingForm() {
               name="name"
               type="text"
               autoComplete="name"
+              placeholder="First and last name"
               required
               value={name}
               aria-invalid={nameError ? true : undefined}
@@ -288,6 +289,7 @@ export function LandingForm() {
               type="email"
               autoComplete="email"
               inputMode="email"
+              placeholder="name@example.com"
               required
               value={email}
               aria-invalid={emailError ? true : undefined}
@@ -303,12 +305,13 @@ export function LandingForm() {
               }}
             />
           </Field>
-          <Field icon="phone" label="Mobile" aside="10 digits, or + and country code" ok={mobileOk} error={mobileError} errorId={ids.mobile}>
+          <Field icon="phone" label="Phone number" ok={mobileOk} error={mobileError} errorId={ids.mobile}>
             <input
               name="mobile"
               type="tel"
               autoComplete="tel"
               inputMode="tel"
+              placeholder={contact.phoneDisplay.replace(/^\+91-/, "")}
               required
               value={mobile}
               aria-invalid={mobileError ? true : undefined}

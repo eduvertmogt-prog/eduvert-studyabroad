@@ -55,32 +55,33 @@ export function DestinationTiles({ countries }: { countries: LandingCountry[] })
                     <span className="lp-tile-badge" aria-hidden="true">
                       <Icon name="check" /> In your enquiry
                     </span>
-                  ) : null}
+                  ) : (
+                    <span className="lp-tile-go" aria-hidden="true">
+                      <Icon name="arrow" />
+                    </span>
+                  )}
+                  <span className="lp-tile-intake" aria-hidden="true">
+                    <Icon name="clock" /> {country.intake}
+                  </span>
                   <span className="lp-tile-body" aria-hidden="true">
                     <span className="lp-tile-name">{country.short}</span>
-                    <span className="lp-tile-intake">Main intake: {country.intake}</span>
-                    <span className="lp-tile-more">
-                      <span className="lp-tile-facts">
+                    <span className="lp-tile-facts">
+                      <span>
+                        <b>{tuition}</b>
+                        <small>Tuition a year</small>
+                        <i>{country.tuition}</i>
+                      </span>
+                      {total ? (
                         <span>
-                          <small>Tuition a year</small>
-                          <b>{tuition}</b>
-                          <i>{country.tuition}</i>
+                          <b>{total}</b>
+                          <small>With living</small>
+                          <i>{country.living} living</i>
                         </span>
-                        {total ? (
-                          <span>
-                            <small>With living</small>
-                            <b>{total}</b>
-                            <i>{country.living} living</i>
-                          </span>
-                        ) : null}
-                        <span className="lp-tile-work">
-                          <small>{country.work.label}</small>
-                          {country.work.text}
-                        </span>
-                      </span>
-                      <span className="lp-tile-cta">
-                        Plan my {country.short} application <span className="lp-arrow">→</span>
-                      </span>
+                      ) : null}
+                    </span>
+                    <span className="lp-tile-work">
+                      <small>{country.work.label}</small>
+                      {country.work.text}
                     </span>
                   </span>
                 </button>
@@ -91,6 +92,7 @@ export function DestinationTiles({ countries }: { countries: LandingCountry[] })
             <button
               type="button"
               className="lp-tile lp-tile-help"
+              aria-label="Not sure yet? Compare countries with a counsellor."
               onClick={() => {
                 track("lp_destination_pick", { destination: "", from: "tiles" });
                 chooseDestination("");
@@ -98,14 +100,12 @@ export function DestinationTiles({ countries }: { countries: LandingCountry[] })
             >
               <Picture photo={{ ...peoplePhotos.departure, alt: "" }} sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 78vw" className="lp-tile-photo" />
               <span className="lp-tile-shade" aria-hidden="true" />
+              <span className="lp-tile-go" aria-hidden="true">
+                <Icon name="arrow" />
+              </span>
               <span className="lp-tile-body">
                 <span className="lp-tile-name">Not sure yet?</span>
-                <span className="lp-tile-intake">Compare countries with a counsellor</span>
-                <span className="lp-tile-more lp-tile-more-on">
-                  <span className="lp-tile-cta">
-                    Help me choose <span className="lp-arrow" aria-hidden="true">→</span>
-                  </span>
-                </span>
+                <span className="lp-tile-sub">Compare countries with a counsellor</span>
               </span>
             </button>
           </li>
