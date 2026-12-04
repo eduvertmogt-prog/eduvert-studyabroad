@@ -13,11 +13,22 @@ export const metadata: Metadata = {
   },
   description:
     "Study abroad counselling from Eduvert in Navi Mumbai. Destinations, applications, visas, and a consultation you can book.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "32x32 48x48" },
+      { url: "/icon-32.png", type: "image/png", sizes: "32x32" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
+      <head>
+        {/* The latin subset carries almost every glyph on the site, so fetch it with the HTML. */}
+        <link rel="preload" href="/fonts/geist/geist-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
       <body>
         <script
           dangerouslySetInnerHTML={{

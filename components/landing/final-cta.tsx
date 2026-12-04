@@ -1,7 +1,13 @@
+import { landingWhatsappHref } from "../../lib/landing";
 import { contact } from "../../lib/site";
-import { Arrow, Icon, rise } from "./bits";
+import { Icon, WhatsAppIcon, rise } from "./bits";
 import { CtaLink } from "./cta-link";
 
+/**
+ * The last prompt. By the bottom of the page the form is a long way up, so the quickest
+ * routes lead here: WhatsApp first, then a call. The form is still one link away, and the
+ * jump to it can be undone with the browser's Back button.
+ */
 export function FinalCta() {
   return (
     <section className="lp-final" aria-labelledby="lp-final-title" data-reveal data-dock="end">
@@ -12,9 +18,6 @@ export function FinalCta() {
       </svg>
       <div className="lp-wrap lp-final-in">
         <div className="lp-final-copy">
-          <p className="lp-label lp-label-light lp-rise">
-            <span>Free counselling · no obligation</span>
-          </p>
           <h2 className="lp-final-title" id="lp-final-title">
             <span className="lp-line lp-rise" style={rise(1)}>
               <span>Your next chapter</span>
@@ -26,23 +29,26 @@ export function FinalCta() {
               <span>conversation.</span>
             </span>
           </h2>
-          <div className="lp-final-actions lp-rise" style={rise(4)}>
-            <CtaLink className="lp-btn lp-btn-light" from="final">
-              Get Free Counselling <Arrow />
-            </CtaLink>
-            <a className="lp-textlink lp-textlink-light" href={contact.phoneHref} data-track="lp_call" data-from="final">
-              <Icon name="phone" /> Call {contact.phoneDisplay}
-            </a>
+          <p className="lp-final-lede lp-rise" style={rise(4)}>
+            Free, one to one, and no obligation. Start it on WhatsApp now, or call.
+          </p>
+          <div className="lp-final-actions lp-rise" style={rise(5)}>
             <a
-              className="lp-textlink lp-textlink-light"
-              href={contact.whatsappHref}
+              className="lp-btn lp-btn-light"
+              href={landingWhatsappHref}
               target="_blank"
               rel="noopener noreferrer"
               data-track="lp_whatsapp"
               data-from="final"
             >
-              Message on WhatsApp <span aria-hidden="true">↗</span>
+              <WhatsAppIcon /> Chat on WhatsApp
             </a>
+            <a className="lp-textlink lp-textlink-light" href={contact.phoneHref} data-track="lp_call" data-from="final">
+              <Icon name="phone" /> Call {contact.phoneDisplay}
+            </a>
+            <CtaLink className="lp-textlink lp-textlink-light" from="final">
+              Or fill in the form <span aria-hidden="true">↑</span>
+            </CtaLink>
           </div>
         </div>
       </div>

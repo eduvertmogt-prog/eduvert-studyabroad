@@ -20,22 +20,6 @@ export function Arrow({ className = "lp-arrow" }: { className?: string }) {
   );
 }
 
-export function SectionLabel({ index, children }: { index?: string; children: React.ReactNode }) {
-  return (
-    <p className="lp-label lp-rise">
-      {index ? (
-        <>
-          <span className="lp-label-num">{index}</span>
-          <span className="lp-label-slash" aria-hidden="true">
-            /
-          </span>
-        </>
-      ) : null}
-      <span>{children}</span>
-    </p>
-  );
-}
-
 /** Staggers `.lp-rise` children inside a revealed section. */
 export function rise(index: number): CSSProperties {
   return { "--i": index } as CSSProperties;
@@ -64,7 +48,8 @@ export function Picture({
         height={photo.height}
         alt={photo.alt}
         loading={eager ? "eager" : "lazy"}
-        decoding="async"
+        fetchPriority={eager ? "high" : undefined}
+        decoding={eager ? "sync" : "async"}
       />
     </picture>
   );
@@ -81,6 +66,7 @@ const iconPaths: Record<IconName, string> = {
   passport: "M6 3h12v18H6V3Z M12 8a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z M9.5 17.5h5",
   plane: "M10.5 13.5 3 11l1.5-1.5 7.5 1L16.5 6a2 2 0 0 1 2.8 2.8L14.8 13l1 7.5L14.3 22l-2.6-7.4 M6 17l2-2",
   check: "M5 12.5l4.5 4.5L19 7.5",
+  plus: "M12 5.5v13 M5.5 12h13",
   phone: "M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5L16 14l4 1.5V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.6A1.5 1.5 0 0 1 5 4Z",
   spark: "M12 3v4 M12 17v4 M3 12h4 M17 12h4 M6 6l2.5 2.5 M15.5 15.5 18 18 M6 18l2.5-2.5 M15.5 8.5 18 6",
   clock: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z M12 7v5l3.5 2",

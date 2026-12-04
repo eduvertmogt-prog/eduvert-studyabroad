@@ -1,7 +1,20 @@
+import { landingWhatsappHref } from "../../lib/landing";
 import { contact, legalLinks } from "../../lib/site";
 import { WhatsAppIcon } from "./bits";
 
 const legal = legalLinks.filter((link) => link.href === "/privacy-policy" || link.href === "/terms-and-conditions");
+
+/** Keeps the town and postcode together, so the postcode never sits alone on a line. */
+function addressLines(address: string) {
+  const cut = address.lastIndexOf(" ", address.lastIndexOf(" - ") - 1);
+  if (cut < 0) return address;
+  return (
+    <>
+      {address.slice(0, cut + 1)}
+      <span className="lp-foot-nowrap">{address.slice(cut + 1)}</span>
+    </>
+  );
+}
 
 export function LandingFooter() {
   const year = new Date().getFullYear();
@@ -23,13 +36,13 @@ export function LandingFooter() {
             <div>
               <dt>WhatsApp</dt>
               <dd>
-                <a className="lp-foot-wa" href={contact.whatsappHref} target="_blank" rel="noopener noreferrer">
+                <a className="lp-foot-wa" href={landingWhatsappHref} target="_blank" rel="noopener noreferrer">
                   <WhatsAppIcon />
                   Message us
                 </a>
               </dd>
             </div>
-            <div>
+            <div className="lp-foot-email">
               <dt>Email</dt>
               <dd>
                 <a href={contact.emailHref}>{contact.email}</a>
@@ -37,7 +50,7 @@ export function LandingFooter() {
             </div>
             <div className="lp-foot-address">
               <dt>Visit</dt>
-              <dd>{contact.address}</dd>
+              <dd>{addressLines(contact.address)}</dd>
             </div>
           </dl>
         </div>

@@ -14,7 +14,7 @@ export function CtaBand() {
           </h2>
           <p>A free one-to-one conversation is the quickest way to a plan that fits your profile.</p>
           <div className="lp-band-actions">
-            <CtaLink className="lp-btn lp-btn-light" from="band">
+            <CtaLink className="lp-btn" from="band">
               Get Free Counselling <Arrow />
             </CtaLink>
             <a className="lp-band-call" href={contact.phoneHref} data-track="lp_call" data-from="band">

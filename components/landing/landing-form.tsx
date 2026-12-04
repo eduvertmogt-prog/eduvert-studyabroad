@@ -3,20 +3,23 @@
 import { type FormEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
+  countryFromUrl,
   destinationEvent,
   destinationSyncEvent,
   enquirySentKey,
-  scrollToEnquiry,
+  pickedEvent,
   topicEvent,
   track,
 } from "../../lib/landing-actions";
-import type { IconName } from "../../lib/landing";
+import { type IconName, landingWhatsappHref, officeDirectionsHref } from "../../lib/landing";
 import { thankYouPath } from "../../lib/landing-route";
 import { contact, courseOptions, destinations } from "../../lib/site";
 import { Arrow, Icon } from "./bits";
 
-const destinationNames = new Set(destinations.map((destination) => destination.name));
+const destinationNames = destinations.map((destination) => destination.name);
 const mobileHint = "Enter a 10-digit mobile number, or an international number starting with +.";
+const nameHint = "Enter your name, so the counsellor knows who to ask for.";
+const emailHint = "Enter your email in full, for example name@gmail.com.";
 
 type Status = "idle" | "sending" | "error";
 
@@ -36,10 +39,42 @@ export function normaliseMobile(raw: string) {
 
 const emailOk = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
 
+/** Common slips in the domains most enquiries use. Only exact matches are corrected. */
+const domainFixes: Record<string, string> = {
+  "gmial.com": "gmail.com",
+  "gmai.com": "gmail.com",
+  "gmal.com": "gmail.com",
+  "gmaill.com": "gmail.com",
+  "gamil.com": "gmail.com",
+  "gnail.com": "gmail.com",
+  "gmail.co": "gmail.com",
+  "gmail.con": "gmail.com",
+  "gmail.cm": "gmail.com",
+  "gmail.om": "gmail.com",
+  "yaho.com": "yahoo.com",
+  "yahooo.com": "yahoo.com",
+  "yahoo.con": "yahoo.com",
+  "hotmial.com": "hotmail.com",
+  "hotmail.con": "hotmail.com",
+  "outlok.com": "outlook.com",
+  "outlook.con": "outlook.com",
+  "rediffmail.con": "rediffmail.com",
+  "redifmail.com": "rediffmail.com",
+  "icloud.con": "icloud.com",
+};
+
+function suggestEmail(value: string) {
+  const [local, domain] = value.trim().toLowerCase().split("@");
+  if (!local || !domain) return "";
+  const fixed = domainFixes[domain];
+  return fixed ? `${value.trim().split("@")[0]}@${fixed}` : "";
+}
+
 /**
  * The site's enquiry form: name, email, mobile, destination, course and message, saved
  * through /api/enquiries. Each field confirms itself with a tick when complete, and the
- * destination and message can be filled from elsewhere on the page.
+ * destination and message can be filled from elsewhere on the page without the page
+ * jumping: when the form is off screen, the dock confirms the pick instead.
  */
 export function LandingForm() {
   const router = useRouter();
@@ -47,6 +82,7 @@ export function LandingForm() {
   const rootRef = useRef<HTMLDivElement>(null);
   const started = useRef(false);
   const busy = useRef(false);
+  const destinationRef = useRef("");
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -54,7 +90,11 @@ export function LandingForm() {
   const [destination, setDestination] = useState("");
   const [course, setCourse] = useState("");
   const [message, setMessage] = useState("");
+  const [nameError, setNameError] = useState("");
+  const [emailError, setEmailError] = useState("");
   const [mobileError, setMobileError] = useState("");
+  const [emailSuggestion, setEmailSuggestion] = useState("");
+  const [destinationNote, setDestinationNote] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [leaving, setLeaving] = useState(false);
   const [notice, setNotice] = useState("");
@@ -63,6 +103,15 @@ export function LandingForm() {
   const mobileOk = normaliseMobile(mobile) !== null;
   const mailOk = emailOk(email);
   const done = [nameOk, mobileOk, mailOk].filter(Boolean).length;
+  const ids = {
+    name: `${baseId}-name-error`,
+    email: `${baseId}-email-error`,
+    emailTip: `${baseId}-email-tip`,
+    mobile: `${baseId}-mobile-error`,
+    destination: `${baseId}-destination-note`,
+  };
+
+  destinationRef.current = destination;
 
   function markStarted(source: string) {
     if (started.current) return;
@@ -70,25 +119,43 @@ export function LandingForm() {
     track("lp_form_start", { source });
   }
 
-  function pulse(selector: string) {
-    const control = rootRef.current?.querySelector(selector) as HTMLElement | null | undefined;
-    control?.focus({ preventScroll: true });
-    const field = control?.closest<HTMLElement>(".lp-field");
-    if (!field) return;
-    field.classList.remove("is-picked");
-    void field.offsetWidth;
-    field.classList.add("is-picked");
+  /** True when most of the form is on screen, so a pick can be shown where it lands. */
+  function formInView() {
+    const box = rootRef.current?.getBoundingClientRect();
+    if (!box) return false;
+    return box.top < window.innerHeight * 0.75 && box.bottom > window.innerHeight * 0.25;
+  }
+
+  function confirmPick(selector: string, text: string) {
+    if (formInView()) {
+      const field = rootRef.current?.querySelector(selector)?.closest<HTMLElement>(".lp-field");
+      if (!field) return;
+      field.classList.remove("is-picked");
+      void field.offsetWidth;
+      field.classList.add("is-picked");
+      return;
+    }
+    window.dispatchEvent(new CustomEvent<string>(pickedEvent, { detail: text }));
   }
 
   useEffect(() => {
+    // An ad link can name the destination, e.g. /studyabroad?country=canada.
+    const fromUrl = countryFromUrl(destinationNames);
+    if (fromUrl) setDestination(fromUrl);
+
     function onChoose(event: Event) {
       const chosen = (event as CustomEvent<string>).detail;
-      if (chosen !== "" && !destinationNames.has(chosen)) return;
+      if (chosen !== "" && !destinationNames.includes(chosen)) return;
+      const previous = destinationRef.current;
       setDestination(chosen);
+      setDestinationNote(
+        chosen && previous && previous !== chosen
+          ? `Changed from ${previous}. One destination per enquiry; name any others in your message.`
+          : "",
+      );
       setNotice(chosen ? `${chosen} is selected as your destination.` : "Destination left open. A counsellor can help you choose.");
       markStarted("destination");
-      scrollToEnquiry(false);
-      pulse('select[name="destination"]');
+      confirmPick('select[name="destination"]', chosen ? `${chosen} added to your enquiry` : "Destination left open for now");
     }
     function onTopic(event: Event) {
       const topic = (event as CustomEvent<string>).detail;
@@ -97,8 +164,7 @@ export function LandingForm() {
       setMessage((current) => (current.includes(line) ? current : current.trim() ? `${current.trim()}\n${line}` : line));
       setNotice(`Your question about ${topic.toLowerCase()} is added to the message.`);
       markStarted("topic");
-      scrollToEnquiry(false);
-      pulse('textarea[name="message"]');
+      confirmPick('textarea[name="message"]', "Your question is in your enquiry");
     }
     window.addEventListener(destinationEvent, onChoose);
     window.addEventListener(topicEvent, onTopic);
@@ -119,9 +185,12 @@ export function LandingForm() {
 
     const saved = normaliseMobile(mobile);
     if (!nameOk || !mailOk || !saved) {
-      if (!saved) setMobileError(mobileHint);
-      const firstBad = !nameOk ? "name" : !saved ? "mobile" : "email";
+      setNameError(nameOk ? "" : nameHint);
+      setEmailError(mailOk ? "" : emailHint);
+      setMobileError(saved ? "" : mobileHint);
+      const firstBad = !nameOk ? "name" : !mailOk ? "email" : "mobile";
       form.querySelector<HTMLInputElement>(`[name="${firstBad}"]`)?.focus();
+      track("lp_form_invalid", { field: firstBad });
       return;
     }
 
@@ -162,7 +231,6 @@ export function LandingForm() {
   return (
     <div className="lp-form" ref={rootRef} onFocusCapture={() => markStarted("field")}>
       <div className="lp-form-head">
-        <p className="lp-mini">Free counselling</p>
         <h2 className="lp-form-title" id="enquire-title" tabIndex={-1} data-enquiry-title>
           Book your free counselling session
         </h2>
@@ -171,23 +239,80 @@ export function LandingForm() {
 
       <form className="lp-form-body" onSubmit={onSubmit} aria-busy={status === "sending"} aria-labelledby="enquire-title" noValidate>
         <div className="lp-fields">
-          <Field icon="user" label="Full name" ok={nameOk} full>
-            <input name="name" type="text" autoComplete="name" required value={name} onChange={(e) => setName(e.target.value)} />
+          <Field icon="user" label="Your name" ok={nameOk} full error={nameError} errorId={ids.name}>
+            <input
+              name="name"
+              type="text"
+              autoComplete="name"
+              required
+              value={name}
+              aria-invalid={nameError ? true : undefined}
+              aria-describedby={nameError ? ids.name : undefined}
+              onChange={(e) => {
+                setName(e.target.value);
+                if (nameError && e.target.value.trim().length > 1) setNameError("");
+              }}
+              onBlur={() => {
+                if (name.trim() && !nameOk) setNameError(nameHint);
+              }}
+            />
           </Field>
-          <Field icon="mail" label="Email" ok={mailOk}>
-            <input name="email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+          <Field
+            icon="mail"
+            label="Email"
+            ok={mailOk && !emailSuggestion}
+            error={emailError}
+            errorId={ids.email}
+            note={
+              emailSuggestion ? (
+                <span id={ids.emailTip}>
+                  Did you mean{" "}
+                  <button
+                    type="button"
+                    className="lp-field-fix"
+                    onClick={() => {
+                      setEmail(emailSuggestion);
+                      setEmailSuggestion("");
+                      track("lp_email_fix", {});
+                    }}
+                  >
+                    {emailSuggestion}
+                  </button>
+                  ?
+                </span>
+              ) : null
+            }
+          >
+            <input
+              name="email"
+              type="email"
+              autoComplete="email"
+              inputMode="email"
+              required
+              value={email}
+              aria-invalid={emailError ? true : undefined}
+              aria-describedby={emailError ? ids.email : emailSuggestion ? ids.emailTip : undefined}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (emailError && emailOk(e.target.value)) setEmailError("");
+                if (emailSuggestion) setEmailSuggestion("");
+              }}
+              onBlur={() => {
+                if (email.trim() && !mailOk) setEmailError(emailHint);
+                setEmailSuggestion(mailOk ? suggestEmail(email) : "");
+              }}
+            />
           </Field>
-          <Field icon="phone" label="Mobile" ok={mobileOk} error={mobileError} errorId={`${baseId}-mobile-error`}>
+          <Field icon="phone" label="Mobile" aside="10 digits, or + and country code" ok={mobileOk} error={mobileError} errorId={ids.mobile}>
             <input
               name="mobile"
               type="tel"
               autoComplete="tel"
               inputMode="tel"
               required
-              placeholder="10-digit mobile"
               value={mobile}
               aria-invalid={mobileError ? true : undefined}
-              aria-describedby={mobileError ? `${baseId}-mobile-error` : undefined}
+              aria-describedby={mobileError ? ids.mobile : undefined}
               onChange={(e) => {
                 setMobile(e.target.value);
                 if (mobileError && normaliseMobile(e.target.value)) setMobileError("");
@@ -197,12 +322,25 @@ export function LandingForm() {
               }}
             />
           </Field>
-          <Field icon="globe" label="Destination" ok={destination !== ""}>
-            <select name="destination" value={destination} onChange={(e) => setDestination(e.target.value)}>
+          <Field
+            icon="globe"
+            label="Destination"
+            ok={destination !== ""}
+            note={destinationNote ? <span id={ids.destination}>{destinationNote}</span> : null}
+          >
+            <select
+              name="destination"
+              value={destination}
+              aria-describedby={destinationNote ? ids.destination : undefined}
+              onChange={(e) => {
+                setDestination(e.target.value);
+                setDestinationNote("");
+              }}
+            >
               <option value="">Not sure yet</option>
-              {destinations.map((item) => (
-                <option key={item.name} value={item.name}>
-                  {item.name}
+              {destinationNames.map((item) => (
+                <option key={item} value={item}>
+                  {item}
                 </option>
               ))}
             </select>
@@ -217,7 +355,7 @@ export function LandingForm() {
               ))}
             </select>
           </Field>
-          <Field icon="chat" label="Message" full optional>
+          <Field icon="chat" label="Message" aside="optional" full>
             <textarea
               name="message"
               rows={2}
@@ -242,28 +380,43 @@ export function LandingForm() {
           {status === "sending" ? "Sending…" : leaving ? "Sent ✓" : "Get Free Counselling"} <Arrow />
         </button>
 
+        <p className="lp-form-privacy">
+          Your details are used only to reply about study abroad. <a href="/privacy-policy">Privacy policy</a>
+        </p>
+
         {status === "error" ? (
           <p className="lp-form-alert" role="alert">
-            The enquiry was not saved. Call <a href={contact.phoneHref}>{contact.phoneDisplay}</a> or write to{" "}
-            <a href={contact.emailHref}>{contact.email}</a>.
+            The enquiry was not saved, and nothing you typed is lost. Try again, call{" "}
+            <a href={contact.phoneHref}>{contact.phoneDisplay}</a> or write to <a href={contact.emailHref}>{contact.email}</a>.
           </p>
         ) : null}
       </form>
 
-      <p className="lp-form-trust">
-        <Icon name="check" />
-        <span>
-          This is saved for the counselling team. You can also call{" "}
-          <a href={contact.phoneHref} onClick={() => track("lp_call", { from: "form" })}>
-            {contact.phoneDisplay}
-          </a>{" "}
-          or message on{" "}
-          <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" onClick={() => track("lp_whatsapp", { from: "form" })}>
-            WhatsApp
-          </a>
-          .
-        </span>
-      </p>
+      <ul className="lp-form-trust">
+        <li>
+          <Icon name="phone" />
+          <span>
+            A counsellor calls or WhatsApps you on this number. Rather start now? Call{" "}
+            <a href={contact.phoneHref} onClick={() => track("lp_call", { from: "form" })}>
+              {contact.phoneDisplay}
+            </a>{" "}
+            or{" "}
+            <a href={landingWhatsappHref} target="_blank" rel="noopener noreferrer" onClick={() => track("lp_whatsapp", { from: "form" })}>
+              message on WhatsApp
+            </a>
+            .
+          </span>
+        </li>
+        <li>
+          <Icon name="pin" />
+          <span>
+            Or meet in person at Haware Centurion Mall, Seawoods.{" "}
+            <a href={officeDirectionsHref} target="_blank" rel="noopener noreferrer" onClick={() => track("lp_directions", { from: "form" })}>
+              Get directions
+            </a>
+          </span>
+        </li>
+      </ul>
       <p className="sr-only" role="status" aria-live="polite">
         {notice}
       </p>
@@ -274,40 +427,48 @@ export function LandingForm() {
 function Field({
   icon,
   label,
+  aside,
   ok = false,
   full = false,
-  optional = false,
   error,
   errorId,
+  note,
   children,
 }: {
   icon: IconName;
   label: string;
+  /** Quiet text after the label, such as "optional" or a format. */
+  aside?: string;
   ok?: boolean;
   full?: boolean;
-  optional?: boolean;
   error?: string;
   errorId?: string;
+  /** A helpful line under the control that is not an error. */
+  note?: ReactNode;
   children: ReactNode;
 }) {
   return (
-    <label className={`lp-field${full ? " lp-field-full" : ""}${ok ? " is-ok" : ""}${error ? " is-bad" : ""}`}>
-      <span className="lp-field-label">
-        {label}
-        {optional ? <em> optional</em> : null}
-      </span>
-      <span className="lp-field-box">
-        <Icon name={icon} className="lp-field-icon" />
-        {children}
-        <span className="lp-field-tick" aria-hidden="true">
-          <Icon name="check" />
+    <div className={`lp-field${full ? " lp-field-full" : ""}${ok ? " is-ok" : ""}${error ? " is-bad" : ""}`}>
+      <label className="lp-field-in">
+        <span className="lp-field-label">
+          {label}
+          {aside ? <em> {aside}</em> : null}
         </span>
-      </span>
+        <span className="lp-field-box">
+          <Icon name={icon} className="lp-field-icon" />
+          {children}
+          <span className="lp-field-tick" aria-hidden="true">
+            <Icon name="check" />
+          </span>
+        </span>
+      </label>
       {error ? (
         <small className="lp-field-error" id={errorId}>
           {error}
         </small>
+      ) : note ? (
+        <small className="lp-field-note">{note}</small>
       ) : null}
-    </label>
+    </div>
   );
 }

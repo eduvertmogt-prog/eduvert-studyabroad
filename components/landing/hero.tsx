@@ -1,4 +1,4 @@
-import { type LandingPhoto, peoplePhotos } from "../../lib/landing";
+import { type LandingPhoto, landingWhatsappHref, peoplePhotos } from "../../lib/landing";
 import { contact } from "../../lib/site";
 import { Arrow, Picture, WhatsAppIcon } from "./bits";
 import { CtaLink } from "./cta-link";
@@ -28,10 +28,6 @@ export function LandingHero({ countries }: { countries: HeroCountry[] }) {
 
       <div className="lp-wrap lp-hero-grid">
         <div className="lp-hero-copy">
-          <p className="lp-eyebrow lp-enter" style={{ animationDelay: "40ms" }}>
-            <span className="lp-eyebrow-dot" aria-hidden="true" />
-            Study abroad counselling · Navi Mumbai
-          </p>
           <h1 className="lp-hero-title" id="lp-hero-title">
             <span className="sr-only">Study abroad with a plan built around you.</span>
             <span aria-hidden="true">
@@ -40,7 +36,7 @@ export function LandingHero({ countries }: { countries: HeroCountry[] }) {
               </span>
               <span className="lp-line">
                 <span className="lp-accent" style={{ animationDelay: "170ms" }}>
-                  <RotatingWord words={words} />
+                  <RotatingWord words={words} names={countries.map((country) => country.name)} />
                 </span>
               </span>
               <span className="lp-line">
@@ -49,8 +45,8 @@ export function LandingHero({ countries }: { countries: HeroCountry[] }) {
             </span>
           </h1>
           <p className="lp-hero-lede lp-enter" style={{ animationDelay: "360ms" }}>
-            Talk to an Eduvert counsellor about the right country, course and university for your profile, then get help
-            with applications, funding and visa preparation.
+            Free study abroad counselling in Navi Mumbai. Talk to an Eduvert counsellor about the right country, course
+            and university for your profile, then get help with applications, funding and visa preparation.
           </p>
           <div className="lp-hero-actions lp-enter" style={{ animationDelay: "460ms" }}>
             <CtaLink className="lp-btn lp-btn-light lp-btn-lg" from="hero">
@@ -58,7 +54,7 @@ export function LandingHero({ countries }: { countries: HeroCountry[] }) {
             </CtaLink>
             <a
               className="lp-quick lp-quick-wa"
-              href={contact.whatsappHref}
+              href={landingWhatsappHref}
               target="_blank"
               rel="noopener noreferrer"
               data-track="lp_whatsapp"
@@ -76,20 +72,6 @@ export function LandingHero({ countries }: { countries: HeroCountry[] }) {
               Counselling for
             </p>
             <DestinationChips names={countries.map((country) => country.name)} labelledBy="lp-hero-dest" />
-          </div>
-        </div>
-
-        <div className="lp-hero-badge lp-enter" style={{ animationDelay: "700ms" }} aria-hidden="true">
-          <div className="lp-float">
-            <span className="lp-float-faces">
-              {countries.slice(0, 4).map((country) => (
-                <Picture key={country.name} photo={{ ...country.photo, alt: "" }} sizes="2rem" />
-              ))}
-            </span>
-            <span>
-              <strong>7 destinations</strong>
-              <small>UK, USA, Canada and more</small>
-            </span>
           </div>
         </div>
       </div>

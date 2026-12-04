@@ -1,3 +1,4 @@
+import { landingWhatsappHref } from "../../lib/landing";
 import { contact } from "../../lib/site";
 import { Icon, WhatsAppIcon } from "./bits";
 import { CtaLink } from "./cta-link";
@@ -26,7 +27,7 @@ export function LandingHeader({ variant = "landing" }: { variant?: "landing" | "
           </a>
           <a
             className="lp-head-wa"
-            href={contact.whatsappHref}
+            href={landingWhatsappHref}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`WhatsApp Eduvert on ${contact.phoneDisplay}`}

@@ -1,4 +1,5 @@
 import { countries } from "./countries";
+import { contact } from "./site";
 
 /**
  * Copy for the /studyabroad advertising landing page.
@@ -16,8 +17,8 @@ export const approach = [
   },
   {
     title: "University and programme selection",
-    short: "Reach, match and safer options.",
-    text: "A realistic list of reach, match, and safer options, chosen around your academic profile. Not a catalogue of every campus that will take an application.",
+    short: "A balanced list: ambitious, likely and safe.",
+    text: "A realistic list of ambitious, likely, and safer choices, chosen around your academic profile. Not a catalogue of every campus that will take an application.",
   },
   {
     title: "Application planning",
@@ -117,17 +118,52 @@ export const peoplePhotos = {
 export const inrRates = { "£": 121.06, $: 92.99, "€": 100.95, CAD: 65.23, AUD: 61.61, NZD: 50.42 } as const;
 export const inrRatesDate = "2 December 2026";
 
+/** WhatsApp with a first line already written, so the chat opens ready to send and is traceable to this page. */
+export const landingWhatsappHref = `${contact.whatsappHref}?text=${encodeURIComponent(
+  "Hi Eduvert, I'd like free study abroad counselling. (Sent from the study abroad page)",
+)}`;
+
+/** Directions to the Seawoods office, for anyone who would rather talk in person. */
+export const officeDirectionsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  `Eduvert, ${contact.address}`,
+)}`;
+
+type Lakhs = [number, number];
+
 /**
- * Turns a published tuition range such as "£11–38k" or "CAD 16–50k" into rupees in lakhs,
- * so the budget finder works from the same figures the country pages show.
+ * Turns a published range such as "£11–38k", "CAD 16–50k", "NZD 20k" or "€800–1,200/mo"
+ * into a yearly amount in rupees (unrounded lakhs), so the landing page works from the
+ * same figures the country pages show.
  */
-function tuitionInLakhs(range: string): [number, number] | null {
-  const match = range.match(/^(£|\$|€|CAD |AUD |NZD )(\d+(?:\.\d+)?)–(\d+(?:\.\d+)?)k$/);
+function rangeInLakhs(range: string): Lakhs | null {
+  const match = range.match(/^(£|\$|€|CAD |AUD |NZD )([\d,.]+)(?:–([\d,.]+))?(k)?(\/mo)?$/);
   if (!match) return null;
   const rate = inrRates[match[1].trim() as keyof typeof inrRates];
-  const toLakhs = (thousands: string) => (Number(thousands) * 1000 * rate) / 100000;
-  return [Math.floor(toLakhs(match[2])), Math.ceil(toLakhs(match[3]))];
+  const unit = (match[4] ? 1000 : 1) * (match[5] ? 12 : 1);
+  const toLakhs = (value: string) => (Number(value.replace(/,/g, "")) * unit * rate) / 100000;
+  return [toLakhs(match[2]), toLakhs(match[3] ?? match[2])];
 }
+
+/** Rounds a range outwards to whole lakhs, so a converted range never looks cheaper than its source. */
+const outward = (range: Lakhs | null): Lakhs | null => (range ? [Math.floor(range[0]), Math.ceil(range[1])] : null);
+
+function totalLakhs(tuition: Lakhs | null, living: Lakhs | null): Lakhs | null {
+  return tuition && living ? outward([tuition[0] + living[0], tuition[1] + living[1]]) : null;
+}
+
+/**
+ * Plain words for the work rights each country's planning figures name, drawn from what
+ * the country pages already say. France's figure is a limit on work during study.
+ */
+const workNotes: Record<string, { label: string; text: string }> = {
+  uk: { label: "After study", text: "Graduate route: stay and work after your degree" },
+  usa: { label: "After study", text: "OPT: up to 12 months, more for eligible STEM" },
+  canada: { label: "After study", text: "PGWP: a work permit, up to 3 years by programme" },
+  australia: { label: "After study", text: "A post-study work visa for eligible graduates" },
+  ireland: { label: "After study", text: "Stay-back: 1 to 2 years, by award" },
+  france: { label: "Work", text: "Up to 964 hours a year while you study" },
+  nz: { label: "After study", text: "A post-study work visa, by qualification" },
+};
 
 /** The seven destinations, in the order the site already uses. `name` matches the form's option values. */
 export const landingCountries = countries.map((country) => ({
@@ -139,9 +175,13 @@ export const landingCountries = countries.map((country) => ({
   intakes: country.intakes.map((intake) => intake.title),
   tuition: country.planning.tuitionShort,
   /** The tuition range in lakhs of rupees a year, at `inrRates`. */
-  tuitionLakhs: tuitionInLakhs(country.planning.tuitionShort),
+  tuitionLakhs: outward(rangeInLakhs(country.planning.tuitionShort)),
   living: country.planning.livingShort,
+  livingLakhs: outward(rangeInLakhs(country.planning.livingShort)),
+  /** Tuition plus living, a year, in lakhs. */
+  totalLakhs: totalLakhs(rangeInLakhs(country.planning.tuitionShort), rangeInLakhs(country.planning.livingShort)),
   afterStudy: country.planning.afterStudy,
+  work: workNotes[country.slug] ?? { label: "After study", text: country.planning.afterStudy },
   highlights: country.reasons.map((reason) => reason.title),
   photo: countryPhotos[country.slug],
 }));
@@ -172,6 +212,11 @@ export type LandingTestimonial = {
 export const landingTestimonials: LandingTestimonial[] = [];
 
 export const landingFaqs = [
+  {
+    question: "Is the counselling really free?",
+    answer:
+      "Yes. The first counselling conversation is free and comes with no obligation. If you then choose Eduvert’s paid support, any fee is agreed with you in writing, and Eduvert’s cancellation and refund policies apply to it.",
+  },
   {
     question: "How can Eduvert help me study abroad?",
     answer:
@@ -213,16 +258,20 @@ export const landingFaqs = [
       "Earlier is easier. English tests, shortlisting, applications, and visas each take time, and popular courses fill early. If your intake is close, a counsellor can tell you what is still realistic and what is worth aiming for in the next one.",
   },
   {
-    question: "What happens after I submit an enquiry?",
+    question: "When will I hear back after I enquire?",
+    answer: `Your details go straight to Eduvert’s counselling team, and a counsellor contacts you by phone or WhatsApp on the number you gave. If you would rather not wait, call or WhatsApp ${contact.phoneDisplay} and start the conversation yourself.`,
+  },
+  {
+    question: "I’m a parent. Can I enquire for my son or daughter?",
     answer:
-      "Your details are saved for Eduvert’s counselling team, who will get in touch using the contact details you provided to talk through your plans. You can also call or message on WhatsApp if you would rather start the conversation yourself.",
+      "Yes. Put your own name and number in the form, and add your child’s course, marks and intake in the message. The counsellor will talk it through with you, and with your child too if you like.",
   },
 ];
 
 /** Proof points for the strip under the hero. Each is something Eduvert already states on this site. */
 export const trustPoints = [
   { icon: "chat", title: "Free counselling", text: "A one-to-one conversation about your plans" },
-  { icon: "list", title: "Reach, match, safer", text: "A shortlist built around your profile" },
+  { icon: "list", title: "A balanced shortlist", text: "Ambitious, likely and safe universities for your profile" },
   { icon: "passport", title: "Applications to visa", text: "Funding and visa, planned in the right order" },
   { icon: "pin", title: "Seawoods, Navi Mumbai", text: "Meet in person, or talk by phone or WhatsApp" },
 ] as const;
@@ -238,46 +287,13 @@ export type IconName =
   | "passport"
   | "plane"
   | "check"
+  | "plus"
   | "phone"
   | "spark"
   | "clock"
   | "book"
   | "user"
   | "mail";
-
-/** The six service cards. Scoped to what the site describes; no coaching or loans are offered here. */
-export const serviceCards: { icon: IconName; title: string; text: string }[] = [
-  {
-    icon: "compass",
-    title: "Course and country selection",
-    text: "Matched to your academic background, your budget, and where you want the degree to take you.",
-  },
-  {
-    icon: "list",
-    title: "University shortlisting",
-    text: "Grades, test scores, and work experience set against entry requirements, for a list of reach, match, and safer options.",
-  },
-  {
-    icon: "file",
-    title: "Applications and SOP",
-    text: "What each programme asks for, from transcripts and English scores to a statement of purpose, sent in the right order.",
-  },
-  {
-    icon: "coins",
-    title: "Scholarships and financing",
-    text: "Tuition, living costs, and visa funds planned up front, with scholarships looked at where they exist for your profile.",
-  },
-  {
-    icon: "passport",
-    title: "Student visa preparation",
-    text: "Once you hold an offer: the document checklist, proof of funds, and interview preparation where the process has one.",
-  },
-  {
-    icon: "plane",
-    title: "Pre-departure",
-    text: "Practical preparation before you travel, once the offer and the visa path are clear.",
-  },
-];
 
 /**
  * Common worries, answered plainly. "Ask about this" drops the topic into the enquiry.

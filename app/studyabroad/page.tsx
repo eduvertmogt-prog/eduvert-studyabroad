@@ -11,7 +11,6 @@ import { LandingFooter } from "../../components/landing/footer";
 import { LandingHeader } from "../../components/landing/header";
 import { LandingHero } from "../../components/landing/hero";
 import { LandingMotion } from "../../components/landing/motion";
-import { ServiceGrid } from "../../components/landing/services";
 import { TestimonialSpotlight } from "../../components/landing/testimonials";
 import { TrustStrip } from "../../components/landing/trust-strip";
 import { landingCountries, landingFaqs, landingTestimonials } from "../../lib/landing";
@@ -36,7 +35,7 @@ const faqSchema = {
 /**
  * Order follows the visitor's questions: what is this (photo hero), can I trust it (proof),
  * how does it work and how do I start (steps beside the form), does it cover my country,
- * can I afford it, what do I get, what about my worry, then answers and a last prompt.
+ * can I afford it, what about my worry, then answers and a last prompt.
  * A CTA is never more than a scroll away.
  */
 export default function StudyAbroadLandingPage() {
@@ -49,7 +48,6 @@ export default function StudyAbroadLandingPage() {
         <BookingBand />
         <DestinationTiles countries={landingCountries} />
         <BudgetFinder countries={landingCountries} />
-        <ServiceGrid />
         <Concerns />
         <TestimonialSpotlight items={landingTestimonials} />
         <CtaBand />

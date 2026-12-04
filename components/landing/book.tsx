@@ -5,7 +5,8 @@ import { LandingForm } from "./landing-form";
 
 /**
  * The enquiry, in one card: the five steps drawn as a route on the hero's deep ink, the
- * form beside it. The form never waits on the scroll reveal, so it is always ready to use.
+ * form beside it. Below 960px the form comes first, so a phone reaches it a screen sooner.
+ * The form never waits on the scroll reveal, so it is always ready to use.
  */
 export function BookingBand() {
   return (
@@ -19,9 +20,6 @@ export function BookingBand() {
               <ellipse cx="300" cy="300" rx="250" ry="96" />
               <ellipse cx="300" cy="300" rx="96" ry="250" />
             </svg>
-            <p className="lp-label lp-label-light lp-rise">
-              <span>How it works</span>
-            </p>
             <h2 className="lp-book-title lp-rise" id="lp-book-title" style={rise(1)}>
               Your journey, <span className="lp-accent">step by step.</span>
             </h2>
