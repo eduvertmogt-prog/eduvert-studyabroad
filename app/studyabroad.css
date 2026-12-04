@@ -427,7 +427,7 @@
 
 .lp-hero-media img {
   object-fit: cover;
-  object-position: 60% 22%;
+  object-position: 72% 8%;
   animation: lp-hero-zoom 14s var(--lp-ease) both;
 }
 
@@ -729,7 +729,7 @@
   }
 
   .lp-hero-media img {
-    object-position: 50% 22%;
+    object-position: 100% 25%;
   }
 
   .lp-hero-media::after {

@@ -105,6 +105,8 @@ function people(name: string, width: number, height: number, widths: [number, nu
 }
 
 export const peoplePhotos = {
+  /** Supplied by Eduvert for the hero. */
+  graduate: people("graduate", 1188, 860, [640, 1188], "A smiling graduate in a cap and gown holding a degree folder outside a university building."),
   student: people("student", 1200, 1500, [640, 1200], "A smiling graduate in a cap and gown holding up her degree certificate."),
   campusWalk: people("campus-walk", 1600, 1067, [800, 1600], "A smiling student with a backpack and notebooks on a leafy campus."),
   departure: people("departure", 1200, 1500, [640, 1200], "A student wheeling a pink suitcase into an international airport terminal."),

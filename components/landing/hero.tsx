@@ -17,7 +17,7 @@ export function LandingHero({ countries }: { countries: HeroCountry[] }) {
   return (
     <section className="lp-hero" aria-labelledby="lp-hero-title">
       <div className="lp-hero-media" aria-hidden="true">
-        <Picture photo={{ ...peoplePhotos.student, alt: "" }} sizes="(min-width: 960px) 60vw, 100vw" eager />
+        <Picture photo={{ ...peoplePhotos.graduate, alt: "" }} sizes="(min-width: 960px) 60vw, 100vw" eager />
       </div>
       <svg className="lp-hero-arcs" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
         <circle cx="300" cy="300" r="180" />
