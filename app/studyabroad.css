@@ -2155,6 +2155,13 @@
   background: var(--color-ink);
 }
 
+/* The marker only shows where the budget cuts through a bar. A fully dark bar already reads
+   as within budget and a pale one as beyond it, and a tick on empty track reads as a stray mark. */
+.lp-plan-full .lp-plan-track::after,
+.lp-plan-above .lp-plan-track::after {
+  display: none;
+}
+
 .lp-plan-line span {
   position: absolute;
   top: 0;
