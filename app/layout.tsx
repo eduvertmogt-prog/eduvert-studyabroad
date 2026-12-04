@@ -22,14 +22,65 @@ export const metadata: Metadata = {
   },
 };
 
+/*
+ * Tracking. Both Google containers are Tag Manager (GTM-) containers; each gets Google's
+ * standard snippet, whose `gtm.js` event is what fires GTM's page-view triggers. They share
+ * one dataLayer, which is also where lib/landing-actions.ts `track()` sends page events.
+ */
+const gtmContainers = ["GTM-58VMCKJC", "GTM-M2M7KB3F"];
+const clarityId = "znolb4iu3c";
+const metaPixelId = "2986458388383879";
+
+const gtmScript =
+  "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());" +
+  gtmContainers
+    .map(
+      (id) =>
+        `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${id}');`,
+    )
+    .join("");
+
+const clarityScript = `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${clarityId}");`;
+
+const metaPixelScript = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${metaPixelId}');fbq('track','PageView');`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
       <head>
+        {/* Search engine ownership checks. */}
+        <meta name="google-site-verification" content="nnzQiZMRC0-2EcKX_Ho73V1-c2HF_b59q9uNadIFVps" />
+        <meta name="msvalidate.01" content="20743C6FFFAC5AAC18254EBB34601342" />
         {/* The latin subset carries almost every glyph on the site, so fetch it with the HTML. */}
         <link rel="preload" href="/fonts/geist/geist-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        {/* Google Tag Manager */}
+        <script dangerouslySetInnerHTML={{ __html: gtmScript }} />
+        {/* Microsoft Clarity */}
+        <script dangerouslySetInnerHTML={{ __html: clarityScript }} />
+        {/* Meta Pixel */}
+        <script dangerouslySetInnerHTML={{ __html: metaPixelScript }} />
       </head>
       <body>
+        {/* No-script fallbacks for Tag Manager and the Meta Pixel belong at the top of the body. */}
+        <noscript>
+          {gtmContainers.map((id) => (
+            <iframe
+              key={id}
+              src={`https://www.googletagmanager.com/ns.html?id=${id}`}
+              height="0"
+              width="0"
+              style={{ display: "none", visibility: "hidden" }}
+              title="Google Tag Manager"
+            />
+          ))}
+          <img
+            height="1"
+            width="1"
+            style={{ display: "none" }}
+            alt=""
+            src={`https://www.facebook.com/tr?id=${metaPixelId}&ev=PageView&noscript=1`}
+          />
+        </noscript>
         <script
           dangerouslySetInnerHTML={{
             __html:
