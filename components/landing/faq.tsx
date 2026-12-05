@@ -1,12 +1,12 @@
 "use client";
 
 import { type KeyboardEvent, useId, useState } from "react";
-import { Arrow, SectionLabel, rise } from "./bits";
+import { Arrow, rise } from "./bits";
 import { CtaLink } from "./cta-link";
 
 type Faq = { question: string; answer: string };
 
-export function LandingFaq({ index, faqs }: { index: string; faqs: Faq[] }) {
+export function LandingFaq({ faqs }: { faqs: Faq[] }) {
   const [open, setOpen] = useState(0);
   const baseId = useId();
 
@@ -29,7 +29,6 @@ export function LandingFaq({ index, faqs }: { index: string; faqs: Faq[] }) {
     <section className="lp-sec lp-faq" aria-labelledby="lp-faq-title" data-reveal>
       <div className="lp-wrap lp-faq-grid">
         <div className="lp-faq-side">
-          <SectionLabel index={index}>Questions</SectionLabel>
           <h2 className="lp-h2 lp-h2-xl lp-rise" id="lp-faq-title" style={rise(1)}>
             Questions, <br className="lp-br" />
             answered <br className="lp-br" />
@@ -39,7 +38,7 @@ export function LandingFaq({ index, faqs }: { index: string; faqs: Faq[] }) {
             If yours is not here, put it in your enquiry. A counsellor will answer it directly.
           </p>
           <div className="lp-rise" style={rise(3)}>
-            <CtaLink className="lp-btn">
+            <CtaLink className="lp-btn" from="faq">
               Get Free Counselling <Arrow />
             </CtaLink>
           </div>

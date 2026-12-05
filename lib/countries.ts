@@ -74,7 +74,7 @@ export const countries: Country[] = [
       "Passport, references, and a statement of purpose for many postgraduate applications.",
       "Funds and other documents the UK Student visa asks for after an offer.",
     ],
-    tuition: `Many taught programmes for international students are publicly discussed in a band of roughly £14,000 to £35,000 a year. Medicine, some MBAs, and a few specialist courses sit above that. ${costNote}`,
+    tuition: `The British Council’s Study UK puts international undergraduate tuition at about £11,400 to £38,000 a year. Medicine, some MBAs, and a few specialist courses sit above that. ${costNote}`,
     living:
       "Living costs are commonly planned around £12,000 to £18,000 a year, and London is at the top of that range. The Student visa also sets a maintenance figure that can differ from a personal budget.",
     scholarships:
@@ -87,7 +87,7 @@ export const countries: Country[] = [
     visa: "After an offer, the usual route is the UK Student visa. Eduvert’s page lists document checks, and interview preparation where a university or visa step asks for it. Undergraduate applications often go through UCAS. Many postgraduate applications go direct to the university.",
     work: "Term-time work is capped for Student visa holders, commonly at 20 hours a week when the visa allows it, with full-time work in vacation periods. Confirm the condition printed on the visa.",
     planning: {
-      tuitionShort: "£14–35k",
+      tuitionShort: "£11–38k",
       livingShort: "£12–18k",
       afterStudy: "Graduate route",
     },
@@ -212,7 +212,7 @@ export const countries: Country[] = [
       "A study plan or statement where the application asks for one.",
       "Proof of funds at the level set for a Canadian study permit, plus tuition arrangements.",
     ],
-    tuition: `International tuition is often planned around CAD 15,000 to CAD 35,000 a year for many degrees. Professional programmes can cost more. ${costNote}`,
+    tuition: `Statistics Canada puts average international tuition for 2025/26 at about CAD 41,700 a year for undergraduate degrees, nearer CAD 50,000 in Ontario, and about CAD 24,000 for graduate programmes. College diplomas often start around CAD 16,000. Professional programmes can cost more. ${costNote}`,
     living:
       "Living costs are often planned around CAD 15,000 to CAD 22,000 a year outside the most expensive cities, and higher in Toronto and Vancouver. The study permit has its own proof-of-funds figure, which should be read on canada.ca.",
     scholarships:
@@ -225,7 +225,7 @@ export const countries: Country[] = [
     visa: "Canada uses a study permit, usually with a provincial attestation or equivalent letter when the current rules require one, plus biometrics. Eduvert’s page lists document checks and interview preparation. The permit is applied for after the college or university issues an acceptance letter.",
     work: "Off-campus work during term is allowed only when the study permit says so. Full-time work is generally limited to scheduled breaks. After graduation, a PGWP is a separate application and depends on the length and type of programme.",
     planning: {
-      tuitionShort: "CAD 15–35k",
+      tuitionShort: "CAD 16–50k",
       livingShort: "CAD 15–22k",
       afterStudy: "PGWP",
     },
@@ -282,7 +282,7 @@ export const countries: Country[] = [
       "A genuine student statement and financial evidence for the visa.",
       "Overseas student health cover, which the student visa expects.",
     ],
-    tuition: `International tuition is often planned around AUD 20,000 to AUD 45,000 a year. Health, engineering, and some business degrees can sit higher. ${costNote}`,
+    tuition: `Study Australia has published typical international tuition of about AUD 20,000 to AUD 45,000 a year for a bachelor’s degree and AUD 22,000 to AUD 50,000 for a master’s. Health, engineering, and some business degrees can sit higher. ${costNote}`,
     living:
       "Living costs are often planned around AUD 24,000 to AUD 30,000 a year. Home Affairs publishes a funds figure for the student visa that can change, and that figure is the one used in the application.",
     scholarships:
@@ -294,7 +294,7 @@ export const countries: Country[] = [
     visa: "The student visa is subclass 500. It needs a confirmation of enrolment from the institution, health cover, English evidence, and funds. Eduvert’s Australia page lists visa support, even though one line on the live page mistakenly says “Ireland” in the visa sentence. The destination of this page is Australia.",
     work: "The current public rule is 48 hours a fortnight while the course is in session, and more hours in scheduled breaks. Post-study work depends on the qualification, the location, and the visa settings of that year.",
     planning: {
-      tuitionShort: "AUD 20–45k",
+      tuitionShort: "AUD 20–50k",
       livingShort: "AUD 24–30k",
       afterStudy: "Post-study work",
     },
@@ -349,7 +349,7 @@ export const countries: Country[] = [
       "A statement of purpose and references where the form asks.",
       "Tuition payment evidence and funds for the visa and for immigration registration after arrival.",
     ],
-    tuition: `International tuition is often planned around €10,000 to €25,000 a year. Medicine and some business programmes cost more. ${costNote}`,
+    tuition: `Education in Ireland lists non-EU undergraduate fees of about €10,000 to €29,000 a year, and postgraduate fees of about €12,000 to €30,000 for most subjects, rising to around €40,000 for some business programmes. Medicine costs more. ${costNote}`,
     living:
       "Living costs are often planned around €12,000 to €18,000 a year, with Dublin at the high end. Immigration authorities also publish a funds figure for the study visa.",
     scholarships:
@@ -362,7 +362,7 @@ export const countries: Country[] = [
     visa: "Indian students usually apply for a long-stay study visa and, after arrival, register for an Irish Residence Permit. Eduvert’s page lists document checks and the Ireland student visa process.",
     work: "Students on the relevant permission can work about 20 hours a week in term and longer hours in the official holiday windows. The stay-back permission is a separate step after results, and it depends on the award.",
     planning: {
-      tuitionShort: "€10–25k",
+      tuitionShort: "€10–30k",
       livingShort: "€12–18k",
       afterStudy: "Stay-back",
     },
@@ -488,10 +488,9 @@ export const countries: Country[] = [
       "A statement and references when the application asks.",
       "Tuition payment evidence, insurance, and funds for the student visa.",
     ],
-    tuition:
-      "Eduvert’s own New Zealand page gives these indicative bands: about NZD 22,000 to 32,000 a year for diploma and bachelor’s programmes, and about NZD 26,000 to 40,000 a year for master’s programmes. Treat them as a planning range from that page, then confirm the offer.",
+    tuition: `Study with New Zealand, the government’s study site, lists bachelor’s fees of about NZD 35,000 to 55,000 a year and postgraduate fees of about NZD 20,000 to 45,000, with medicine and veterinary science higher. ${costNote}`,
     living:
-      "The same Eduvert page estimates living costs at about NZD 20,000 a year. Immigration New Zealand publishes the funds figure used in the visa, and that official figure is the one that has to be shown.",
+      "Eduvert’s New Zealand page estimates living costs at about NZD 20,000 a year. Immigration New Zealand publishes the funds figure used in the visa, and that official figure is the one that has to be shown.",
     scholarships:
       "The page says scholarships exist at university and government level. They are competitive and published by the awarding body. Eduvert does not attach a guaranteed sum.",
     intakes: [
@@ -502,7 +501,7 @@ export const countries: Country[] = [
     visa: "The usual permission is a Fee Paying Student Visa, applied for after an offer. Eduvert’s page lists document checks, insurance, and funds. Rules sit with Immigration New Zealand.",
     work: "Student visas can allow work up to a set weekly cap, recently published at 25 hours a week, with conditions printed on the visa. Post-study work is a separate visa and depends on the qualification.",
     planning: {
-      tuitionShort: "NZD 22–40k",
+      tuitionShort: "NZD 20–55k",
       livingShort: "NZD 20k",
       afterStudy: "Post-study work",
     },

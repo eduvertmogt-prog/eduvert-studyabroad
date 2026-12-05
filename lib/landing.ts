@@ -1,4 +1,5 @@
 import { countries } from "./countries";
+import { contact } from "./site";
 
 /**
  * Copy for the /studyabroad advertising landing page.
@@ -11,50 +12,28 @@ import { countries } from "./countries";
 export const approach = [
   {
     title: "Your goals, first",
+    short: "Subject, career, budget and intake.",
     text: "Counselling starts with what you want the degree to do for you: the subject, the career direction, the budget, and the intake you can realistically make.",
   },
   {
     title: "University and programme selection",
-    text: "A realistic list of reach, match, and safer options, chosen around your academic profile. Not a catalogue of every campus that will take an application.",
+    short: "A balanced list: ambitious, likely and safe.",
+    text: "A realistic list of ambitious, likely, and safer choices, chosen around your academic profile. Not a catalogue of every campus that will take an application.",
   },
   {
     title: "Application planning",
+    short: "Deadlines, documents, the right order.",
     text: "Deadlines, documents, and the order in which applications should go out, mapped to the intake you are aiming for.",
   },
   {
     title: "Education financing guidance",
+    short: "Costs, funding and scholarship questions.",
     text: "Tuition, living costs, and the funding questions worth asking. Where scholarships exist, they are looked at for your profile. Amounts are confirmed case by case.",
   },
   {
     title: "Visa preparation support",
+    short: "Documents, funds and interview prep.",
     text: "Once an offer is in hand, preparation for that country’s student visa: the documents, the funds, and the interview where the process includes one.",
-  },
-];
-
-export const landingServices = [
-  {
-    title: "University Shortlisting",
-    lede: "Universities and programmes weighed against your goals and academic profile.",
-    text: "Grades, test scores, work experience, and budget are set against what each programme asks for. The result is a shortlist you can defend, with reach, match, and safer options, rather than a long list of names.",
-    points: ["Course and country fit", "Eligibility against entry requirements", "Reach, match, and safer options"],
-  },
-  {
-    title: "Education Financing",
-    lede: "A clear view of what studying abroad will cost, and how it might be funded.",
-    text: "Tuition is only part of the picture. Living costs, country-specific expenses, visa funds, and available funding all shape what makes sense. Where a scholarship or other funding exists, counselling looks at whether it fits your profile.",
-    points: ["Tuition and living-cost planning", "Scholarships where they exist", "Funds the visa will ask to see"],
-  },
-  {
-    title: "Application Guidance",
-    lede: "Documents, requirements, and deadlines, prepared in the right order.",
-    text: "Each university sets its own requirements. Counselling maps what every shortlisted application needs, from transcripts and English scores to a statement of purpose and references, and plans when each one should go out.",
-    points: ["Requirement checks per programme", "Statement of purpose and documents", "Intake and deadline planning"],
-  },
-  {
-    title: "Visa Preparation",
-    lede: "Preparation for the student visa once an offer is in hand.",
-    text: "Each country runs its own student visa process. Eduvert helps you prepare the document file, understand the funds you need to show, and get ready for an interview where the process includes one. The decision rests with the immigration authorities.",
-    points: ["Document checklist", "Proof of funds", "Interview preparation where required"],
   },
 ];
 
@@ -95,6 +74,12 @@ const countryPhotos: Record<string, LandingPhoto> = {
   nz: photo("nz", "/studyabroad", 1600, 1019, "Mitre Peak rising above the still water of Milford Sound in Fiordland, New Zealand."),
 };
 
+const shortNames: Record<string, string> = {
+  uk: "UK",
+  usa: "USA",
+  nz: "New Zealand",
+};
+
 export const campusPhoto = photo(
   "campus",
   "/study-abroad",
@@ -103,26 +88,111 @@ export const campusPhoto = photo(
   "Students with backpacks walking together across a university campus.",
 );
 
-export const deskPhoto: LandingPhoto = {
-  webp: ["/studyabroad/desk-sm.webp", "/studyabroad/desk.webp"],
-  jpg: ["/studyabroad/desk-sm.jpg", "/studyabroad/desk.jpg"],
-  widths: [640, 1024],
-  width: 1024,
-  height: 558,
-  alt: "An open notebook, highlighted course notes, and a laptop on a study desk.",
+/*
+ * People photographs, from Pexels under the Pexels License (photo IDs 13771314, 7616706,
+ * 10028387). They illustrate the page only: none is shown or captioned as an
+ * Eduvert student, counsellor, or review. Cropped and re-encoded for this page.
+ */
+function people(name: string, width: number, height: number, widths: [number, number], alt: string): LandingPhoto {
+  return {
+    webp: [`/studyabroad/${name}-sm.webp`, `/studyabroad/${name}.webp`],
+    jpg: [`/studyabroad/${name}-sm.jpg`, `/studyabroad/${name}.jpg`],
+    widths,
+    width,
+    height,
+    alt,
+  };
+}
+
+export const peoplePhotos = {
+  /** Supplied by Eduvert for the hero. */
+  graduate: people("graduate", 1188, 860, [640, 1188], "A smiling graduate in a cap and gown holding a degree folder outside a university building."),
+  student: people("student", 1200, 1500, [640, 1200], "A smiling graduate in a cap and gown holding up her degree certificate."),
+  campusWalk: people("campus-walk", 1600, 1067, [800, 1600], "A smiling student with a backpack and notebooks on a leafy campus."),
+  departure: people("departure", 1200, 1500, [640, 1200], "A student wheeling a pink suitcase into an international airport terminal."),
+};
+
+/**
+ * Rupees per unit of each currency the cost ranges are written in. Reference rates of
+ * 2 December 2026 (European Central Bank, via frankfurter.app). Refresh them when the
+ * country cost ranges are updated.
+ */
+export const inrRates = { "£": 121.06, $: 92.99, "€": 100.95, CAD: 65.23, AUD: 61.61, NZD: 50.42 } as const;
+export const inrRatesDate = "2 December 2026";
+
+/** WhatsApp with a first line already written, so the chat opens ready to send and is traceable to this page. */
+export const landingWhatsappHref = `${contact.whatsappHref}?text=${encodeURIComponent(
+  "Hi Eduvert, I'd like free study abroad counselling. (Sent from the study abroad page)",
+)}`;
+
+/** Directions to the Seawoods office, for anyone who would rather talk in person. */
+export const officeDirectionsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  `Eduvert, ${contact.address}`,
+)}`;
+
+type Lakhs = [number, number];
+
+/**
+ * Turns a published range such as "£11–38k", "CAD 16–50k", "NZD 20k" or "€800–1,200/mo"
+ * into a yearly amount in rupees (unrounded lakhs), so the landing page works from the
+ * same figures the country pages show.
+ */
+function rangeInLakhs(range: string): Lakhs | null {
+  const match = range.match(/^(£|\$|€|CAD |AUD |NZD )([\d,.]+)(?:–([\d,.]+))?(k)?(\/mo)?$/);
+  if (!match) return null;
+  const rate = inrRates[match[1].trim() as keyof typeof inrRates];
+  const unit = (match[4] ? 1000 : 1) * (match[5] ? 12 : 1);
+  const toLakhs = (value: string) => (Number(value.replace(/,/g, "")) * unit * rate) / 100000;
+  return [toLakhs(match[2]), toLakhs(match[3] ?? match[2])];
+}
+
+/** Rounds a range outwards to whole lakhs, so a converted range never looks cheaper than its source. */
+const outward = (range: Lakhs | null): Lakhs | null => (range ? [Math.floor(range[0]), Math.ceil(range[1])] : null);
+
+function totalLakhs(tuition: Lakhs | null, living: Lakhs | null): Lakhs | null {
+  return tuition && living ? outward([tuition[0] + living[0], tuition[1] + living[1]]) : null;
+}
+
+/**
+ * Plain words for the work rights each country's planning figures name, drawn from what
+ * the country pages already say. France's figure is a limit on work during study.
+ */
+const workNotes: Record<string, { label: string; text: string }> = {
+  uk: { label: "After study", text: "Graduate route: stay and work after your degree" },
+  usa: { label: "After study", text: "OPT: up to 12 months, more for eligible STEM" },
+  canada: { label: "After study", text: "PGWP: a work permit, up to 3 years by programme" },
+  australia: { label: "After study", text: "A post-study work visa for eligible graduates" },
+  ireland: { label: "After study", text: "Stay-back: 1 to 2 years, by award" },
+  france: { label: "Work", text: "Up to 964 hours a year while you study" },
+  nz: { label: "After study", text: "A post-study work visa, by qualification" },
 };
 
 /** The seven destinations, in the order the site already uses. `name` matches the form's option values. */
-export const landingCountries = countries.map((country) => {
-  const firstIntake = country.intakes[0]?.title ?? "";
-  return {
-    slug: country.slug,
-    name: country.name,
-    intake: firstIntake,
-    afterStudy: country.planning.afterStudy,
-    photo: countryPhotos[country.slug],
-  };
-});
+export const landingCountries = countries.map((country) => ({
+  slug: country.slug,
+  name: country.name,
+  /** Short label for tabs and chips. */
+  short: shortNames[country.slug] ?? country.name,
+  intake: country.intakes[0]?.title ?? "",
+  intakes: country.intakes.map((intake) => intake.title),
+  tuition: country.planning.tuitionShort,
+  /** The tuition range in lakhs of rupees a year, at `inrRates`. */
+  tuitionLakhs: outward(rangeInLakhs(country.planning.tuitionShort)),
+  living: country.planning.livingShort,
+  livingLakhs: outward(rangeInLakhs(country.planning.livingShort)),
+  /** Tuition plus living, a year, in lakhs. */
+  totalLakhs: totalLakhs(rangeInLakhs(country.planning.tuitionShort), rangeInLakhs(country.planning.livingShort)),
+  afterStudy: country.planning.afterStudy,
+  work: workNotes[country.slug] ?? { label: "After study", text: country.planning.afterStudy },
+  highlights: country.reasons.map((reason) => reason.title),
+  photo: countryPhotos[country.slug],
+}));
+
+export type LandingCountry = (typeof landingCountries)[number];
+
+/** Shown beside every cost figure. The same caveat the country pages carry. */
+export const landingCostNote =
+  "Broad public ranges a year, for planning only. Not an Eduvert fee or a university offer. Confirm on your offer letter and the visa guidance in force when you apply.";
 
 export type LandingTestimonial = {
   id: string;
@@ -143,7 +213,80 @@ export type LandingTestimonial = {
  */
 export const landingTestimonials: LandingTestimonial[] = [];
 
+export type LandingVideo = {
+  /** The YouTube video id. */
+  id: string;
+  /** As the video itself names the student; left out where it does not. */
+  name?: string;
+  /** Which Eduvert programme the student is talking about. */
+  course: string;
+  duration: string;
+  /** Portrait poster cut from the video's own thumbnail, in public/studyabroad/voices. */
+  poster: string;
+  /** A line the student says in the video, word for word; only fillers ("uh") are dropped. */
+  quote: string;
+  /** Shot upright on a phone (a YouTube Short), so it can fill the portrait card. */
+  tall?: boolean;
+};
+
+/**
+ * Student videos from eduvert.co/testimonials (Eduvert's YouTube channel). They are
+ * about Eduvert's digital marketing course, and the section says so: they show real
+ * Eduvert students and how the team teaches, not study abroad results. Quotes were
+ * taken from YouTube's captions; check each against its video before changing it.
+ * Add study abroad testimonial videos here as students record them.
+ */
+export const landingVideos: LandingVideo[] = [
+  {
+    id: "EQOAhg6z_UA",
+    name: "Asma Dawnak",
+    course: "Digital marketing course",
+    duration: "0:32",
+    poster: "asma",
+    tall: true,
+    quote: "I have started with freelancing activities after learning the course from here.",
+  },
+  {
+    id: "VA7mJQN5IKo",
+    name: "Mathew Thomas",
+    course: "Advanced digital marketing course",
+    duration: "2:33",
+    poster: "mathew",
+    quote: "This course has given me a boost in my career.",
+  },
+  {
+    id: "hAZUtsUIu18",
+    name: "Rohan Gantani",
+    course: "Digital marketing course",
+    duration: "0:23",
+    poster: "rohan",
+    tall: true,
+    quote: "I'm equipped with skills and knowledge to run effective digital campaigns.",
+  },
+  {
+    id: "28qywg6u-W8",
+    name: "Sapna Surana",
+    course: "Digital marketing course",
+    duration: "1:09",
+    poster: "sapna",
+    quote: "The overall experience with everyone was amazing.",
+  },
+  {
+    id: "_K4dRHGwIaI",
+    course: "Digital marketing course",
+    duration: "0:31",
+    poster: "student",
+    tall: true,
+    quote: "My confidence level has boosted up.",
+  },
+];
+
 export const landingFaqs = [
+  {
+    question: "Is the counselling really free?",
+    answer:
+      "Yes. The first counselling conversation is free and comes with no obligation. If you then choose Eduvert’s paid support, any fee is agreed with you in writing, and Eduvert’s cancellation and refund policies apply to it.",
+  },
   {
     question: "How can Eduvert help me study abroad?",
     answer:
@@ -153,6 +296,11 @@ export const landingFaqs = [
     question: "How do I choose the right country and university?",
     answer:
       "Start with the course, your academic record, your budget, and what you want after graduation. Countries differ in tuition, living costs, intakes, and post-study work rules. A counsellor helps you weigh those against your profile and build a shortlist of reach, match, and safer options.",
+  },
+  {
+    question: "Can I study abroad with low marks, a gap year or backlogs?",
+    answer:
+      "Often, yes. Entry requirements differ by country, university, and course, and many universities look at your whole profile rather than one mark. A counsellor checks where you can realistically apply, and how to explain a study gap in your statement of purpose. No admission can be promised.",
   },
   {
     question: "Can Eduvert help me understand admission requirements?",
@@ -180,8 +328,83 @@ export const landingFaqs = [
       "Earlier is easier. English tests, shortlisting, applications, and visas each take time, and popular courses fill early. If your intake is close, a counsellor can tell you what is still realistic and what is worth aiming for in the next one.",
   },
   {
-    question: "What happens after I submit an enquiry?",
+    question: "When will I hear back after I enquire?",
+    answer: `Your details go straight to Eduvert’s counselling team, and a counsellor contacts you by phone or WhatsApp on the number you gave. If you would rather not wait, call or WhatsApp ${contact.phoneDisplay} and start the conversation yourself.`,
+  },
+  {
+    question: "I’m a parent. Can I enquire for my son or daughter?",
     answer:
-      "Your details are saved for Eduvert’s counselling team, who will get in touch using the contact details you provided to talk through your plans. You can also call or message on WhatsApp if you would rather start the conversation yourself.",
+      "Yes. Put your own name and number in the form, and add your child’s course, marks and intake in the message. The counsellor will talk it through with you, and with your child too if you like.",
+  },
+];
+
+/** Proof points for the strip under the hero. Each is something Eduvert already states on this site. */
+export const trustPoints = [
+  { icon: "chat", title: "Free counselling", text: "A one-to-one conversation about your plans" },
+  { icon: "list", title: "A balanced shortlist", text: "Ambitious, likely and safe universities for your profile" },
+  { icon: "passport", title: "Applications to visa", text: "Funding and visa, planned in the right order" },
+  { icon: "pin", title: "Seawoods, Navi Mumbai", text: "Meet in person, or talk by phone or WhatsApp" },
+] as const;
+
+export type IconName =
+  | "chat"
+  | "globe"
+  | "list"
+  | "pin"
+  | "compass"
+  | "file"
+  | "coins"
+  | "passport"
+  | "plane"
+  | "check"
+  | "plus"
+  | "phone"
+  | "spark"
+  | "clock"
+  | "book"
+  | "user"
+  | "mail"
+  | "arrow";
+
+/**
+ * Common worries, answered plainly. "Ask about this" drops the topic into the enquiry.
+ * Nothing here promises an admission, a scholarship, or a visa.
+ */
+export const concerns: { icon: IconName; question: string; answer: string; topic: string }[] = [
+  {
+    icon: "globe",
+    question: "Not sure which country suits you?",
+    answer: "Costs, intakes, and post-study rules differ a lot. A counsellor compares them against your course and budget.",
+    topic: "Choosing a country",
+  },
+  {
+    icon: "coins",
+    question: "Worried about the total cost?",
+    answer: "See tuition, living costs, and the funds a visa asks you to show before you apply, not after.",
+    topic: "Costs and funding",
+  },
+  {
+    icon: "book",
+    question: "Low marks, a gap year or backlogs?",
+    answer: "Entry rules vary by university and course. Find out where your profile can still fit, and how to explain a gap.",
+    topic: "Low marks, a gap year or backlogs",
+  },
+  {
+    icon: "passport",
+    question: "Nervous about the student visa?",
+    answer: "Prepare the documents, the proof of funds, and the interview with someone who has seen the checklist before.",
+    topic: "Student visa preparation",
+  },
+  {
+    icon: "spark",
+    question: "Need an IELTS, TOEFL or PTE score?",
+    answer: "Know which test, and which score, each programme on your shortlist actually asks for before you book.",
+    topic: "English test requirements",
+  },
+  {
+    icon: "clock",
+    question: "Is your intake getting close?",
+    answer: "Find out what is still realistic for the coming intake, and what is worth aiming for in the next one.",
+    topic: "Timing for my intake",
   },
 ];

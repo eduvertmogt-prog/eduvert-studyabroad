@@ -2,13 +2,13 @@
 
 import { useRef, useState } from "react";
 import type { LandingTestimonial } from "../../lib/landing";
-import { SectionLabel, rise } from "./bits";
+import { rise } from "./bits";
 
 /**
  * One verified quote at a time. Every quote is rendered into the same grid cell,
  * so the stage keeps the height of the longest one and never shifts the page.
  */
-export function TestimonialSpotlight({ index, items }: { index: string; items: LandingTestimonial[] }) {
+export function TestimonialSpotlight({ items }: { items: LandingTestimonial[] }) {
   const [current, setCurrent] = useState(0);
   const touch = useRef<number | null>(null);
 
@@ -23,7 +23,6 @@ export function TestimonialSpotlight({ index, items }: { index: string; items: L
     <section className="lp-sec lp-voices" aria-labelledby="lp-voices-title" data-reveal>
       <div className="lp-wrap lp-voices-grid">
         <div>
-          <SectionLabel index={index}>Student voices</SectionLabel>
           <h2 className="lp-h2 lp-rise" id="lp-voices-title" style={rise(1)}>
             In their <br className="lp-br" />
             own words.

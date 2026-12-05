@@ -53,17 +53,13 @@ export function ThankYouView() {
               </svg>
             </span>
           ) : null}
-          <p className="lp-eyebrow lp-enter" style={{ animationDelay: "120ms" }}>
-            <span className="lp-eyebrow-rule" aria-hidden="true" />
-            {confirmed ? "Enquiry received" : "Study abroad counselling"}
-          </p>
           <h1 className="lp-hero-title lp-ty-title" id="lp-ty-title">
             <span className="lp-line">
-              <span style={{ animationDelay: "180ms" }}>Your Next Chapter</span>
+              <span style={{ animationDelay: "180ms" }}>Your next chapter</span>
             </span>{" "}
             <span className="lp-line">
               <span className="lp-accent" style={{ animationDelay: "270ms" }}>
-                Starts Here.
+                starts here.
               </span>
             </span>
           </h1>
@@ -71,13 +67,13 @@ export function ThankYouView() {
             <p className="lp-hero-lede lp-enter" style={{ animationDelay: "380ms" }} role="status">
               {callNumber ? (
                 <>
-                  Thank you for reaching out to Eduvert. Your enquiry has been received, and our team will call you on{" "}
-                  <strong>{callNumber}</strong>.
+                  Enquiry received. Thank you for reaching out to Eduvert: a counsellor will call or WhatsApp you on{" "}
+                  <strong>{callNumber}</strong> to talk through your plans.
                 </>
               ) : (
                 <>
-                  Thank you for reaching out to Eduvert. Your enquiry has been received, and our team will get in touch
-                  using the contact details you provided.
+                  Enquiry received. Thank you for reaching out to Eduvert: a counsellor will call or WhatsApp you on the
+                  number you gave to talk through your plans.
                 </>
               )}
             </p>
