@@ -23,16 +23,19 @@ export const metadata: Metadata = {
 };
 
 /*
- * Tracking. Both Google containers are Tag Manager (GTM-) containers; each gets Google's
- * standard snippet, whose `gtm.js` event is what fires GTM's page-view triggers. They share
- * one dataLayer, which is also where lib/landing-actions.ts `track()` sends page events.
+ * Tracking. Google Analytics 4 loads directly through Google's standard gtag.js snippet; its
+ * `config` call is what records the page view. The Tag Manager (GTM-) container gets Google's
+ * standard snippet, whose `gtm.js` event fires GTM's page-view triggers. Both share one
+ * dataLayer, which is also where lib/landing-actions.ts `track()` sends page events (those
+ * reach Tag Manager; GA4 on its own only reads gtag() calls).
  */
-const gtmContainers = ["GTM-58VMCKJC", "GTM-M2M7KB3F"];
+const ga4Id = "G-1DF6SBXBL8";
+const gtmContainers = ["GTM-M2M7KB3F"];
 const clarityId = "znolb4iu3c";
 const metaPixelId = "2986458388383879";
 
 const gtmScript =
-  "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());" +
+  `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${ga4Id}');` +
   gtmContainers
     .map(
       (id) =>
@@ -53,7 +56,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <meta name="msvalidate.01" content="20743C6FFFAC5AAC18254EBB34601342" />
         {/* The latin subset carries almost every glyph on the site, so fetch it with the HTML. */}
         <link rel="preload" href="/fonts/geist/geist-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        {/* Google Tag Manager */}
+        {/* Google Analytics 4 (gtag.js) and Google Tag Manager */}
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`} />
         <script dangerouslySetInnerHTML={{ __html: gtmScript }} />
         {/* Microsoft Clarity */}
         <script dangerouslySetInnerHTML={{ __html: clarityScript }} />
