@@ -1,5 +1,6 @@
 import vinext from "vinext/server/fetch-handler"
 import { withPageCache } from "./ve/core/page-cache"
+import { probeNotFound } from "./lib/fast-404"
 import { siteRedirect } from "./lib/host-redirect"
 
 declare const __VE_BUILD__: string
@@ -13,6 +14,8 @@ const app = vinext as unknown as Handler
 
 export default {
   fetch(request: Request, env: { VE_PUBLISHED?: { get(key: string): Promise<string | null> } }, ctx: { waitUntil(p: Promise<unknown>): void }) {
+    const probe = probeNotFound(request)
+    if (probe) return probe
     const redirect = siteRedirect(request)
     if (redirect) return redirect
     return withPageCache(request, env, ctx, (r) => app.fetch(r, env, ctx), __VE_BUILD__)
