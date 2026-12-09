@@ -1,5 +1,7 @@
 /** Browser helpers shared by the /studyabroad landing components. */
 
+import { openLeadForm } from "../components/lead-form/lead-form";
+
 export const landingFormId = "enquire";
 export const destinationEvent = "eduvert-landing-destination";
 /** Fired by the form whenever its destination changes, so the directory can mark it. */
@@ -16,35 +18,29 @@ export function chooseDestination(name: string) {
   window.dispatchEvent(new CustomEvent<string>(destinationEvent, { detail: name }));
 }
 
+/** The countries ticked in the page's form (slugs), so the pop-up opens with the same ones. */
+let landingDestinations: string[] = [];
+
+export function setLandingDestinations(slugs: string[]) {
+  landingDestinations = slugs;
+}
+
 /**
- * Brings the form into view. The jump is recorded as a history entry, so the browser's
- * Back button returns the visitor to where they were rather than leaving the page.
+ * Opens the lead form pop-up, with the countries already ticked in the page's form and what the visitor asked about.
+ * (Every lead button on the page calls this; the name is kept from when it scrolled to the form.)
  */
-export function scrollToEnquiry(focus = true) {
-  const target = document.getElementById(landingFormId);
-  if (!target) return;
-  if (window.location.hash !== `#${landingFormId}`) {
-    try {
-      window.history.pushState(null, "", `#${landingFormId}`);
-    } catch {
-      /* history unavailable: the scroll still happens */
-    }
-  }
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const header = document.querySelector<HTMLElement>(".lp-head");
-  const sticky = header && getComputedStyle(header).position === "sticky";
-  const offset = (sticky ? header.offsetHeight : 0) + 16;
-  const top = target.getBoundingClientRect().top + window.scrollY - offset;
-  window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
-  if (focus) {
-    target.querySelector<HTMLElement>("[data-enquiry-title]")?.focus({ preventScroll: true });
-  }
+export function scrollToEnquiry() {
+  openLeadForm({ ...(landingDestinations.length > 0 ? { preset: { destinations: landingDestinations } } : {}), note: landingTopic });
 }
 
 /** Fired by the "Ask about this" links, so the form can carry the visitor's question. */
 export const topicEvent = "eduvert-landing-topic";
 
+/** What the visitor last asked about (the budget guide's "Plan around ₹X"); the enquiry carries it to the CRM. */
+let landingTopic = "";
+
 export function chooseTopic(topic: string) {
+  landingTopic = topic;
   window.dispatchEvent(new CustomEvent<string>(topicEvent, { detail: topic }));
 }
 

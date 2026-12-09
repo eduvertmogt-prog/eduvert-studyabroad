@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AttributionCapture } from "../components/attribution-capture";
 import { ChromeGate } from "../components/chrome-gate";
 import { Intro } from "../components/intro";
+import { LeadFormPopUp } from "../components/lead-form/site-lead-form";
 import { landingPath } from "../lib/landing-route";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
@@ -110,6 +111,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </VeShared>
         </ChromeGate>
         {children}
+        <LeadFormPopUp />
         <ChromeGate>
           <VeShared>
             <SiteFooter />
