@@ -29,8 +29,9 @@ export function setLandingDestinations(slugs: string[]) {
  * Opens the lead form pop-up, with the countries already ticked in the page's form and what the visitor asked about.
  * (Every lead button on the page calls this; the name is kept from when it scrolled to the form.)
  */
-export function scrollToEnquiry() {
-  openLeadForm({ ...(landingDestinations.length > 0 ? { preset: { destinations: landingDestinations } } : {}), note: landingTopic });
+export function scrollToEnquiry(event?: { currentTarget?: EventTarget | null }) {
+  const opener = event?.currentTarget instanceof HTMLElement ? event.currentTarget : null;
+  openLeadForm({ ...(landingDestinations.length > 0 ? { preset: { destinations: landingDestinations } } : {}), note: landingTopic, opener });
 }
 
 /** Fired by the "Ask about this" links, so the form can carry the visitor's question. */

@@ -16,7 +16,7 @@ export function CtaLink({ className, children, from }: { className?: string; chi
         track("lp_cta_click", { from: from ?? "unknown" });
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        scrollToEnquiry();
+        scrollToEnquiry(event);
       }}
     >
       {children}

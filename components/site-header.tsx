@@ -298,9 +298,9 @@ export function SiteHeader() {
           <button
             className="btn btn-primary"
             type="button"
-            onClick={() => {
+            onClick={(event) => {
               close();
-              openBooking();
+              openBooking(event);
             }}
           >
             Book a counselling
