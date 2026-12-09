@@ -39,3 +39,11 @@ test("every country on the form is one the CRM knows; 'Not sure yet' files no de
   const payload = leadPayload(unsure.lead, leadSite, attemptId, "2026-12-09T10:00:00.000Z");
   assert.deepEqual([payload.program, payload.intake], [null, null]);
 });
+
+test("step 1 on a country page is filed under that country, without reporting it as an answer", () => {
+  const one = parseLead({ ...stepTwo, step: 1, answers: { destinations: ["ireland"] } }, leadSite);
+  assert.ok(one.ok);
+  const payload = leadPayload(one.lead, leadSite, attemptId, "2026-12-09T10:00:00.000Z");
+  assert.deepEqual(payload.program, { kind: "destination", slug: "study-in-ireland", label: "Ireland" });
+  assert.deepEqual([payload.answers, payload.formComplete, payload.intake], [null, false, null]);
+});
