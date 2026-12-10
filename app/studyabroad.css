@@ -13,6 +13,8 @@
   --lp-radius: 0.75rem;
   --lp-on-dark-accent: color-mix(in srgb, var(--color-primary) 48%, #ffffff);
   --lp-whatsapp: #128c7e;
+  /* The same green, deep enough to carry text at AA contrast on white, ivory or as a button. */
+  --lp-whatsapp-strong: color-mix(in srgb, var(--lp-whatsapp) 76%, #000000);
   --lp-error: #9b1c14;
   position: relative;
   min-height: 100vh;
@@ -3855,4 +3857,915 @@
 
 .lp-foot-nowrap {
   white-space: nowrap;
+}
+
+/* ---------- Variation 2: placeholders for content that still needs confirming ---------- */
+
+/* Development only (see components/landing/pending.tsx): never rendered in a production build. */
+.lp-pending {
+  padding: 0.05em 0.25em;
+  border-radius: 0.25em;
+  background: #fde68a;
+  color: #102c3e;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  outline: 1px dashed #b45309;
+  outline-offset: 1px;
+}
+
+/* ---------- Hero: who is welcome, and a student's story on the photograph ---------- */
+
+.lp-hero-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin: 1.15rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+}
+
+.lp-hero-notes li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.lp-hero-notes .lp-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--color-cyan);
+}
+
+.lp-hero-story {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: start;
+  max-width: 24rem;
+  margin: 1.5rem 0 0;
+  padding: 1rem 1.1rem;
+  border-radius: 1rem;
+  background: #ffffff;
+  color: var(--color-ink);
+  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.55);
+}
+
+.lp-hero-story-mark {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.lp-hero-story blockquote {
+  margin: 0;
+}
+
+.lp-hero-story blockquote p {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.lp-hero-story-stars {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: #a35f00;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  line-height: 1;
+}
+
+.lp-hero-story figcaption {
+  margin-top: 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.lp-hero-story figcaption strong {
+  color: var(--color-ink);
+}
+
+/* Wide screens: the story sits on the photograph, clear of the proof bar below it. */
+@media (min-width: 960px) {
+  .lp-hero-story {
+    position: absolute;
+    right: 0;
+    bottom: calc(clamp(5.5rem, 9vw, 7.5rem) + 1.25rem);
+    z-index: 1;
+    width: min(22rem, 30vw);
+    margin: 0;
+  }
+}
+
+/* ---------- Shared frame for the plain content sections ---------- */
+
+.lp-plain-head {
+  max-width: 44rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.lp-plain-head .lp-intro {
+  margin-top: 1rem;
+}
+
+.lp-sec-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.lp-textlink-wa {
+  color: var(--lp-whatsapp-strong);
+}
+
+.lp-textlink-wa svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.lp-cards {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 720px) {
+  .lp-cards-2,
+  .lp-cards-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .lp-cards-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lp-cards {
+    gap: 1.25rem;
+  }
+}
+
+.lp-cards > li {
+  display: flex;
+  flex-direction: column;
+}
+
+.lp-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: clamp(1.25rem, 2vw, 1.6rem);
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.lp-card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.4rem;
+}
+
+.lp-card-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 0.8rem;
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+
+.lp-card-icon .lp-icon {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.lp-card-when {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--color-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.lp-card-title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.lp-card-text {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+.lp-ticks {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.93rem;
+  line-height: 1.45;
+}
+
+.lp-ticks li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+}
+
+.lp-ticks .lp-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: 0.15rem;
+  color: var(--color-primary);
+}
+
+/* ---------- Top universities: a slow strip that never ends ---------- */
+
+.lp-unis {
+  padding-block: clamp(2.5rem, 5vw, 3.5rem);
+  border-block: 1px solid var(--color-line);
+  background: var(--color-paper);
+  overflow: clip;
+}
+
+.lp-unis-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.lp-unis-title {
+  margin: 0;
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.lp-unis-toggle {
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.lp-unis-viewport {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.lp-unis-track {
+  --lp-unis-gap: clamp(2.5rem, 5vw, 4.5rem);
+  display: flex;
+  width: max-content;
+}
+
+.lp-unis-list {
+  display: flex;
+  gap: var(--lp-unis-gap);
+  margin: 0;
+  padding: 0 var(--lp-unis-gap) 0 0;
+  list-style: none;
+}
+
+.lp-unis-list li {
+  --lp-unis-scale: 0.78;
+  display: grid;
+  justify-items: start;
+  gap: 0.6rem;
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .lp-unis-list li {
+    --lp-unis-scale: 1;
+  }
+}
+
+/* Every logo sits in a box as tall as the tallest one, centred, so the country labels line up. */
+.lp-unis-logo {
+  display: flex;
+  align-items: center;
+  height: calc(62px * var(--lp-unis-scale));
+}
+
+.lp-unis-logo img {
+  display: block;
+  width: calc(var(--w) * 1px * var(--lp-unis-scale));
+  height: calc(var(--h) * 1px * var(--lp-unis-scale));
+  max-width: none;
+}
+
+.lp-unis-country {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lp-unis-note {
+  margin-top: 1.5rem;
+  margin-bottom: 0;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lp-unis-track {
+    animation: lp-unis-scroll calc(var(--lp-unis-count) * 3.6s) linear infinite;
+  }
+
+  .lp-unis-track[data-paused],
+  .lp-unis-viewport:hover .lp-unis-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes lp-unis-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Still for anyone who asks for less motion: one wrapped list, no copy, no control. */
+@media (prefers-reduced-motion: reduce) {
+  .lp-unis-toggle,
+  .lp-unis-copy {
+    display: none;
+  }
+
+  .lp-unis-viewport {
+    width: min(var(--lp-max), 100% - 2 * var(--lp-gutter));
+    margin-inline: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .lp-unis-track,
+  .lp-unis-list {
+    width: auto;
+    flex-wrap: wrap;
+  }
+
+  .lp-unis-list {
+    gap: 1.75rem 2.25rem;
+    padding: 0;
+  }
+
+  .lp-unis-list li {
+    --lp-unis-scale: 0.7;
+  }
+}
+
+/* On a phone the still list keeps two universities a country, so it stays short. */
+@media (prefers-reduced-motion: reduce) and (max-width: 639px) {
+  .lp-unis-list li:nth-child(n + 15) {
+    display: none;
+  }
+}
+
+/* ---------- Career paths: cards that add a field to the enquiry ---------- */
+
+.lp-card-btn {
+  position: relative;
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 250ms ease,
+    box-shadow 300ms ease,
+    transform 400ms var(--lp-ease);
+}
+
+.lp-card-btn .lp-card-title {
+  padding-right: 2.5rem;
+}
+
+.lp-card-go {
+  position: absolute;
+  top: clamp(1.25rem, 2vw, 1.6rem);
+  right: clamp(1.25rem, 2vw, 1.6rem);
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  color: var(--color-primary);
+  transition:
+    background-color 250ms ease,
+    border-color 250ms ease,
+    color 250ms ease;
+}
+
+.lp-card-go .lp-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.lp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.lp-tags > span {
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lp-card-btn:hover {
+    border-color: color-mix(in srgb, var(--color-primary) 45%, var(--color-line));
+    box-shadow: 0 20px 40px -30px rgba(16, 44, 62, 0.45);
+    transform: translateY(-2px);
+  }
+
+  .lp-card-btn:hover .lp-card-go {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: #ffffff;
+  }
+}
+
+/* ---------- Intake timeline ---------- */
+
+.lp-intake {
+  background: var(--color-paper);
+}
+
+.lp-timeline {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Phones: a vertical line down the left, through the dots. */
+.lp-timeline::before {
+  content: "";
+  position: absolute;
+  top: 1.25rem;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--color-line);
+}
+
+.lp-timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.lp-timeline-dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  background: var(--color-paper);
+  color: var(--color-primary);
+}
+
+.lp-timeline-dot .lp-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.lp-timeline .is-here .lp-timeline-dot {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: #ffffff;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-primary) 16%, transparent);
+}
+
+.lp-timeline-text {
+  display: grid;
+  gap: 0.2rem;
+  padding-top: 0.1rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.lp-timeline-text strong {
+  font-size: 1.02rem;
+  letter-spacing: -0.015em;
+}
+
+.lp-timeline-text > span:last-child {
+  color: var(--color-muted);
+}
+
+.lp-timeline-when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  color: var(--color-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.lp-timeline-here {
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: #ffffff;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+}
+
+.lp-timeline .is-past .lp-timeline-text {
+  opacity: 0.6;
+}
+
+/* Wide screens: one row, the line running through the dots. */
+@media (min-width: 960px) {
+  .lp-timeline {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .lp-timeline::before {
+    top: 1.25rem;
+    bottom: auto;
+    left: 1.25rem;
+    right: 1.25rem;
+    width: auto;
+    height: 2px;
+    margin: -1px 0 0;
+  }
+
+  .lp-timeline li {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+.lp-timeline-note {
+  margin: 1.75rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.82rem;
+}
+
+/* ---------- Scholarships and education loans ---------- */
+
+.lp-funding-note {
+  margin: 1.25rem 0 0;
+  padding: 0.85rem 1rem;
+  border-radius: 0.8rem;
+  background: color-mix(in srgb, var(--color-ink) 5%, transparent);
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+/* ---------- Documents checklist on WhatsApp ---------- */
+
+/* A full-width dark band, so the checklist preview is the only card in it. It runs straight
+   into the dark worries section that follows, separated by a hairline. */
+.lp-checklist {
+  padding-block: var(--lp-y);
+  background: var(--color-ink);
+  color: #ffffff;
+}
+
+.lp-checklist + .lp-concerns {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.lp-checklist-card {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .lp-checklist-card {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 3rem;
+  }
+}
+
+.lp-checklist .lp-accent {
+  color: var(--lp-on-dark-accent);
+}
+
+.lp-checklist .lp-intro {
+  margin: 1rem 0 1.75rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.lp-checklist :focus-visible {
+  outline-color: #ffffff;
+}
+
+.lp-checklist .lp-btn-light .lp-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.lp-checklist-small {
+  margin: 0.85rem 0 0;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.8rem;
+}
+
+.lp-checklist-preview {
+  position: relative;
+  padding: 1.25rem 1.35rem 1.1rem;
+  border-radius: 1rem;
+  background: #ffffff;
+  color: var(--color-ink);
+  box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.7);
+}
+
+.lp-checklist-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.lp-checklist-head .lp-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--color-primary);
+}
+
+.lp-checklist-preview ul {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.88rem;
+}
+
+.lp-checklist-preview li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: start;
+}
+
+.lp-checklist-preview li .lp-icon {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.15rem;
+  color: var(--lp-whatsapp);
+}
+
+.lp-checklist-preview li.is-faded {
+  color: var(--color-muted);
+}
+
+.lp-checklist-preview li.is-faded .lp-icon {
+  color: var(--color-muted);
+}
+
+/* ---------- For parents ---------- */
+
+.lp-parents-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+.lp-parents-copy .lp-intro {
+  margin-top: 1rem;
+}
+
+@media (min-width: 640px) {
+  .lp-cards-parents {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .lp-parents-grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 3rem;
+    align-items: start;
+  }
+}
+
+.lp-cards-parents .lp-card-top {
+  margin-bottom: 0.1rem;
+}
+
+/* ---------- FAQ: the rest of the questions, and WhatsApp beside the CTA ---------- */
+
+.lp-faq-actions {
+  margin-top: 0;
+}
+
+.lp-faq-more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  width: 100%;
+  padding: 1.25rem 0;
+  border: 0;
+  border-top: 1px solid var(--color-line);
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lp-faq-more .lp-plus {
+  flex: none;
+}
+
+/* ---------- Phones: Call, WhatsApp and Free Counselling, always within reach ---------- */
+
+.lp-bar {
+  display: none;
+}
+
+@media (max-width: 959px) {
+  /* Room at the bottom of the page so the bar never covers the end of the footer. */
+  .lp {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
+
+  .lp-dock {
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+
+  .lp-dock-cta,
+  .lp-dock-wa {
+    display: none;
+  }
+
+  .lp-bar {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.6rem var(--lp-gutter) max(0.6rem, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--color-line);
+    background: var(--color-paper);
+    box-shadow: 0 -12px 28px -20px rgba(16, 44, 62, 0.45);
+    pointer-events: auto;
+    transition:
+      transform 400ms var(--lp-ease),
+      opacity 250ms ease;
+  }
+
+  .lp-dock[data-typing="true"] .lp-bar {
+    opacity: 0;
+    transform: translateY(110%);
+    pointer-events: none;
+  }
+
+  .lp-bar a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 2.9rem;
+    padding: 0 0.95rem;
+    border: 1px solid transparent;
+    border-radius: 0.8rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .lp-bar svg {
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .lp-bar-call {
+    border-color: var(--color-line);
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  .lp-bar-wa {
+    background: var(--lp-whatsapp-strong);
+    color: #ffffff;
+  }
+
+  .lp-bar-cta {
+    background: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .lp-bar :focus-visible {
+    outline-offset: 2px;
+  }
+
+  /* The "added to your enquiry" note rides just above the bar. */
+  .lp-dock-pick,
+  .lp-dock[data-pick="true"][data-wa="false"] .lp-dock-pick {
+    right: var(--lp-gutter);
+    bottom: calc(100% + 0.6rem);
+    left: var(--lp-gutter);
+  }
+}
+
+/* Narrow phones: Call, then WhatsApp, drop to their icons so "Free Counselling" keeps its full
+   label. The words stay available to screen readers. */
+@media (max-width: 379px) {
+  .lp-bar-call .lp-bar-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .lp-bar-call {
+    padding-inline: 0.8rem;
+  }
+}
+
+@media (max-width: 349px) {
+  .lp-bar-wa .lp-bar-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .lp-bar-wa {
+    padding-inline: 0.8rem;
+  }
 }

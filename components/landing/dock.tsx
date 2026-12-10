@@ -11,8 +11,10 @@ import { CtaLink } from "./cta-link";
 const pickMs = 7000;
 
 /**
- * The floating WhatsApp button and, on small screens, the sticky counselling CTA.
- * Both sit in one fixed row so they can never overlap. Visibility comes from
+ * On phones, a bar fixed to the bottom of every screen with Call, WhatsApp and Free
+ * Counselling, so the main actions stay within thumb reach; it steps aside only while the
+ * keyboard is open. On wider screens, the floating WhatsApp button and, below 960px,
+ * the sticky counselling CTA. They sit in one fixed row so they can never overlap. Visibility comes from
  * IntersectionObservers rather than scroll listeners:
  * - nothing shows while the hero form is on screen or still ahead;
  * - the CTA steps aside over the final CTA band and the footer;
@@ -87,7 +89,7 @@ export function LandingDock() {
   const showWhatsApp = pastForm && !atFoot && !typing;
 
   return (
-    <div className="lp-dock" data-cta={showCta} data-wa={showWhatsApp} data-pick={showPick}>
+    <div className="lp-dock" data-cta={showCta} data-wa={showWhatsApp} data-pick={showPick} data-typing={typing}>
       <div className="lp-dock-pick" inert={!showPick}>
         <p role="status" aria-live="polite">
           {showPick ? (
@@ -109,6 +111,24 @@ export function LandingDock() {
           Finish enquiry <Arrow />
         </button>
       </div>
+      <nav className="lp-bar" aria-label="Quick contact" inert={typing}>
+        <a className="lp-bar-call" href={contact.phoneHref} data-track="lp_call" data-from="bar">
+          <Icon name="phone" /> <span className="lp-bar-label">Call</span>
+        </a>
+        <a
+          className="lp-bar-wa"
+          href={landingWhatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track="lp_whatsapp"
+          data-from="bar"
+        >
+          <WhatsAppIcon /> <span className="lp-bar-label">WhatsApp</span>
+        </a>
+        <CtaLink className="lp-bar-cta" from="bar">
+          Free Counselling
+        </CtaLink>
+      </nav>
       <div className="lp-dock-cta" inert={!showCta}>
         <CtaLink className="lp-btn lp-dock-btn" from="dock">
           Get Free Counselling <Arrow />

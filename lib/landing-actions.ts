@@ -41,11 +41,38 @@ export function scrollToEnquiry(focus = true) {
   }
 }
 
-/** Fired by the "Ask about this" links, so the form can carry the visitor's question. */
+const leadTagKey = "eduvert-landing-lead-tag";
+
+/**
+ * Labels the next enquiry with where it came from, such as "checklist", so those leads can
+ * be compared. The form itself is unchanged: the tag rides on the `generate_lead` event.
+ */
+export function tagLead(tag: string) {
+  try {
+    sessionStorage.setItem(leadTagKey, tag);
+  } catch {
+    /* storage unavailable: the lead is simply untagged */
+  }
+}
+
+export function readLeadTag() {
+  try {
+    return sessionStorage.getItem(leadTagKey) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * Fired by the "Ask about this" links, so the form can carry the visitor's question. `course`,
+ * when given, is one of the form's course options and is selected in the Course field too.
+ */
 export const topicEvent = "eduvert-landing-topic";
 
-export function chooseTopic(topic: string) {
-  window.dispatchEvent(new CustomEvent<string>(topicEvent, { detail: topic }));
+export type TopicPick = { topic: string; course?: string };
+
+export function chooseTopic(topic: string, course?: string) {
+  window.dispatchEvent(new CustomEvent<TopicPick>(topicEvent, { detail: { topic, course } }));
 }
 
 const countryAliases: Record<string, string> = {

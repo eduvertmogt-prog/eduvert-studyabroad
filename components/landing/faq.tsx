@@ -1,13 +1,21 @@
 "use client";
 
 import { type KeyboardEvent, useId, useState } from "react";
-import { Arrow, rise } from "./bits";
+import { landingWhatsappHref } from "../../lib/landing";
+import { track } from "../../lib/landing-actions";
+import { Arrow, WhatsAppIcon, rise } from "./bits";
 import { CtaLink } from "./cta-link";
 
 type Faq = { question: string; answer: string };
 
+/** The questions that decide whether someone enquires come first; the rest wait behind a button. */
+const shownFirst = 5;
+
 export function LandingFaq({ faqs }: { faqs: Faq[] }) {
   const [open, setOpen] = useState(0);
+  const [all, setAll] = useState(false);
+  const hidden = faqs.length - shownFirst;
+  const visible = all || hidden <= 0 ? faqs : faqs.slice(0, shownFirst);
   const baseId = useId();
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
@@ -37,15 +45,25 @@ export function LandingFaq({ faqs }: { faqs: Faq[] }) {
           <p className="lp-intro lp-rise" style={rise(2)}>
             If yours is not here, put it in your enquiry. A counsellor will answer it directly.
           </p>
-          <div className="lp-rise" style={rise(3)}>
+          <div className="lp-sec-actions lp-faq-actions lp-rise" style={rise(3)}>
             <CtaLink className="lp-btn" from="faq">
               Get Free Counselling <Arrow />
             </CtaLink>
+            <a
+              className="lp-textlink lp-textlink-wa"
+              href={landingWhatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track="lp_whatsapp"
+              data-from="faq"
+            >
+              <WhatsAppIcon /> Ask on WhatsApp
+            </a>
           </div>
         </div>
 
         <div className="lp-faq-list" onKeyDown={onKeyDown}>
-          {faqs.map((faq, faqIndex) => {
+          {visible.map((faq, faqIndex) => {
             const isOpen = open === faqIndex;
             const buttonId = `${baseId}-q${faqIndex}`;
             const panelId = `${baseId}-a${faqIndex}`;
@@ -72,6 +90,21 @@ export function LandingFaq({ faqs }: { faqs: Faq[] }) {
               </div>
             );
           })}
+          {hidden > 0 && !all ? (
+            <button
+              type="button"
+              className="lp-faq-more"
+              onClick={(event) => {
+                const list = event.currentTarget.parentElement;
+                setAll(true);
+                track("lp_faq_more", {});
+                // Keep keyboard focus in the list: move it to the first question that was hidden.
+                requestAnimationFrame(() => list?.querySelectorAll<HTMLButtonElement>(".lp-faq-btn")[shownFirst]?.focus());
+              }}
+            >
+              Show {hidden} more {hidden === 1 ? "question" : "questions"} <span className="lp-plus" aria-hidden="true" />
+            </button>
+          ) : null}
         </div>
       </div>
     </section>

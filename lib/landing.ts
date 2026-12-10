@@ -288,6 +288,25 @@ export const landingFaqs = [
       "Yes. The first counselling conversation is free and comes with no obligation. If you then choose Eduvert’s paid support, any fee is agreed with you in writing, and Eduvert’s cancellation and refund policies apply to it.",
   },
   {
+    question: "I’m a parent. Can I enquire for my son or daughter?",
+    answer:
+      "Yes. Put your own name and number in the form, and add your child’s course, marks and intake in the message. The counsellor will talk it through with you, and with your child too if you like.",
+  },
+  {
+    question: "Can I study abroad with low marks, a gap year or backlogs?",
+    answer:
+      "Often, yes. Entry requirements differ by country, university, and course, and many universities look at your whole profile rather than one mark. A counsellor checks where you can realistically apply, and how to explain a study gap in your statement of purpose. No admission can be promised.",
+  },
+  {
+    question: "Can Eduvert guide me through education financing?",
+    answer:
+      "Counselling covers the costs to plan for, including tuition, living costs, and the funds a student visa asks you to show, along with scholarships or other funding that may suit your profile. Awards are decided by universities and other bodies, so no scholarship or amount is promised.",
+  },
+  {
+    question: "When will I hear back after I enquire?",
+    answer: `Your details go straight to Eduvert’s counselling team, and a counsellor contacts you by phone or WhatsApp on the number you gave. If you would rather not wait, call or WhatsApp ${contact.phoneDisplay} and start the conversation yourself.`,
+  },
+  {
     question: "How can Eduvert help me study abroad?",
     answer:
       "Eduvert’s counsellors work through the decisions in order: your profile and goals, the country and university shortlist, applications and documents, the costs and funding questions, and preparation for the student visa once you hold an offer.",
@@ -296,11 +315,6 @@ export const landingFaqs = [
     question: "How do I choose the right country and university?",
     answer:
       "Start with the course, your academic record, your budget, and what you want after graduation. Countries differ in tuition, living costs, intakes, and post-study work rules. A counsellor helps you weigh those against your profile and build a shortlist of reach, match, and safer options.",
-  },
-  {
-    question: "Can I study abroad with low marks, a gap year or backlogs?",
-    answer:
-      "Often, yes. Entry requirements differ by country, university, and course, and many universities look at your whole profile rather than one mark. A counsellor checks where you can realistically apply, and how to explain a study gap in your statement of purpose. No admission can be promised.",
   },
   {
     question: "Can Eduvert help me understand admission requirements?",
@@ -313,11 +327,6 @@ export const landingFaqs = [
       "Most universities in English-speaking countries ask for proof of English, and IELTS, TOEFL, and PTE Academic are among the tests they commonly accept. Which test, and what score, depends on the university and the course, so check the requirement for each programme before you book.",
   },
   {
-    question: "Can Eduvert guide me through education financing?",
-    answer:
-      "Counselling covers the costs to plan for, including tuition, living costs, and the funds a student visa asks you to show, along with scholarships or other funding that may suit your profile. Awards are decided by universities and other bodies, so no scholarship or amount is promised.",
-  },
-  {
     question: "What support is available for visa preparation?",
     answer:
       "After you receive an offer, Eduvert helps you prepare for that country’s student visa: the document checklist, proof of funds, and interview preparation where the process includes one. The decision rests with the immigration authorities, so no outcome can be guaranteed.",
@@ -326,15 +335,6 @@ export const landingFaqs = [
     question: "When should I begin planning my application?",
     answer:
       "Earlier is easier. English tests, shortlisting, applications, and visas each take time, and popular courses fill early. If your intake is close, a counsellor can tell you what is still realistic and what is worth aiming for in the next one.",
-  },
-  {
-    question: "When will I hear back after I enquire?",
-    answer: `Your details go straight to Eduvert’s counselling team, and a counsellor contacts you by phone or WhatsApp on the number you gave. If you would rather not wait, call or WhatsApp ${contact.phoneDisplay} and start the conversation yourself.`,
-  },
-  {
-    question: "I’m a parent. Can I enquire for my son or daughter?",
-    answer:
-      "Yes. Put your own name and number in the form, and add your child’s course, marks and intake in the message. The counsellor will talk it through with you, and with your child too if you like.",
   },
 ];
 
@@ -364,7 +364,20 @@ export type IconName =
   | "book"
   | "user"
   | "mail"
-  | "arrow";
+  | "arrow"
+  | "send"
+  | "users"
+  | "search"
+  | "award"
+  | "bank"
+  | "shield"
+  | "briefcase"
+  | "cpu"
+  | "chart"
+  | "gear"
+  | "heart"
+  | "pen"
+  | "download";
 
 /**
  * Common worries, answered plainly. "Ask about this" drops the topic into the enquiry.

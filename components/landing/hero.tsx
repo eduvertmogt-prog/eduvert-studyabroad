@@ -1,8 +1,10 @@
 import { type LandingPhoto, landingWhatsappHref, peoplePhotos } from "../../lib/landing";
 import { contact } from "../../lib/site";
-import { Arrow, Picture, WhatsAppIcon } from "./bits";
+import { heroStory } from "../../lib/landing-plan";
+import { Arrow, Icon, Picture, WhatsAppIcon } from "./bits";
 import { CtaLink } from "./cta-link";
 import { DestinationChips } from "./destination-chips";
+import { Pending, showPending } from "./pending";
 import { RotatingWord } from "./rotating-word";
 
 type HeroCountry = { name: string; short: string; photo: LandingPhoto };
@@ -67,6 +69,15 @@ export function LandingHero({ countries }: { countries: HeroCountry[] }) {
               </span>
             </a>
           </div>
+          <ul className="lp-hero-notes lp-enter" style={{ animationDelay: "510ms" }}>
+            <li>
+              <Icon name="users" /> Students and parents welcome
+            </li>
+            <li>
+              <Icon name="check" /> Free, one to one, no obligation
+            </li>
+          </ul>
+          <HeroStory />
           <div className="lp-hero-foot lp-enter" style={{ animationDelay: "560ms" }}>
             <p className="lp-mini" id="lp-hero-dest">
               Counselling for
@@ -76,5 +87,51 @@ export function LandingHero({ countries }: { countries: HeroCountry[] }) {
         </div>
       </div>
     </section>
+  );
+}
+
+/**
+ * A real review, quoted word for word, on the hero photo. Set in lib/landing-plan.ts; on the
+ * development server an empty slot shows as a marked placeholder instead.
+ */
+function HeroStory() {
+  if (heroStory) {
+    const { quote, name, source, rating } = heroStory;
+    return (
+      <figure className="lp-hero-story lp-enter" style={{ animationDelay: "620ms" }}>
+        <span className="lp-hero-story-mark" aria-hidden="true">
+          {name.charAt(0)}
+        </span>
+        <div>
+          {rating ? (
+            <span className="lp-hero-story-stars" role="img" aria-label={`Rated ${rating} out of 5`}>
+              {"★".repeat(rating)}
+            </span>
+          ) : null}
+          <blockquote>
+            <p>“{quote}”</p>
+          </blockquote>
+          <figcaption>
+            <strong>{name}</strong> · {source}
+          </figcaption>
+        </div>
+      </figure>
+    );
+  }
+  if (!showPending) return null;
+  return (
+    <figure className="lp-hero-story lp-enter" style={{ animationDelay: "620ms" }} aria-hidden="true">
+      <span className="lp-hero-story-mark">S</span>
+      <div>
+        <blockquote>
+          <p>
+            <Pending>“A short review, quoted word for word”</Pending>
+          </p>
+        </blockquote>
+        <figcaption>
+          <Pending>[Reviewer name]</Pending> · <Pending>Google review</Pending>
+        </figcaption>
+      </div>
+    </figure>
   );
 }

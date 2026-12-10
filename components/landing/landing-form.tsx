@@ -3,11 +3,13 @@
 import { type FormEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
+  readLeadTag,
   countryFromUrl,
   destinationEvent,
   destinationSyncEvent,
   enquirySentKey,
   pickedEvent,
+  type TopicPick,
   topicEvent,
   track,
 } from "../../lib/landing-actions";
@@ -158,12 +160,18 @@ export function LandingForm() {
       confirmPick('select[name="destination"]', chosen ? `${chosen} added to your enquiry` : "Destination left open for now");
     }
     function onTopic(event: Event) {
-      const topic = (event as CustomEvent<string>).detail;
+      const { topic, course: pickedCourse } = (event as CustomEvent<TopicPick>).detail;
       if (!topic) return;
       const line = `I'd like to talk about: ${topic}`;
       setMessage((current) => (current.includes(line) ? current : current.trim() ? `${current.trim()}\n${line}` : line));
-      setNotice(`Your question about ${topic.toLowerCase()} is added to the message.`);
       markStarted("topic");
+      if (pickedCourse && courseOptions.includes(pickedCourse)) {
+        setCourse(pickedCourse);
+        setNotice(`${pickedCourse} is selected as your course, and your question is added to the message.`);
+        confirmPick('select[name="course"]', `${pickedCourse} added to your enquiry`);
+        return;
+      }
+      setNotice(`Your question about ${topic.toLowerCase()} is added to the message.`);
       confirmPick('textarea[name="message"]', "Your question is in your enquiry");
     }
     window.addEventListener(destinationEvent, onChoose);
@@ -211,7 +219,7 @@ export function LandingForm() {
       });
       if (!response.ok) throw new Error(String(response.status));
       const result = (await response.json().catch(() => null)) as { id?: string | number | null } | null;
-      track("generate_lead", { form: "studyabroad", destination: destination || "Not sure yet" });
+      track("generate_lead", { form: "studyabroad", destination: destination || "Not sure yet", lead_tag: readLeadTag() || "none" });
       try {
         sessionStorage.setItem(enquirySentKey, JSON.stringify({ id: result?.id ?? null, at: Date.now() }));
       } catch {
