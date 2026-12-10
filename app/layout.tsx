@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { AttributionCapture } from "../components/attribution-capture";
 import { ChromeGate } from "../components/chrome-gate";
 import { Intro } from "../components/intro";
+import { LeadFormPopUp } from "../components/lead-form/site-lead-form";
 import { landingPath } from "../lib/landing-route";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
+import { VeShared } from "../ve/core/shared";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -85,10 +88,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             src={`https://www.facebook.com/tr?id=${metaPixelId}&ev=PageView&noscript=1`}
           />
         </noscript>
+        <AttributionCapture />
         <script
           dangerouslySetInnerHTML={{
             __html:
-              '(function(){try{document.documentElement.classList.add("js");var p=location.pathname;if(p==="' +
+              '(function(){try{document.documentElement.classList.add("js");var p=location.pathname;if(/[?&]ve=/.test(location.search)||p==="/edit"){document.documentElement.classList.add("intro-skip");return}if(p==="' +
               landingPath +
               '"||p.indexOf("' +
               landingPath +
@@ -102,11 +106,16 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
         <ChromeGate>
-          <SiteHeader />
+          <VeShared>
+            <SiteHeader />
+          </VeShared>
         </ChromeGate>
         {children}
+        <LeadFormPopUp />
         <ChromeGate>
-          <SiteFooter />
+          <VeShared>
+            <SiteFooter />
+          </VeShared>
         </ChromeGate>
       </body>
     </html>

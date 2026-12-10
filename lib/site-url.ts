@@ -1,6 +1,8 @@
+/** This site's public address, used when NEXT_PUBLIC_SITE_URL isn't set at build time (sitemap, robots, canonical links). */
+export const PRODUCTION_ORIGIN = "https://eduvertoverseas.com";
+
 export function siteOrigin(): string | undefined {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "");
-  if (!raw) return undefined;
+  const raw = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || PRODUCTION_ORIGIN).replace(/\/$/, "");
   try {
     const url = new URL(raw);
     if (url.protocol !== "http:" && url.protocol !== "https:") return undefined;

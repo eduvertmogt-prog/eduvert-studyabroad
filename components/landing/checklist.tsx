@@ -22,7 +22,6 @@ export function ChecklistBand() {
               <TopicButton
                 className="lp-btn lp-btn-light"
                 from="checklist"
-                tag="checklist"
                 topic="the study abroad documents checklist on WhatsApp"
               >
                 <Icon name="download" /> Send me the checklist

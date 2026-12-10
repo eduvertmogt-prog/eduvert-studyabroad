@@ -10,14 +10,16 @@ import { NextSteps } from "./next-steps";
 /** How long after a saved enquiry this page still treats the visit as confirmed. */
 const confirmWindowMs = 1000 * 60 * 60 * 6;
 
-function readConfirmation() {
+/** null when there is no recent saved enquiry; otherwise the number to call for a phone-only one ("" if complete). */
+function readConfirmation(): { callNumber: string } | null {
   try {
     const raw = sessionStorage.getItem(enquirySentKey);
-    if (!raw) return false;
-    const saved = JSON.parse(raw) as { at?: number };
-    return typeof saved.at === "number" && Date.now() - saved.at < confirmWindowMs;
+    if (!raw) return null;
+    const saved = JSON.parse(raw) as { at?: number; callNumber?: unknown };
+    if (typeof saved.at !== "number" || Date.now() - saved.at >= confirmWindowMs) return null;
+    return { callNumber: typeof saved.callNumber === "string" ? saved.callNumber.slice(0, 20) : "" };
   } catch {
-    return false;
+    return null;
   }
 }
 
@@ -29,9 +31,12 @@ function readConfirmation() {
  */
 export function ThankYouView() {
   const [state, setState] = useState<"confirmed" | "unconfirmed" | "pending">("pending");
+  const [callNumber, setCallNumber] = useState("");
 
   useEffect(() => {
-    setState(readConfirmation() ? "confirmed" : "unconfirmed");
+    const confirmation = readConfirmation();
+    setCallNumber(confirmation?.callNumber ?? "");
+    setState(confirmation ? "confirmed" : "unconfirmed");
   }, []);
 
   const confirmed = state !== "unconfirmed";
@@ -60,8 +65,17 @@ export function ThankYouView() {
           </h1>
           {confirmed ? (
             <p className="lp-hero-lede lp-enter" style={{ animationDelay: "380ms" }} role="status">
-              Enquiry received. Thank you for reaching out to Eduvert: a counsellor will call or WhatsApp you on the
-              number you gave to talk through your plans.
+              {callNumber ? (
+                <>
+                  Enquiry received. Thank you for reaching out to Eduvert: a counsellor will call or WhatsApp you on{" "}
+                  <strong>{callNumber}</strong> to talk through your plans.
+                </>
+              ) : (
+                <>
+                  Enquiry received. Thank you for reaching out to Eduvert: a counsellor will call or WhatsApp you on the
+                  number you gave to talk through your plans.
+                </>
+              )}
             </p>
           ) : (
             <p className="lp-hero-lede">

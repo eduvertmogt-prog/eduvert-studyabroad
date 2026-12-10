@@ -1,26 +1,22 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { chooseTopic, scrollToEnquiry, tagLead, track } from "../../lib/landing-actions";
+import { chooseTopic, pickedEvent, scrollToEnquiry, track } from "../../lib/landing-actions";
 
 /**
- * A call to action that puts a topic into the enquiry message and brings the form into
- * view. `tag` labels the lead (for example "checklist") so its enquiries can be compared.
+ * A call to action that puts a topic into the enquiry, which carries it to the CRM as its note.
+ * By default it also opens the lead form. With `scroll` off it only adds the topic, and the
+ * bottom bar confirms the pick so the visitor knows it was kept.
  */
 export function TopicButton({
   topic,
-  course,
   from,
-  tag,
   scroll = true,
   className,
   children,
 }: {
   topic: string;
-  /** One of the form's course options, selected in the Course field as well. */
-  course?: string;
   from: string;
-  tag?: string;
   scroll?: boolean;
   className?: string;
   children: ReactNode;
@@ -29,11 +25,15 @@ export function TopicButton({
     <button
       type="button"
       className={className}
-      onClick={() => {
-        track(scroll ? "lp_cta_click" : "lp_topic_pick", { from, topic, ...(course ? { course } : {}) });
-        if (tag) tagLead(tag);
-        chooseTopic(topic, course);
-        if (scroll) scrollToEnquiry();
+      onClick={(event) => {
+        track(scroll ? "lp_cta_click" : "lp_topic_pick", { from, topic });
+        chooseTopic(topic);
+        if (scroll) {
+          scrollToEnquiry(event);
+          return;
+        }
+        const label = topic.charAt(0).toUpperCase() + topic.slice(1);
+        window.dispatchEvent(new CustomEvent<string>(pickedEvent, { detail: `${label} added to your enquiry` }));
       }}
     >
       {children}

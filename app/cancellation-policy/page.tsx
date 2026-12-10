@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { PolicyPage } from "../../components/policy-page";
+import { vePage } from "@/ve/core/page";
+import { docForPage, seoOverrides } from "@/ve/core/server";
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   title: "Cancellation Policy | Eduvert Study Abroad",
   description: "How to cancel a study abroad counselling enquiry with Eduvert.",
 };
 
-export default function CancellationPage() {
+function CancellationPage() {
   return (
     <PolicyPage
       eyebrow="Cancellation"
@@ -26,3 +28,13 @@ export default function CancellationPage() {
     </PolicyPage>
   );
 }
+
+
+/** Search and sharing fields staff set in the editor, over the coded ones. */
+export async function generateMetadata({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
+  const { doc } = await docForPage("/cancellation-policy", await searchParams);
+  return { ...metadata, ...seoOverrides(doc) };
+}
+
+// Visitors get the published edits (one KV read); signed-in staff in the editor get the draft.
+export default vePage({ path: "/cancellation-policy" }, CancellationPage);

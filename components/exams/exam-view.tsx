@@ -240,7 +240,7 @@ export function ExamView({ exam }: { exam: Exam }) {
           <div className="exam-cta">
             <h2>Not sure which English test your university requires?</h2>
             <p>Eduvert can help you understand English language requirements as part of planning your study-abroad application.</p>
-            <a className="btn btn-primary" href="/contact">
+            <a className="btn btn-primary" href="/contact" data-lead-form="">
               Talk to Eduvert <span className="arrow" aria-hidden="true">→</span>
             </a>
           </div>

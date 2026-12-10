@@ -70,7 +70,7 @@ export function AboutView() {
               </a>
             </p>
             <div className="hero-actions">
-              <a className="btn btn-primary" href="/contact">
+              <a className="btn btn-primary" href="/contact" data-lead-form="">
                 Speak with a Counsellor
               </a>
               <a className="btn btn-secondary" href="/study-abroad">

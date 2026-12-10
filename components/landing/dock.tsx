@@ -102,10 +102,10 @@ export function LandingDock() {
         <button
           type="button"
           className="lp-dock-pick-go"
-          onClick={() => {
+          onClick={(event) => {
             track("lp_cta_click", { from: "pick" });
             setPick("");
-            scrollToEnquiry();
+            scrollToEnquiry(event);
           }}
         >
           Finish enquiry <Arrow />

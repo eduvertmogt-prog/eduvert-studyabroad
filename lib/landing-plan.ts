@@ -230,50 +230,41 @@ export const parentPoints: { icon: IconName; title: string; text: string }[] = [
   },
 ];
 
-/**
- * Popular paths for Indian students. A counsellor should confirm the course and country pairs.
- * `course` is the closest option in the enquiry form's Course field (courseOptions in lib/site.ts).
- */
-export const careerPaths: { icon: IconName; title: string; courses: string; countries: string[]; course: string }[] = [
+/** Popular paths for Indian students. A counsellor should confirm the course and country pairs. */
+export const careerPaths: { icon: IconName; title: string; courses: string; countries: string[] }[] = [
   {
     icon: "briefcase",
     title: "Business & management",
-    course: "Business and management",
     courses: "MBA, MiM, International Business, Marketing.",
     countries: ["UK", "USA", "Canada", "France"],
   },
   {
     icon: "cpu",
     title: "Computer science & AI",
-    course: "Computer science and IT",
     courses: "MS Computer Science, AI, Cyber Security, Software Engineering.",
     countries: ["USA", "Canada", "Ireland", "Australia"],
   },
   {
     icon: "chart",
     title: "Data & analytics",
-    course: "Data science",
     courses: "Data Science, Business Analytics, FinTech.",
     countries: ["UK", "USA", "Ireland", "Canada"],
   },
   {
     icon: "gear",
     title: "Engineering",
-    course: "Engineering",
     courses: "Mechanical, Civil, Electrical, Engineering Management.",
     countries: ["USA", "Canada", "Australia"],
   },
   {
     icon: "heart",
     title: "Health & life sciences",
-    course: "Health and nursing",
     courses: "Public Health, Biotechnology, Healthcare Management.",
     countries: ["UK", "Australia", "New Zealand"],
   },
   {
     icon: "pen",
     title: "Design, media & hospitality",
-    course: "Art and design",
     courses: "Design, Media, Hospitality and Tourism Management.",
     countries: ["UK", "France", "Australia"],
   },

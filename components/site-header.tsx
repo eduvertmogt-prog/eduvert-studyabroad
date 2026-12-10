@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { BookingDialog } from "./booking-dialog";
-import { bookingEvent } from "../lib/booking";
+import { openBooking } from "../lib/booking";
 import { contact, destinations } from "../lib/site";
 
 const linksBefore = [{ label: "How we help", href: "/#services" }];
@@ -30,7 +29,6 @@ export function SiteHeader() {
   const [hidden, setHidden] = useState(false);
   const [studyOpen, setStudyOpen] = useState(false);
   const [examOpen, setExamOpen] = useState(false);
-  const [booking, setBooking] = useState(false);
   const openRef = useRef(false);
   const studyRef = useRef<HTMLDivElement>(null);
   const examRef = useRef<HTMLDivElement>(null);
@@ -45,12 +43,6 @@ export function SiteHeader() {
   useEffect(() => {
     setHidden(false);
   }, [pathname]);
-
-  useEffect(() => {
-    const openDialog = () => setBooking(true);
-    window.addEventListener(bookingEvent, openDialog);
-    return () => window.removeEventListener(bookingEvent, openDialog);
-  }, []);
 
   useEffect(() => {
     if (open || studyOpen || examOpen) setHidden(false);
@@ -231,7 +223,7 @@ export function SiteHeader() {
       </nav>
 
       <div className="header-end">
-        <button className="header-cta" type="button" onClick={() => setBooking(true)}>
+        <button className="header-cta" type="button" onClick={openBooking}>
           Book a counselling
         </button>
       </div>
@@ -306,9 +298,9 @@ export function SiteHeader() {
           <button
             className="btn btn-primary"
             type="button"
-            onClick={() => {
+            onClick={(event) => {
               close();
-              setBooking(true);
+              openBooking(event);
             }}
           >
             Book a counselling
@@ -321,7 +313,6 @@ export function SiteHeader() {
           </a>
         </div>
       </div>
-      <BookingDialog open={booking} onClose={() => setBooking(false)} />
     </header>
   );
 }

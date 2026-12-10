@@ -6,6 +6,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
 import { openBooking } from "../lib/booking";
+import type { PageDoc } from "../ve/core/schema";
+import { ve, veCounter, veImage, veText } from "../ve/core/attrs";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -48,7 +50,12 @@ function formatCount(value: number, grouped: boolean, suffix: string) {
   return body + suffix;
 }
 
-export function ReachBand() {
+/**
+ * `doc`: visual-editor overrides (published, or the draft in edit mode). The animation code below is unchanged: every
+ * editable element keeps its classes and nesting, so the GSAP timelines find the same targets. Staff moves use the CSS
+ * `translate` property, which combines with the transforms GSAP animates.
+ */
+export function ReachBand({ doc = null }: { doc?: PageDoc | null }) {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -469,24 +476,49 @@ export function ReachBand() {
     { scope: root },
   );
 
-  const [universities, courses, countries] = stats;
+  // Each stat's number, suffix, label and photo can be changed by staff; the slot styling and timing stay in code.
+  const [universities, courses, countries] = stats.map((stat, index) => {
+    const n = index + 1;
+    const counter = veCounter(doc, `reach.stat${n}.count`, { count: stat.count, suffix: stat.suffix });
+    const photo = veImage(doc, `reach.stat${n}.photo`, { src: stat.image, alt: stat.alt });
+    return {
+      ...stat,
+      ...counter,
+      text: formatCount(counter.count, stat.grouped, counter.suffix),
+      label: veText(doc, `reach.stat${n}.label`, stat.label),
+      image: photo.src,
+      alt: photo.alt,
+      n,
+    };
+  });
+  const figure = (stat: typeof universities, place: string) => ({
+    frame: ve(`reach.stat${stat.n}`, "box", `Stat ${stat.n} (${place})`),
+    photo: ve(`reach.stat${stat.n}.photo`, "image", `Stat ${stat.n} photo`),
+    count: ve(`reach.stat${stat.n}.count`, "counter", `Stat ${stat.n} number`),
+    label: ve(`reach.stat${stat.n}.label`, "text", `Stat ${stat.n} label`),
+  });
+  const [u, c, k] = [figure(universities, "large photo"), figure(courses, "top right"), figure(countries, "bottom right")];
 
   return (
-    <section className="reach" id="reach" aria-labelledby="reach-title" ref={root}>
+    <section className="reach" id="reach" aria-labelledby="reach-title" ref={root} {...ve("reach.section", "box", "Reach band background")}>
       <div className="reach-sheet">
       <div className="shell">
         <header className="reach-head">
           <div>
-            <p className="reach-kicker">The possibilities</p>
+            <p className="reach-kicker" {...ve("reach.kicker", "text", "Kicker")}>
+              {veText(doc, "reach.kicker", "The possibilities")}
+            </p>
             <h2 className="reach-title" id="reach-title">
               <span className="reach-line">
-                <span className="reach-reveal">A world of options.</span>
+                <span className="reach-reveal" {...ve("reach.title.line1", "text", "Heading line 1")}>
+                  {veText(doc, "reach.title.line1", "A world of options.")}
+                </span>
               </span>
               <span className="reach-line reach-line-mark">
                 <span className="reach-reveal">
-                  A clearer{" "}
+                  <span {...ve("reach.title.lead", "text", "Heading line 2", { max: 24, group: "reach-title-2" })}>{veText(doc, "reach.title.lead", "A clearer")}</span>{" "}
                   <span className="reach-mark">
-                    way forward.
+                    <span {...ve("reach.title.mark", "text", "Underlined words", { max: 24, group: "reach-title-2", note: "These words carry the drawn underline; it stretches to fit them." })}>{veText(doc, "reach.title.mark", "way forward.")}</span>
                     <svg className="reach-scribble" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true">
                       <path
                         pathLength="1"
@@ -502,18 +534,19 @@ export function ReachBand() {
             <span className="reach-accent" aria-hidden="true" />
             <span className="reach-rule" aria-hidden="true" />
             <span className="reach-support-mask">
-              <span className="reach-support-copy">
-                Explore courses, countries, and universities with guidance built around your ambitions.
+              <span className="reach-support-copy" {...ve("reach.support", "text", "Supporting line")}>
+                {veText(doc, "reach.support", "Explore courses, countries, and universities with guidance built around your ambitions.")}
               </span>
             </span>
           </p>
         </header>
 
         <div className="reach-spread">
-          <figure className="reach-figure reach-hero">
+          <figure className="reach-figure reach-hero" {...u.frame}>
             <span className="reach-media">
               <img
                 className={`reach-photo ${universities.photo}`}
+                {...u.photo}
                 src={universities.image}
                 alt={universities.alt}
                 loading="lazy"
@@ -523,23 +556,26 @@ export function ReachBand() {
             <figcaption className="reach-caption">
               <p className="reach-value">
                 <span className="reach-rise">
-                  <span className="reach-num" data-count={universities.count} data-suffix={universities.suffix} data-grouped="true">
+                  <span className="reach-num" data-count={universities.count} data-suffix={universities.suffix} data-grouped="true" {...u.count}>
                     {universities.text}
                   </span>
                 </span>
               </p>
               <p className="reach-label">
                 <span className="reach-rise">
-                  <span className="reach-label-text">{universities.label}</span>
+                  <span className="reach-label-text" {...u.label}>
+                    {universities.label}
+                  </span>
                 </span>
               </p>
             </figcaption>
           </figure>
 
-          <figure className="reach-figure reach-courses">
+          <figure className="reach-figure reach-courses" {...c.frame}>
             <span className="reach-media">
               <img
                 className={`reach-photo ${courses.photo}`}
+                {...c.photo}
                 src={courses.image}
                 alt={courses.alt}
                 loading="lazy"
@@ -549,23 +585,26 @@ export function ReachBand() {
             <figcaption className="reach-caption reach-caption-top">
               <p className="reach-value">
                 <span className="reach-rise">
-                  <span className="reach-num" data-count={courses.count} data-suffix={courses.suffix}>
+                  <span className="reach-num" data-count={courses.count} data-suffix={courses.suffix} {...c.count}>
                     {courses.text}
                   </span>
                 </span>
               </p>
               <p className="reach-label">
                 <span className="reach-rise">
-                  <span className="reach-label-text">{courses.label}</span>
+                  <span className="reach-label-text" {...c.label}>
+                    {courses.label}
+                  </span>
                 </span>
               </p>
             </figcaption>
           </figure>
 
-          <figure className="reach-figure reach-countries">
+          <figure className="reach-figure reach-countries" {...k.frame}>
             <span className="reach-media">
               <img
                 className={`reach-photo ${countries.photo}`}
+                {...k.photo}
                 src={countries.image}
                 alt={countries.alt}
                 loading="lazy"
@@ -575,28 +614,31 @@ export function ReachBand() {
             <figcaption className="reach-caption">
               <p className="reach-value">
                 <span className="reach-rise">
-                  <span className="reach-num" data-count={countries.count} data-suffix={countries.suffix}>
+                  <span className="reach-num" data-count={countries.count} data-suffix={countries.suffix} {...k.count}>
                     {countries.text}
                   </span>
                 </span>
               </p>
               <p className="reach-label">
                 <span className="reach-rise">
-                  <span className="reach-label-text">{countries.label}</span>
+                  <span className="reach-label-text" {...k.label}>
+                    {countries.label}
+                  </span>
                 </span>
               </p>
             </figcaption>
           </figure>
         </div>
 
-        <div className="reach-trust">
-          <img className="reach-seal" src="/cca-certified.png" alt="CCA Certified Career Analyst" />
+        <div className="reach-trust" {...ve("reach.trust", "box", "Credentials strip")}>
+          <img className="reach-seal" {...veImage(doc, "reach.trust.seal", { src: "/cca-certified.png", alt: "CCA Certified Career Analyst" })} {...ve("reach.trust.seal", "image", "Credential seal")} />
           <div className="reach-trust-copy">
-            <h3>Guidance backed by credentials.</h3>
-            <p>CCA Certified Career Analyst.</p>
+            <h3 {...ve("reach.trust.heading", "text", "Credentials heading")}>{veText(doc, "reach.trust.heading", "Guidance backed by credentials.")}</h3>
+            <p {...ve("reach.trust.text", "text", "Credentials line")}>{veText(doc, "reach.trust.text", "CCA Certified Career Analyst.")}</p>
           </div>
-          <button className="btn btn-primary" type="button" onClick={openBooking}>
-            Book a counselling <span className="arrow" aria-hidden="true">→</span>
+          <button className="btn btn-primary" type="button" onClick={openBooking} {...ve("reach.trust.cta", "box", "Counselling button")}>
+            <span {...ve("reach.trust.cta.label", "text", "Counselling button text")}>{veText(doc, "reach.trust.cta.label", "Book a counselling")}</span>{" "}
+            <span className="arrow" aria-hidden="true">→</span>
           </button>
         </div>
       </div>

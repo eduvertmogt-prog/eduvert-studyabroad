@@ -1,7 +1,7 @@
 import { approach } from "../../lib/landing";
 import { landingFormId } from "../../lib/landing-actions";
 import { Icon, rise } from "./bits";
-import { LandingForm } from "./landing-form";
+import { LandingLeadForm } from "./landing-lead-form";
 
 /**
  * The enquiry, in one card: the five steps drawn as a route on the hero's deep ink, the
@@ -48,7 +48,7 @@ export function BookingBand() {
           </div>
 
           <div className="lp-book-form" id={landingFormId}>
-            <LandingForm />
+            <LandingLeadForm />
           </div>
         </div>
       </div>

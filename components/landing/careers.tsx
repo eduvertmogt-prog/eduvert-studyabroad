@@ -24,7 +24,7 @@ export function CareerPaths() {
         <ul className="lp-cards lp-cards-3">
           {careerPaths.map((path, index) => (
             <li key={path.title} className="lp-rise" style={rise(index + 3)}>
-              <TopicButton className="lp-card lp-card-btn" from="careers" scroll={false} topic={`courses in ${path.title.toLowerCase()}`} course={path.course}>
+              <TopicButton className="lp-card lp-card-btn" from="careers" scroll={false} topic={`courses in ${path.title.toLowerCase()}`}>
                 <span className="lp-card-top">
                   <span className="lp-card-icon">
                     <Icon name={path.icon} />

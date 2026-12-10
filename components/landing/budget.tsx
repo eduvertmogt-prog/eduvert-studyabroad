@@ -154,10 +154,10 @@ export function BudgetFinder({ countries: all }: { countries: LandingCountry[] }
             <button
               type="button"
               className="lp-btn lp-btn-light lp-plan-cta"
-              onClick={() => {
+              onClick={(event) => {
                 track("lp_budget_cta", { budget, withLiving });
                 chooseTopic(`a yearly budget of about ${lakh(budget)} for ${what}`);
-                scrollToEnquiry();
+                scrollToEnquiry(event);
               }}
             >
               Plan around {lakh(budget)} <Arrow />

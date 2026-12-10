@@ -1,5 +1,7 @@
 /** Browser helpers shared by the /studyabroad landing components. */
 
+import { openLeadForm } from "../components/lead-form/lead-form";
+
 export const landingFormId = "enquire";
 export const destinationEvent = "eduvert-landing-destination";
 /** Fired by the form whenever its destination changes, so the directory can mark it. */
@@ -16,63 +18,31 @@ export function chooseDestination(name: string) {
   window.dispatchEvent(new CustomEvent<string>(destinationEvent, { detail: name }));
 }
 
-/**
- * Brings the form into view. The jump is recorded as a history entry, so the browser's
- * Back button returns the visitor to where they were rather than leaving the page.
- */
-export function scrollToEnquiry(focus = true) {
-  const target = document.getElementById(landingFormId);
-  if (!target) return;
-  if (window.location.hash !== `#${landingFormId}`) {
-    try {
-      window.history.pushState(null, "", `#${landingFormId}`);
-    } catch {
-      /* history unavailable: the scroll still happens */
-    }
-  }
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const header = document.querySelector<HTMLElement>(".lp-head");
-  const sticky = header && getComputedStyle(header).position === "sticky";
-  const offset = (sticky ? header.offsetHeight : 0) + 16;
-  const top = target.getBoundingClientRect().top + window.scrollY - offset;
-  window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
-  if (focus) {
-    target.querySelector<HTMLElement>("[data-enquiry-title]")?.focus({ preventScroll: true });
-  }
-}
+/** The countries ticked in the page's form (slugs), so the pop-up opens with the same ones. */
+let landingDestinations: string[] = [];
 
-const leadTagKey = "eduvert-landing-lead-tag";
-
-/**
- * Labels the next enquiry with where it came from, such as "checklist", so those leads can
- * be compared. The form itself is unchanged: the tag rides on the `generate_lead` event.
- */
-export function tagLead(tag: string) {
-  try {
-    sessionStorage.setItem(leadTagKey, tag);
-  } catch {
-    /* storage unavailable: the lead is simply untagged */
-  }
-}
-
-export function readLeadTag() {
-  try {
-    return sessionStorage.getItem(leadTagKey) ?? "";
-  } catch {
-    return "";
-  }
+export function setLandingDestinations(slugs: string[]) {
+  landingDestinations = slugs;
 }
 
 /**
- * Fired by the "Ask about this" links, so the form can carry the visitor's question. `course`,
- * when given, is one of the form's course options and is selected in the Course field too.
+ * Opens the lead form pop-up, with the countries already ticked in the page's form and what the visitor asked about.
+ * (Every lead button on the page calls this; the name is kept from when it scrolled to the form.)
  */
+export function scrollToEnquiry(event?: { currentTarget?: EventTarget | null }) {
+  const opener = event?.currentTarget instanceof HTMLElement ? event.currentTarget : null;
+  openLeadForm({ ...(landingDestinations.length > 0 ? { preset: { destinations: landingDestinations } } : {}), note: landingTopic, opener });
+}
+
+/** Fired by the "Ask about this" links, so the form can carry the visitor's question. */
 export const topicEvent = "eduvert-landing-topic";
 
-export type TopicPick = { topic: string; course?: string };
+/** What the visitor last asked about (the budget guide's "Plan around ₹X"); the enquiry carries it to the CRM. */
+let landingTopic = "";
 
-export function chooseTopic(topic: string, course?: string) {
-  window.dispatchEvent(new CustomEvent<TopicPick>(topicEvent, { detail: { topic, course } }));
+export function chooseTopic(topic: string) {
+  landingTopic = topic;
+  window.dispatchEvent(new CustomEvent<string>(topicEvent, { detail: topic }));
 }
 
 const countryAliases: Record<string, string> = {
