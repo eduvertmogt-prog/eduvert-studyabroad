@@ -131,8 +131,7 @@ export function VideoVoices({ videos }: { videos: LandingVideo[] }) {
             Hear it from <span className="lp-accent">Eduvert students.</span>
           </h2>
           <p className="lp-intro lp-rise" style={rise(2)}>
-            Real students, in their own words, on how Eduvert teaches and supports them. These videos are from our
-            digital marketing course.
+            Real students, in their own words, on how Eduvert teaches and supports them.
           </p>
         </div>
 
@@ -169,7 +168,7 @@ export function VideoVoices({ videos }: { videos: LandingVideo[] }) {
                             "https://www.youtube-nocookie.com",
                           )
                         }
-                        title={`${label(video)}: ${video.course}`}
+                        title={`${label(video)}'s video`}
                         allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                         allowFullScreen
                         referrerPolicy="strict-origin-when-cross-origin"
@@ -208,7 +207,6 @@ export function VideoVoices({ videos }: { videos: LandingVideo[] }) {
                 </blockquote>
                 <figcaption>
                   <span className="lp-reels-name">{label(video)}</span>
-                  <span className="lp-reels-course">{video.course}</span>
                 </figcaption>
               </figure>
             ))}
@@ -235,7 +233,7 @@ export function VideoVoices({ videos }: { videos: LandingVideo[] }) {
                   type="button"
                   className="lp-reels-thumb"
                   aria-pressed={index === current}
-                  aria-label={`${label(video)}, ${video.course}`}
+                  aria-label={label(video)}
                   onClick={() => choose(index)}
                 >
                   <Poster video={video} />

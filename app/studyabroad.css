@@ -3075,10 +3075,6 @@
   background: var(--color-primary);
 }
 
-.lp-reels-course {
-  color: var(--color-muted);
-}
-
 .lp-reels-watch svg,
 .lp-reels-pause svg {
   width: 1rem;
