@@ -1,5 +1,5 @@
 /** This site's public address, used when NEXT_PUBLIC_SITE_URL isn't set at build time (sitemap, robots, canonical links). */
-export const PRODUCTION_ORIGIN = "https://eduvertoverseas.com";
+export const PRODUCTION_ORIGIN = "https://www.eduvertoverseas.com";
 
 export function siteOrigin(): string | undefined {
   const raw = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || PRODUCTION_ORIGIN).replace(/\/$/, "");

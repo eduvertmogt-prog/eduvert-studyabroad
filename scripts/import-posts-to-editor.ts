@@ -8,7 +8,7 @@
  * site's editor database with the editor's own checks (ve/core/post-import.ts importPostsToDatabase), in one
  * transaction. A dry run unless --write is given.
  *
- *   DATABASE_URL=… VE_IMPORT_AS=<editor email> node --import ./tests/register.mjs scripts/import-posts-to-editor.ts --database [--write] [https://eduvertoverseas.com]
+ *   DATABASE_URL=… VE_IMPORT_AS=<editor email> node --import ./tests/register.mjs scripts/import-posts-to-editor.ts --database [--write] [https://www.eduvertoverseas.com]
  *
  * Local development (password sign-in on): through the editor's API as a signed-in editor.
  *
@@ -21,7 +21,7 @@ import { SITE_RULES } from "@/ve/site"
 
 const args = process.argv.slice(2)
 const database = args.includes("--database")
-const base = args.find((a) => !a.startsWith("--")) ?? (database ? "https://eduvertoverseas.com" : "http://localhost:5184")
+const base = args.find((a) => !a.startsWith("--")) ?? (database ? "https://www.eduvertoverseas.com" : "http://localhost:5184")
 
 type Raw = { title: string; slug: string; publicationDate: string; category?: string; excerpt?: string }
 const dir = new URL("../exports/study-abroad/articles/", import.meta.url)

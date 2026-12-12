@@ -1,6 +1,6 @@
 import type { LeadFormContent } from "./lead-form"
 
-/** What the lead form says and asks on the Study Abroad site (eduvertoverseas.com). */
+/** What the lead form says and asks on the Study Abroad site (www.eduvertoverseas.com). */
 export const ctaLabel = "Book a Free Consultation"
 
 export const leadFormContent: LeadFormContent = {
