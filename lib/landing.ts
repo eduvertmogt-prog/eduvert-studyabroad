@@ -331,6 +331,29 @@ export const landingFaqs = [
   },
 ];
 
+/**
+ * The same questions in the order the page used before the v2 changes, for the /studyabroad/b
+ * test page. Built from landingFaqs, so the wording stays the same on both pages.
+ */
+const classicFaqOrder = [
+  "Is the counselling really free?",
+  "How can Eduvert help me study abroad?",
+  "How do I choose the right country and university?",
+  "Can I study abroad with low marks, a gap year or backlogs?",
+  "Can Eduvert help me understand admission requirements?",
+  "Do I need IELTS, TOEFL or PTE to study abroad?",
+  "Can Eduvert guide me through education financing?",
+  "What support is available for visa preparation?",
+  "When should I begin planning my application?",
+  "When will I hear back after I enquire?",
+  "I’m a parent. Can I enquire for my son or daughter?",
+];
+
+export const landingFaqsClassic = [
+  ...classicFaqOrder.flatMap((question) => landingFaqs.filter((faq) => faq.question === question)),
+  ...landingFaqs.filter((faq) => !classicFaqOrder.includes(faq.question)),
+];
+
 /** Proof points for the strip under the hero. Each is something Eduvert already states on this site. */
 export const trustPoints = [
   { icon: "chat", title: "Free counselling", text: "A one-to-one conversation about your plans" },

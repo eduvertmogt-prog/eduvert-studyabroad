@@ -11,9 +11,13 @@ type Faq = { question: string; answer: string };
 /** The questions that decide whether someone enquires come first; the rest wait behind a button. */
 const shownFirst = 5;
 
-export function LandingFaq({ faqs }: { faqs: Faq[] }) {
+/**
+ * `classic` is the page before the v2 changes (the /studyabroad/b test page): every question shown,
+ * and no WhatsApp link beside the button.
+ */
+export function LandingFaq({ faqs, classic = false }: { faqs: Faq[]; classic?: boolean }) {
   const [open, setOpen] = useState(0);
-  const [all, setAll] = useState(false);
+  const [all, setAll] = useState(classic);
   const hidden = faqs.length - shownFirst;
   const visible = all || hidden <= 0 ? faqs : faqs.slice(0, shownFirst);
   const baseId = useId();
@@ -49,16 +53,18 @@ export function LandingFaq({ faqs }: { faqs: Faq[] }) {
             <CtaLink className="lp-btn" from="faq">
               Get Free Counselling <Arrow />
             </CtaLink>
-            <a
-              className="lp-textlink lp-textlink-wa"
-              href={landingWhatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-track="lp_whatsapp"
-              data-from="faq"
-            >
-              <WhatsAppIcon /> Ask on WhatsApp
-            </a>
+            {classic ? null : (
+              <a
+                className="lp-textlink lp-textlink-wa"
+                href={landingWhatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track="lp_whatsapp"
+                data-from="faq"
+              >
+                <WhatsAppIcon /> Ask on WhatsApp
+              </a>
+            )}
           </div>
         </div>
 

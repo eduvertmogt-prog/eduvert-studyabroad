@@ -4641,6 +4641,7 @@
 }
 
 /* ---------- Phones: Call, WhatsApp and Free Counselling, always within reach ---------- */
+/* Not on the classic page (/studyabroad/b, the page before v2): it keeps the floating buttons. */
 
 .lp-bar {
   display: none;
@@ -4648,18 +4649,18 @@
 
 @media (max-width: 959px) {
   /* Room at the bottom of the page so the bar never covers the end of the footer. */
-  .lp {
+  .lp:not(.lp-classic) {
     padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
   }
 
-  .lp-dock {
+  .lp:not(.lp-classic) .lp-dock {
     left: 0;
     right: 0;
     bottom: 0;
   }
 
-  .lp-dock-cta,
-  .lp-dock-wa {
+  .lp:not(.lp-classic) .lp-dock-cta,
+  .lp:not(.lp-classic) .lp-dock-wa {
     display: none;
   }
 
@@ -4726,8 +4727,8 @@
   }
 
   /* The "added to your enquiry" note rides just above the bar. */
-  .lp-dock-pick,
-  .lp-dock[data-pick="true"][data-wa="false"] .lp-dock-pick {
+  .lp:not(.lp-classic) .lp-dock-pick,
+  .lp:not(.lp-classic) .lp-dock[data-pick="true"][data-wa="false"] .lp-dock-pick {
     right: var(--lp-gutter);
     bottom: calc(100% + 0.6rem);
     left: var(--lp-gutter);

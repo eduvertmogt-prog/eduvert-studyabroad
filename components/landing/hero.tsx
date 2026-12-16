@@ -13,7 +13,7 @@ type HeroCountry = { name: string; short: string; photo: LandingPhoto };
  * A full-bleed photograph on deep ink, the copy on the dark side of the fade. The proof
  * points live in the bar that overlaps the hero's lower edge, so the hero itself stays short.
  */
-export function LandingHero({ countries }: { countries: HeroCountry[] }) {
+export function LandingHero({ countries, proof = true }: { countries: HeroCountry[]; proof?: boolean }) {
   const words = countries.map((country) => (country.short.length <= 3 ? `the ${country.short}` : country.short));
 
   return (
@@ -69,15 +69,19 @@ export function LandingHero({ countries }: { countries: HeroCountry[] }) {
               </span>
             </a>
           </div>
-          <ul className="lp-hero-notes lp-enter" style={{ animationDelay: "510ms" }}>
-            <li>
-              <Icon name="users" /> Students and parents welcome
-            </li>
-            <li>
-              <Icon name="check" /> Free, one to one, no obligation
-            </li>
-          </ul>
-          <HeroStory />
+          {proof ? (
+            <>
+              <ul className="lp-hero-notes lp-enter" style={{ animationDelay: "510ms" }}>
+                <li>
+                  <Icon name="users" /> Students and parents welcome
+                </li>
+                <li>
+                  <Icon name="check" /> Free, one to one, no obligation
+                </li>
+              </ul>
+              <HeroStory />
+            </>
+          ) : null}
           <div className="lp-hero-foot lp-enter" style={{ animationDelay: "560ms" }}>
             <p className="lp-mini" id="lp-hero-dest">
               Counselling for

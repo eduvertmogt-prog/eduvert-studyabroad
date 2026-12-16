@@ -23,7 +23,8 @@ const pickMs = 7000;
  * It also confirms anything added to the enquiry from elsewhere on the page, with a way to
  * finish it, so picking a country or a question never yanks the page to the form.
  */
-export function LandingDock() {
+/** `bar` off is the page before the v2 changes (the /studyabroad/b test page): no phone bar, only the floating buttons. */
+export function LandingDock({ bar = true }: { bar?: boolean }) {
   const [pastForm, setPastForm] = useState(false);
   const [atEnd, setAtEnd] = useState(false);
   const [atFoot, setAtFoot] = useState(false);
@@ -111,24 +112,26 @@ export function LandingDock() {
           Finish enquiry <Arrow />
         </button>
       </div>
-      <nav className="lp-bar" aria-label="Quick contact" inert={typing}>
-        <a className="lp-bar-call" href={contact.phoneHref} data-track="lp_call" data-from="bar">
-          <Icon name="phone" /> <span className="lp-bar-label">Call</span>
-        </a>
-        <a
-          className="lp-bar-wa"
-          href={landingWhatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-track="lp_whatsapp"
-          data-from="bar"
-        >
-          <WhatsAppIcon /> <span className="lp-bar-label">WhatsApp</span>
-        </a>
-        <CtaLink className="lp-bar-cta" from="bar">
-          Free Counselling
-        </CtaLink>
-      </nav>
+      {bar ? (
+        <nav className="lp-bar" aria-label="Quick contact" inert={typing}>
+          <a className="lp-bar-call" href={contact.phoneHref} data-track="lp_call" data-from="bar">
+            <Icon name="phone" /> <span className="lp-bar-label">Call</span>
+          </a>
+          <a
+            className="lp-bar-wa"
+            href={landingWhatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="lp_whatsapp"
+            data-from="bar"
+          >
+            <WhatsAppIcon /> <span className="lp-bar-label">WhatsApp</span>
+          </a>
+          <CtaLink className="lp-bar-cta" from="bar">
+            Free Counselling
+          </CtaLink>
+        </nav>
+      ) : null}
       <div className="lp-dock-cta" inert={!showCta}>
         <CtaLink className="lp-btn lp-dock-btn" from="dock">
           Get Free Counselling <Arrow />
