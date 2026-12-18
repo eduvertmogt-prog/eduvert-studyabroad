@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonical } from "../../lib/site-url";
 import { CareerPaths } from "../../components/landing/careers";
 import { ChecklistBand } from "../../components/landing/checklist";
 import { landingPath } from "../../lib/landing-route";
@@ -86,7 +87,7 @@ function StudyAbroadLandingPage() {
 /** Search and sharing fields staff set in the editor, over the coded ones. */
 export async function generateMetadata({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
   const { doc } = await docForPage(landingPath, await searchParams);
-  return { ...metadata, ...seoOverrides(doc) };
+  return { ...metadata, ...seoOverrides(doc), ...canonical(landingPath) };
 }
 
 // Visitors get the published edits (one KV read); signed-in staff in the editor get the draft.

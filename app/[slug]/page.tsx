@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CountryView } from "@/components/country-view";
 import { countries, getCountryByPath } from "@/lib/countries";
+import { canonical } from "@/lib/site-url";
 import { vePage } from "@/ve/core/page";
 import { docForPage, seoOverrides } from "@/ve/core/server";
 
@@ -56,7 +57,7 @@ async function Page({ params }: PageProps) {
 export async function generateMetadata(props: PageProps & { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
   const { slug } = await props.params;
   const { doc } = await docForPage(`/${slug}`, await props.searchParams);
-  return { ...(await codedMetadata(props)), ...seoOverrides(doc) };
+  return { ...(await codedMetadata(props)), ...seoOverrides(doc), ...canonical(`/${slug}`) };
 }
 
 // Every country page shares one design (template "country"); each page keeps its own words.

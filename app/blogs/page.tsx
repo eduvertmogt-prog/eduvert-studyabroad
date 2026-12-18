@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonical } from "@/lib/site-url";
 import { BlogListing } from "@/components/blog/listing";
 import { formatBlogDate, getBlogSummaries } from "@/lib/blog/articles";
 import type { BlogSummary } from "@/lib/blog/types";
@@ -12,7 +13,6 @@ const description =
 const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/blogs" },
   robots: { index: true, follow: true },
   openGraph: {
     title,
@@ -53,7 +53,7 @@ async function BlogsPage() {
 /** Search and sharing fields staff set in the editor, over the coded ones. */
 export async function generateMetadata({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
   const { doc } = await docForPage("/blogs", await searchParams);
-  return { ...metadata, ...seoOverrides(doc) };
+  return { ...metadata, ...seoOverrides(doc), ...canonical("/blogs") };
 }
 
 // Visitors get the published edits (one KV read); signed-in staff in the editor get the draft.

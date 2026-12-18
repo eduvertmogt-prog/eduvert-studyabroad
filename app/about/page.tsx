@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonical } from "@/lib/site-url";
 import { AboutView } from "@/components/about/view";
 import "@/app/about.css";
 import { vePage } from "@/ve/core/page";
@@ -18,7 +19,7 @@ function AboutPage() {
 /** Search and sharing fields staff set in the editor, over the coded ones. */
 export async function generateMetadata({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
   const { doc } = await docForPage("/about", await searchParams);
-  return { ...metadata, ...seoOverrides(doc) };
+  return { ...metadata, ...seoOverrides(doc), ...canonical("/about") };
 }
 
 // Visitors get the published edits (one KV read); signed-in staff in the editor get the draft.

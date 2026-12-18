@@ -4,12 +4,17 @@ import { ChromeGate } from "../components/chrome-gate";
 import { Intro } from "../components/intro";
 import { LeadFormPopUp } from "../components/lead-form/site-lead-form";
 import { landingPath } from "../lib/landing-route";
+import { siteOrigin } from "../lib/site-url";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
 import { VeShared } from "../ve/core/shared";
 import "./globals.css";
 
+const origin = siteOrigin();
+
 export const metadata: Metadata = {
+  // Relative addresses in page metadata (sharing links, images) become full www.eduvertoverseas.com addresses.
+  ...(origin ? { metadataBase: new URL(origin) } : {}),
   title: {
     default: "Eduvert Study Abroad",
     template: "%s",

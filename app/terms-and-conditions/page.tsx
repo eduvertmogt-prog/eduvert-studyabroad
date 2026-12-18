@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonical } from "@/lib/site-url";
 import { PolicyPage } from "../../components/policy-page";
 import { vePage } from "@/ve/core/page";
 import { docForPage, seoOverrides } from "@/ve/core/server";
@@ -37,7 +38,7 @@ function TermsPage() {
 /** Search and sharing fields staff set in the editor, over the coded ones. */
 export async function generateMetadata({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
   const { doc } = await docForPage("/terms-and-conditions", await searchParams);
-  return { ...metadata, ...seoOverrides(doc) };
+  return { ...metadata, ...seoOverrides(doc), ...canonical("/terms-and-conditions") };
 }
 
 // Visitors get the published edits (one KV read); signed-in staff in the editor get the draft.

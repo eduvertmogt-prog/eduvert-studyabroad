@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ExamView } from "@/components/exams/exam-view";
 import { exams, getExam } from "@/lib/exams";
+import { canonical } from "@/lib/site-url";
 import { vePage } from "@/ve/core/page";
 import { docForPage, seoOverrides } from "@/ve/core/server";
 
@@ -76,7 +77,7 @@ async function ExamPage({ params }: PageProps) {
 export async function generateMetadata(props: PageProps & { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
   const { slug } = await props.params;
   const { doc } = await docForPage(`/exams/${slug}`, await props.searchParams);
-  return { ...(await codedMetadata(props)), ...seoOverrides(doc) };
+  return { ...(await codedMetadata(props)), ...seoOverrides(doc), ...canonical(`/exams/${slug}`) };
 }
 
 // Every exam page shares one design (template "exam"); each page keeps its own words.

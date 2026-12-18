@@ -12,6 +12,14 @@ export function siteOrigin(): string | undefined {
   }
 }
 
+/**
+ * The page's canonical link: its full address on www.eduvertoverseas.com, without the query, so an ad link's
+ * ?utm_… or ?country= never counts as a separate page in search.
+ */
+export function canonical(path: string): { alternates: { canonical: string } } {
+  return { alternates: { canonical: absoluteUrl(path) } };
+}
+
 export function absoluteUrl(path: string) {
   const origin = siteOrigin();
   const normalised = path.startsWith("/") ? path : `/${path}`;

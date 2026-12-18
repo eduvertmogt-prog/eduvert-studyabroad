@@ -27,7 +27,8 @@ function StudyAbroadThankYouPage() {
 /** Search and sharing fields staff set in the editor, over the coded ones. */
 export async function generateMetadata({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
   const { doc } = await docForPage(thankYouPath, await searchParams);
-  return { ...metadata, ...seoOverrides(doc) };
+  // Reached only after an enquiry: kept out of search, so a search visit is never counted as a lead.
+  return { ...metadata, ...seoOverrides(doc), robots: { index: false, follow: false } };
 }
 
 // Visitors get the published edits (one KV read); signed-in staff in the editor get the draft.

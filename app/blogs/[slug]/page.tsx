@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArticleView } from "@/components/blog/article-view";
 import { getBlogArticle, getBlogSummaries } from "@/lib/blog/articles";
-import { siteOrigin } from "@/lib/site-url";
+import { canonical, siteOrigin } from "@/lib/site-url";
 import { postFromDoc } from "@/ve/core/post";
 import { docForKey, pageKey, seoOverrides } from "@/ve/core/server";
 import { VeStyles } from "@/ve/core/styles";
@@ -91,7 +91,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   const base: Metadata = {
     title,
     description: f.description,
-    alternates: { canonical: path },
+    ...canonical(path),
     robots: { index: true, follow: true },
     openGraph: {
       title,

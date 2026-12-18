@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
+import { canonical } from "@/lib/site-url"
 import { docForKey, pageKey, seoMetadata } from "@/ve/core/server"
 import { VeStyles } from "@/ve/core/styles"
 import { LibrarySections } from "@/ve/library-sections"
@@ -15,7 +16,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const { doc } = await docForKey(pageKey(`/p/${slug}`), await searchParams)
   if (!doc) return { title: "Page not found · Eduvert Study Abroad" }
   const title = doc.elements[`${doc.sections?.[0]?.id}.title`]?.text
-  return seoMetadata(doc, { title: `${title ?? "Eduvert Study Abroad"} · Eduvert Study Abroad` })
+  return { ...seoMetadata(doc, { title: `${title ?? "Eduvert Study Abroad"} · Eduvert Study Abroad` }), ...canonical(`/p/${slug}`) }
 }
 
 export default async function BuiltPage({ params, searchParams }: Props) {

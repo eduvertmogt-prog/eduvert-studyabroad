@@ -18,12 +18,22 @@ const paths = [
   ...exams.map((exam) => `/exams/${exam.slug}`),
 ];
 
+/**
+ * When the fixed pages above last changed (the move to www.eduvertoverseas.com and the new enquiry form).
+ * Update it when their content changes, so search engines know to look again.
+ */
+const pagesUpdated = new Date("2026-12-18");
+
+/**
+ * Every public page, at its www.eduvertoverseas.com address. Left out on purpose: the /studyabroad ad landing
+ * pages (A and its test copy B), the thank-you page, and editor pages.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
   const origin = siteOrigin();
   const urlFor = (path: string) => (origin ? `${origin}${path}` : path);
   const pages = paths.map((path) => ({
     url: urlFor(path),
-    lastModified: new Date("2026-11-12"),
+    lastModified: pagesUpdated,
   }));
   const posts = getBlogSummaries();
   const latest = posts.reduce((max, post) => Math.max(max, Date.parse(post.modifiedIso)), 0);
@@ -31,7 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...pages,
     {
       url: urlFor("/blogs"),
-      lastModified: new Date(latest || "2026-11-12"),
+      lastModified: latest ? new Date(latest) : pagesUpdated,
     },
     ...posts.map((post) => ({
       url: urlFor(`/blogs/${post.slug}`),

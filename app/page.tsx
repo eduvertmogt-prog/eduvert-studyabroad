@@ -8,6 +8,7 @@ import { ReachBand } from "../components/reach-band";
 import { FaqIndex } from "../components/faq-index";
 import { Voices } from "../components/voices";
 import { WhyBand } from "../components/why-band";
+import { canonical } from "../lib/site-url";
 import { vePage } from "../ve/core/page";
 import { getVeDoc } from "../ve/core/runtime-server";
 import { docForPage, seoMetadata } from "../ve/core/server";
@@ -21,7 +22,7 @@ const FALLBACK = {
 
 export async function generateMetadata({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
   const { doc } = await docForPage("/", await searchParams);
-  return seoMetadata(doc, FALLBACK);
+  return { ...seoMetadata(doc, FALLBACK), ...canonical("/") };
 }
 
 function Home() {
