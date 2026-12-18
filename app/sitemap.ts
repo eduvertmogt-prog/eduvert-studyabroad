@@ -2,11 +2,13 @@ import type { MetadataRoute } from "next";
 import { getBlogSummaries } from "@/lib/blog/articles";
 import { exams } from "@/lib/exams";
 import { countries } from "@/lib/countries";
+import { landingPath } from "@/lib/landing-route";
 import { siteOrigin } from "@/lib/site-url";
 
 const paths = [
   "/",
   "/study-abroad",
+  landingPath,
   "/about",
   "/contact",
   "/privacy-policy",
@@ -25,8 +27,8 @@ const paths = [
 const pagesUpdated = new Date("2026-12-18");
 
 /**
- * Every public page, at its www.eduvertoverseas.com address. Left out on purpose: the /studyabroad ad landing
- * pages (A and its test copy B), the thank-you page, and editor pages.
+ * Every public page, at its www.eduvertoverseas.com address, including the /studyabroad landing page. Left out on
+ * purpose: its A/B test copy /studyabroad/b (its canonical points to /studyabroad), the thank-you page, and editor pages.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const origin = siteOrigin();
